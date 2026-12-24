@@ -1,0 +1,344 @@
+{
+ "id": "a1-09",
+ "scene": "Bạn muốn rủ một người bạn đi chơi cuối tuần. Bạn cần mời, tìm giờ cả hai đều rảnh, chốt chỗ gặp, và biết nói lại khi phải đổi giờ.",
+ "main": {
+  "title": "Saturday plans",
+  "you": "Mia",
+  "voices": {"Dan": "am_michael", "Mia": "af_bella"},
+  "script": [
+   {"who": "Mia", "t": "Hi, Dan! Are you free on Saturday?", "vi": "Chào Dan! Thứ Bảy bạn rảnh không?"},
+   {"who": "Dan", "t": "On Saturday? I work in the morning, but I'm free in the afternoon.", "vi": "Thứ Bảy à? Sáng mình đi làm, nhưng chiều thì rảnh."},
+   {"who": "Mia", "t": "Great! Let's go to the beach.", "vi": "Hay quá! Mình đi biển đi."},
+   {"who": "Dan", "t": "Good idea. What time?", "vi": "Ý hay đấy. Mấy giờ?"},
+   {"who": "Mia", "t": "How about 3:00?", "vi": "3 giờ được không?"},
+   {"who": "Dan", "t": "Sorry, I can't. Can we meet at 4:00?", "vi": "Xin lỗi, giờ đó không được. Mình gặp lúc 4 giờ nhé?"},
+   {"who": "Mia", "t": "OK, 4:00 at the bus stop.", "vi": "Được, 4 giờ ở trạm xe buýt."},
+   {"who": "Dan", "t": "Perfect. See you on Saturday!", "vi": "Tuyệt. Hẹn gặp thứ Bảy!"}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "When is Dan free on Saturday?",
+    "opts": ["In the morning", "In the afternoon", "All day"],
+    "a": 1,
+    "ev": "I work in the morning, but I'm free in the afternoon.",
+    "why": "*But* tách hai nửa câu: sáng bận, chiều rảnh."
+   },
+   {
+    "n": 2,
+    "q": "Where do they meet?",
+    "opts": ["At the beach", "At the bus stop", "At Dan's work"],
+    "a": 1,
+    "ev": "OK, 4:00 at the bus stop.",
+    "why": "Biển là nơi họ sẽ đến chơi. Chỗ gặp nhau là trạm xe buýt."
+   }
+  ]
+ },
+ "words": [
+  {"t": "free", "vi": "rảnh", "eg": "Are you free tonight?"},
+  {"t": "meet", "vi": "gặp", "eg": "Let's meet at the café."},
+  {"t": "weekend", "vi": "cuối tuần", "eg": "What do you do on the weekend?"},
+  {"t": "tonight", "vi": "tối nay", "eg": "I can't come tonight."},
+  {"t": "idea", "vi": "ý tưởng", "eg": "That's a good idea."},
+  {"t": "movie", "vi": "phim", "eg": "Let's watch a movie."},
+  {"t": "beach", "vi": "bãi biển", "eg": "The beach is very nice."},
+  {"t": "party", "vi": "bữa tiệc", "eg": "There is a party on Friday."},
+  {"t": "invite", "vi": "mời", "eg": "I want to invite my friends."},
+  {"t": "place", "vi": "nơi, chỗ", "eg": "This is a nice place."},
+  {"t": "change", "vi": "thay đổi", "eg": "Can we change the time?"},
+  {"t": "together", "vi": "cùng nhau", "eg": "We always have lunch together."}
+ ],
+ "phrases": [
+  {"job": "Hỏi có rảnh không", "t": "Are you free on Saturday?", "vi": "Thứ Bảy bạn rảnh không?", "swap": ["tonight", "after work"]},
+  {"job": "Rủ rê", "t": "Let's go to the beach.", "vi": "Mình đi biển đi.", "swap": ["watch a movie", "have dinner together"]},
+  {"job": "Đề nghị giờ", "t": "How about three o'clock?", "vi": "Ba giờ được không?", "swap": ["Sunday morning", "the café on King Street"]},
+  {"job": "Đồng ý", "t": "Good idea!", "vi": "Ý hay đấy!", "swap": ["Sounds good.", "I'd love to."]},
+  {"job": "Nói không được", "t": "Sorry, I can't. I'm busy.", "vi": "Xin lỗi, mình không đi được. Mình bận.", "swap": ["I have class.", "I work that day."]},
+  {"job": "Xin đổi giờ", "t": "Can we meet at four?", "vi": "Mình gặp lúc bốn giờ nhé?", "swap": ["on Sunday", "a little later"]},
+  {"job": "Chốt lại", "t": "OK, four o'clock at the bus stop.", "vi": "Được, bốn giờ ở trạm xe buýt.", "swap": ["seven at my house", "Sunday at the park"]},
+  {"job": "Báo tới trễ", "t": "Sorry, I'm ten minutes late.", "vi": "Xin lỗi, mình trễ mười phút.", "swap": ["a little late", "on the bus now"]}
+ ],
+ "grammar": {
+  "h": "*Let's* và *can*: rủ nhau và nói được, không được",
+  "p": "*Let's* là \"mình … đi\", dùng khi **cả hai cùng làm**. *Can* là \"có thể\", dùng để hỏi hoặc nói mình làm được hay không. Cả hai đều đi với động từ gốc, và *can* **không đổi** với bất kỳ ai, kể cả *he* hay *she*.",
+  "table": {
+   "head": ["Bạn muốn", "Khung câu", "Ví dụ"],
+   "rows": [
+    ["Rủ", "*Let's* + động từ", "*Let's have lunch together.*"],
+    ["Đề nghị giờ, chỗ", "*How about* + giờ, chỗ", "*How about 7:00?*"],
+    ["Hỏi được không", "*Can we* + động từ", "*Can we meet at 4:00?*"],
+    ["Nói không được", "*I can't* + động từ", "*I can't come tonight.*"]
+   ]
+  },
+  "note": "Ghép giờ và chỗ: **giờ** với *at*, **thứ** với *on*, **chỗ hẹn** cũng với *at*: *on Friday at 7:00 at the café*.",
+  "questions": [
+   {"n": 1, "q": "Let's ___ a movie tonight.", "opts": ["to watch", "watch", "watching"], "a": 1, "why": "Sau *Let's* là động từ gốc, không *to*."},
+   {"n": 2, "q": "She can ___ on Sunday.", "opts": ["to come", "comes", "come"], "a": 2, "why": "Sau *can* luôn là động từ gốc, kể cả với *she*."},
+   {"n": 3, "q": "Let's meet ___ the bus stop.", "opts": ["at", "to", "on"], "a": 0, "why": "Điểm hẹn đi với *at*."},
+   {
+    "n": 4,
+    "q": "Your friend says \"Let's go to the park!\" You like it. What do you say?",
+    "opts": ["I'm fine, thanks.", "Good idea!", "You're welcome."],
+    "a": 1,
+    "why": "*Good idea!* là đồng ý với lời rủ. *You're welcome* dùng để đáp lời cảm ơn."
+   },
+   {"n": 5, "q": "How {} Sunday afternoon?", "a": ["about"], "why": "Cụm *How about …?* dùng để đề nghị một lựa chọn khác."},
+   {"n": 6, "q": "Sorry, I {} come tonight. I'm busy. (can / can't)", "a": ["can't"], "why": "Đã nói *Sorry* và *busy* nên phải là *can't*."}
+  ]
+ },
+ "listen": {
+  "title": "Two voice messages",
+  "scene": "Hai người bạn để lại tin nhắn thoại cho nhau. Nghe xem cuối cùng họ hẹn thế nào.",
+  "voices": {"Kate": "af_heart", "Sam": "bm_george"},
+  "script": [
+   {
+    "who": "Kate",
+    "t": "Hi, Sam! It's Kate. Let's have dinner together on Friday. How about 7:00 at Mario's?",
+    "vi": "Chào Sam! Kate đây. Thứ Sáu mình ăn tối cùng nhau đi. 7 giờ ở quán Mario's được không?"
+   },
+   {"who": "Kate", "t": "It's a small Italian place next to the cinema. Call me!", "vi": "Đó là một quán Ý nhỏ cạnh rạp phim. Gọi mình nhé!"},
+   {
+    "who": "Sam",
+    "t": "Hi, Kate! Thanks for the message. Friday is great, but I finish work at 7:00.",
+    "vi": "Chào Kate! Cảm ơn tin nhắn của bạn. Thứ Sáu thì tốt, nhưng 7 giờ mình mới xong việc."
+   },
+   {
+    "who": "Sam",
+    "t": "Can we meet at 7:45? And can my sister come too? She loves Italian food.",
+    "vi": "Mình gặp lúc 7 giờ 45 được không? Chị mình đi cùng được chứ? Chị ấy thích đồ Ý lắm."
+   }
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What does Kate want to do?",
+    "opts": ["Go to work", "Have dinner", "Watch a movie"],
+    "a": 1,
+    "ev": "Let's have dinner together on Friday.",
+    "why": "Rạp phim chỉ là mốc chỉ đường: quán nằm cạnh rạp."
+   },
+   {
+    "n": 4,
+    "q": "Why can't Sam come at 7:00?",
+    "opts": ["He is busy on Friday", "He doesn't like Italian food", "He finishes work then"],
+    "a": 2,
+    "ev": "Friday is great, but I finish work at 7:00.",
+    "why": "Sau *but* mới là vấn đề. Thứ Sáu anh ấy vẫn đi được."
+   },
+   {"n": 5, "q": "Sam wants to meet at 7:{}.", "a": ["45", "forty-five"], "ev": "Can we meet at 7:45?", "why": "*Can we meet at …?* là câu xin đổi giờ."},
+   {
+    "n": 6,
+    "q": "Who does Sam want to invite?",
+    "opts": ["His friend", "His mother", "His sister"],
+    "a": 2,
+    "ev": "And can my sister come too?",
+    "why": "*Too* là cũng, nữa."
+   },
+   {
+    "n": 7,
+    "q": "Where is Mario's?",
+    "opts": ["On the beach", "Next to Sam's work", "Next to the cinema"],
+    "a": 2,
+    "ev": "It's a small Italian place next to the cinema.",
+    "why": "*Place* ở đây nghĩa là quán."
+   }
+  ]
+ },
+ "read": {
+  "title": "A group chat",
+  "scene": "Nhóm bạn lên kế hoạch sinh nhật cho Linh. Đọc kỹ xem cái gì thay đổi.",
+  "head": [["Group", "Linh's birthday"], ["People", "Omar, Joy, Hana"]],
+  "paras": [
+   "Omar: Hi all! Linh's birthday is on Thursday. Let's have a party at my house on Saturday!",
+   "Joy: Good idea! What time? I can make a cake.",
+   "Omar: How about 6:00?",
+   "Hana: Sorry, I work on Saturday. Can we do it on Sunday?",
+   "Omar: Sunday is OK for me. Joy?",
+   "Joy: Yes! Sunday at 6:00. And please don't tell Linh!"
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "When is the party?",
+    "opts": ["On Sunday", "On Saturday", "On Thursday"],
+    "a": 0,
+    "ev": "Yes! Sunday at 6:00.",
+    "why": "Thứ Năm là sinh nhật, thứ Bảy là ý đầu tiên. Đọc tin nhắn nhóm thì phải đọc tới dòng chốt cuối cùng."
+   },
+   {
+    "n": 9,
+    "q": "Why do they change the day?",
+    "opts": ["Hana works on Saturday", "Omar is busy", "Joy can't make a cake"],
+    "a": 0,
+    "ev": "Hana: Sorry, I work on Saturday.",
+    "why": "*Sorry* báo trước một lý do không đi được."
+   },
+   {"n": 10, "q": "What does Joy make?", "opts": ["Dinner", "A card", "A cake"], "a": 2, "ev": "I can make a cake.", "why": "*I can make* ở đây là lời nhận việc."},
+   {
+    "n": 11,
+    "q": "Does Linh know about the party?",
+    "opts": ["Yes, she does", "Only Omar knows", "No, she doesn't"],
+    "a": 2,
+    "ev": "And please don't tell Linh!",
+    "why": "*Don't tell Linh* là đừng nói với Linh. Đây là tiệc bất ngờ."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "I can come on Friday.", "note": "*Can* đọc rất nhẹ: *kən*. Nhấn vào *come* và *Friday*."},
+  {"t": "I can't come on Friday.", "note": "*Can't* đọc rõ và mạnh, có âm *t* chặn ở cuối. Mạnh hay nhẹ là dấu hiệu chính để phân biệt."},
+  {"t": "Let's go!", "note": "*Let's* có âm *ts* ở cuối. Thiếu *s* thì thành *let go*, nghĩa là buông ra."},
+  {"t": "How about Thursday?", "note": "*Thursday* có âm *th*, đặt lưỡi giữa hai hàm răng. Khác *Tuesday* có âm *t*."}
+ ],
+ "traps": [
+  {
+   "name": "*can* và *can't* nghe gần giống",
+   "t": "I can't come on Friday.",
+   "wrong": "Nghe *can* rồi yên tâm, trong khi người ta nói không đi được.",
+   "out": "*Can* đọc lướt, *can't* đọc mạnh. Chưa chắc thì hỏi *So you can come?*"
+  },
+  {
+   "name": "*Maybe* thường là không chắc",
+   "t": "Maybe. Let me check.",
+   "wrong": "Tưởng là đồng ý và tới chờ.",
+   "out": "Chỉ khi nghe *Yes*, *OK*, *Sounds good* mới là chốt. Hỏi lại: *Can you tell me tomorrow?*"
+  },
+  {
+   "name": "*This Friday* và *next Friday*",
+   "t": "Let's meet next Friday.",
+   "wrong": "Người thì hiểu thứ Sáu tuần này, người thì hiểu tuần sau.",
+   "out": "Nói thêm ngày: *Friday the 12th?*"
+  }
+ ],
+ "stuck": [
+  {"when": "Bạn muốn từ chối mà không muốn nói lý do", "t": "Sorry, I can't this time.", "why": "Vậy là đủ. Thêm *Maybe next week?* nếu bạn vẫn muốn gặp."},
+  {"when": "Bạn chưa biết mình có rảnh không", "t": "Can I tell you tomorrow?", "why": "Tốt hơn là hứa rồi huỷ."},
+  {"when": "Bạn tới nơi mà không thấy ai", "t": "I'm here now. Where are you?", "why": "Nhắn ngắn và rõ. Kèm một tấm ảnh chỗ bạn đứng."}
+ ],
+ "mistakes": [
+  {"bad": "Let's to go.", "good": "Let's go.", "why": "Sau *Let's* là động từ gốc."},
+  {"bad": "You free on Sunday?", "good": "Are you free on Sunday?", "why": "*Free* là tính từ, cần *are*."},
+  {"bad": "He cans come.", "good": "He can come.", "why": "*Can* không bao giờ thêm *s*."}
+ ],
+ "quick": [
+  {"when": "Bạn muốn rủ đồng nghiệp ăn trưa hôm nay.", "t": "Are you free for lunch? Let's eat together."},
+  {"when": "Bạn của bạn rủ xem phim và bạn rất thích.", "t": "Good idea! What time?"},
+  {"when": "Bạn được mời tối nay nhưng phải làm việc.", "t": "Sorry, I can't. I work tonight."},
+  {"when": "Người ta hẹn 6 giờ, bạn muốn 7 giờ.", "t": "Can we meet at seven?"},
+  {"when": "Bạn đang kẹt xe và sẽ trễ 15 phút.", "t": "Sorry, I'm fifteen minutes late."},
+  {"when": "Đã chốt xong, bạn muốn nhắc lại cho chắc.", "t": "OK, Sunday at five, at the park. See you!"}
+ ],
+ "scenes": [
+  {
+   "id": "friend",
+   "title": "Call a friend",
+   "you": "Bạn muốn rủ Leo đi xem phim cuối tuần này. Gọi cho anh ấy và chốt giờ.",
+   "facts": [["Plan", "Watch a movie"], ["You're free", "Saturday and Sunday evening"], ["Meet", "At the cinema"]],
+   "them": "Leo",
+   "voice": "am_fenrir",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Hello? Oh, hi! How are you?",
+     "do": "Chào, rồi hỏi Leo có rảnh cuối tuần không.",
+     "hint": "I'm fine. Are you free …?",
+     "model": "I'm fine, thanks. Are you free this weekend?"
+    },
+    {"t": "Yes, I think so. Why?", "do": "Rủ đi xem phim.", "hint": "Let's …", "model": "Let's watch a movie together."},
+    {"t": "Good idea! What day?", "do": "Đề nghị ngày và giờ.", "hint": "How about …?", "model": "How about Saturday at 7:00?"},
+    {"t": "Saturday evening is great. Where can we meet?", "do": "Nói chỗ gặp.", "hint": "At …", "model": "At the cinema."},
+    {"t": "OK! See you there!", "do": "Chốt lại và chào.", "hint": "OK, … See you …", "model": "OK, Saturday at the cinema. See you!"}
+   ],
+   "twist": {
+    "from": 3,
+    "turns": [
+     {
+      "t": "Oh, sorry, I can't. I have dinner with my family that day.",
+      "do": "Leo bận ngày đó. Đề nghị ngày hoặc giờ khác.",
+      "hint": "How about … ?",
+      "model": "No problem. How about Sunday?"
+     },
+     {
+      "t": "I'm free on Sunday after 6:00, and all day next Saturday. Which is better for you?",
+      "do": "Chọn một, và nói chỗ gặp.",
+      "hint": "…, at …",
+      "model": "Sunday at 6:30, at the cinema."
+     },
+     {"t": "Perfect. I can buy the tickets. See you there!", "do": "Cảm ơn và chào.", "hint": "Thank you. See you …", "model": "Great, thank you. See you on Sunday!"}
+    ]
+   }
+  },
+  {
+   "id": "late",
+   "title": "Running late",
+   "you": "Bạn hẹn Nina lúc 6:00 ở quán cà phê nhưng xe buýt trễ. Gọi báo và xin đổi giờ.",
+   "facts": [["Meeting", "6:00, Blue Café"], ["Problem", "The bus is late"], ["New time", "6:30"]],
+   "them": "Nina",
+   "voice": "af_sarah",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hi! Where are you? I'm at the café.", "do": "Xin lỗi và báo trễ.", "hint": "Sorry, I'm … The bus is …", "model": "Sorry, I'm late. The bus is late today."},
+    {"t": "Oh no. What time can you come?", "do": "Xin gặp lúc 6:30.", "hint": "Can we meet at …?", "model": "Can we meet at 6:30?"},
+    {"t": "OK, no problem. I can wait. Do you want a drink?", "do": "Trả lời.", "hint": "Yes, … / No, …", "model": "Yes, please. A hot tea."},
+    {"t": "Sure. I'm at the table next to the window.", "do": "Cảm ơn và chốt.", "hint": "Thank you. See you …", "model": "Thank you. See you at 6:30!"}
+   ]
+  },
+  {
+   "id": "invite",
+   "title": "You are invited",
+   "you": "Joy mời bạn đi ăn, nhưng hôm đó bạn bận. Từ chối nhẹ nhàng rồi hẹn dịp khác.",
+   "facts": [["Friday", "You work"], ["Sunday", "You're free"], ["You like", "Joy, and good food"]],
+   "them": "Joy",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {
+     "t": "Hi! We have a small dinner at my house on Friday. Can you come?",
+     "do": "Từ chối và nói lý do.",
+     "hint": "I'm sorry, I can't. I …",
+     "model": "I'm sorry, I can't. I work on Friday."
+    },
+    {"t": "Oh, that's too bad! How about another day?", "do": "Nói ngày bạn rảnh.", "hint": "I'm free on …", "model": "I'm free on Sunday."},
+    {"t": "Sunday? OK, let's have lunch together, just you and me.", "do": "Đồng ý và hỏi giờ.", "hint": "Good … What …?", "model": "Good idea! What time?"},
+    {"t": "How about 12:30 at the noodle shop?", "do": "Chốt lại.", "hint": "OK, …", "model": "OK, Sunday at 12:30, at the noodle shop."},
+    {"t": "Great, see you then!", "do": "Cảm ơn và chào.", "hint": "Thank you …", "model": "Thank you for the invitation. See you!"}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Nhắn tin rủ một nhóm bạn đi chơi cuối tuần này. Nói rõ làm gì, ngày, giờ, chỗ gặp, và hỏi ai đi được.",
+  "min": 15,
+  "max": 45,
+  "model": "Hi everyone! Are you free on Sunday? Let's go to the beach together. How about 8:00 in the morning? We can meet at the bus stop on King Street. Who can come?",
+  "notes": ["Hỏi có rảnh không trước, rồi mới rủ. Người đọc dễ trả lời hơn.", "*Who can come?* gom câu trả lời của cả nhóm."],
+  "checks": ["Tin nhắn có đủ bốn thứ: việc, ngày, giờ, chỗ.", "Sau *Let's* và *can* tôi dùng động từ gốc.", "Tôi dùng *on* với thứ, *at* với giờ và chỗ hẹn."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "Dinner with Max",
+  "you": "Max, người bạn cũ, tới thành phố của bạn ba ngày. Hẹn ăn tối, rồi kiểm tra tin nhắn anh ấy gửi.",
+  "facts": [["You're free", "Thursday evening"], ["Busy", "Wednesday"], ["Place", "Mama Lan Restaurant"], ["Time", "7:15"]],
+  "them": "Max",
+  "voice": "bm_george",
+  "myVoice": "af_bella",
+  "turns": [
+   {
+    "t": "Hi! It's Max! I'm in your city for three days. Let's have dinner! How about Wednesday?",
+    "do": "Vui vẻ chào, nói thứ Tư bận, đề nghị ngày khác.",
+    "model": "Hi, Max! Great! Sorry, I'm busy on Wednesday. How about Thursday?"
+   },
+   {"t": "Thursday is good. I'm free all evening. What time?", "do": "Nói giờ.", "model": "How about 7:15?"},
+   {"t": "OK. And where? I don't know the city.", "do": "Nói tên quán.", "model": "At Mama Lan Restaurant. The food is very good."},
+   {"t": "Mama Lan, great. Can my wife come too?", "do": "Trả lời.", "model": "Yes, of course!"},
+   {"t": "Wonderful! So, that's dinner on Thursday. What's the time again?", "do": "Nhắc lại giờ.", "model": "7:15, at Mama Lan Restaurant."},
+   {"t": "Got it. I'll send you a message. See you soon!", "do": "Chào.", "model": "Great. See you on Thursday!"}
+  ],
+  "mail": {"head": [["From", "Max"]], "paras": ["Hi! I'm so happy!", "Thursday, 7:50, Mama Lan Restaurant. My wife and I can't wait!", "Is that right?"]},
+  "task": "So tin nhắn với những gì hai người đã chốt. Có một chỗ sai. Viết trả lời thân thiện.",
+  "min": 8,
+  "max": 40,
+  "answer": "Max ghi 7:50. Bạn hẹn 7:15.",
+  "model": "Hi Max! Almost! It's 7:15, not 7:50. The restaurant and the day are right. See you and your wife on Thursday!",
+  "checks": ["Tôi nói bận mà vẫn đề nghị được ngày khác.", "Tôi dùng *How about …?* hoặc *Can we …?*", "Tôi nhắc lại đủ ngày, giờ và chỗ.", "Tôi phát hiện giờ bị ghi sai."]
+ }
+}

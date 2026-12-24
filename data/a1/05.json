@@ -1,0 +1,340 @@
+{
+ "id": "a1-05",
+ "scene": "Bạn vào cửa hàng quần áo. Cái áo đẹp nhưng không vừa. Bạn cần hỏi cỡ khác, màu khác, hỏi giá, rồi mua hoặc nói không mua mà vẫn thoải mái.",
+ "main": {
+  "title": "A blue shirt",
+  "you": "Khoa",
+  "voices": {"Clerk": "af_sarah", "Khoa": "am_puck"},
+  "script": [
+   {"who": "Clerk", "t": "Hi! Can I help you?", "vi": "Chào anh! Tôi giúp gì được ạ?"},
+   {"who": "Khoa", "t": "Yes, please. How much is this shirt?", "vi": "Vâng. Cái áo này bao nhiêu tiền?"},
+   {"who": "Clerk", "t": "It's 25 dollars.", "vi": "25 đô ạ."},
+   {"who": "Khoa", "t": "Do you have it in blue?", "vi": "Có màu xanh dương không chị?"},
+   {"who": "Clerk", "t": "Yes, we do. What size are you?", "vi": "Có ạ. Anh mặc cỡ nào?"},
+   {"who": "Khoa", "t": "Medium. Can I try it on?", "vi": "Cỡ M. Tôi mặc thử được không?"},
+   {"who": "Clerk", "t": "Of course. The fitting room is over there.", "vi": "Tất nhiên. Phòng thử ở đằng kia."},
+   {"who": "Khoa", "t": "It's a little small. Do you have a large?", "vi": "Hơi chật. Có cỡ L không chị?"}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "What color does Khoa want?",
+    "opts": ["Black", "White", "Blue"],
+    "a": 2,
+    "ev": "Do you have it in blue?",
+    "why": "*In* + màu là cách hỏi màu khác của cùng một món."
+   },
+   {
+    "n": 2,
+    "q": "What is the problem with the medium shirt?",
+    "opts": ["It's too small", "It's too big", "It's too expensive"],
+    "a": 0,
+    "ev": "It's a little small.",
+    "why": "*A little small* là hơi chật. Anh ấy hỏi tiếp cỡ L để rộng hơn."
+   }
+  ]
+ },
+ "words": [
+  {"t": "shirt", "vi": "áo sơ mi", "eg": "This shirt is too small."},
+  {"t": "shoes", "vi": "giày", "eg": "These shoes are very nice."},
+  {"t": "bag", "vi": "túi, cặp", "eg": "I need a new bag."},
+  {"t": "size", "vi": "cỡ", "eg": "What size are you?"},
+  {"t": "small", "vi": "nhỏ", "eg": "It's too small for me."},
+  {"t": "large", "vi": "lớn, cỡ L", "eg": "Do you have a large?"},
+  {"t": "cheap", "vi": "rẻ", "eg": "This one is cheap."},
+  {"t": "expensive", "vi": "đắt", "eg": "It's nice, but it's expensive."},
+  {"t": "color", "vi": "màu sắc", "eg": "What color do you like?"},
+  {"t": "buy", "vi": "mua", "eg": "I want to buy a jacket."},
+  {"t": "sale", "vi": "đợt giảm giá", "eg": "There is a sale today."},
+  {"t": "receipt", "vi": "biên lai", "eg": "Can I have a receipt, please?"}
+ ],
+ "phrases": [
+  {"job": "Nói đang xem thôi", "t": "I'm just looking, thanks.", "vi": "Tôi chỉ xem thôi, cảm ơn.", "swap": ["Maybe later, thanks.", "Not now, thanks."]},
+  {"job": "Hỏi giá", "t": "How much is this?", "vi": "Cái này bao nhiêu?", "swap": ["How much are these?", "How much is that bag?"]},
+  {"job": "Hỏi màu khác", "t": "Do you have it in blue?", "vi": "Có màu xanh dương không?", "swap": ["in black", "in white"]},
+  {"job": "Hỏi cỡ khác", "t": "Do you have a large?", "vi": "Có cỡ L không?", "swap": ["a medium", "a size 38"]},
+  {"job": "Xin mặc thử", "t": "Can I try it on?", "vi": "Tôi mặc thử được không?", "swap": ["try them on", "see the red one"]},
+  {"job": "Nói không vừa", "t": "It's too small.", "vi": "Cái này chật quá.", "swap": ["too big", "too expensive"]},
+  {"job": "Quyết định mua", "t": "I'll take it.", "vi": "Tôi lấy cái này.", "swap": ["I'll take both.", "I'll take the blue one."]},
+  {"job": "Nói không mua", "t": "It's nice, but no, thank you.", "vi": "Đẹp nhưng thôi, cảm ơn.", "swap": ["not today", "it's not for me"]}
+ ],
+ "grammar": {
+  "h": "*this, that, these, those*: một hay nhiều, gần hay xa",
+  "p": "Tiếng Việt nói \"cái này\", \"mấy cái kia\". Tiếng Anh có bốn từ, chọn theo **hai câu hỏi**: một hay nhiều? Gần tay bạn hay ở xa? Chọn đúng rồi thì động từ cũng đổi theo: một cái dùng *is*, nhiều cái dùng *are*.",
+  "table": {"head": ["", "Gần", "Xa"], "rows": [["Một cái", "*this*", "*that*"], ["Nhiều cái", "*these*", "*those*"], ["Hỏi giá", "*How much is this?*", "*How much are those?*"]]},
+  "note": "*Shoes, jeans, glasses* luôn tính là nhiều, dù chỉ một đôi hay một cái: *These jeans are nice.* Nói quá mức thì thêm *too*: *too big*, *too small*.",
+  "questions": [
+   {"n": 1, "q": "How much ___ these shoes?", "opts": ["are", "do", "is"], "a": 0, "why": "*These shoes* là nhiều, nên dùng *are*."},
+   {"n": 2, "q": "You are holding one bag. \"How much is ___ bag?\"", "opts": ["those", "this", "these"], "a": 1, "why": "Một cái, đang cầm trên tay: *this*."},
+   {"n": 3, "q": "Look at ___ shirts over there!", "opts": ["those", "that", "this"], "a": 0, "why": "Nhiều cái và ở xa: *those*."},
+   {
+    "n": 4,
+    "q": "This shirt is ___ big. I need a small.",
+    "opts": ["to", "too", "two"],
+    "a": 1,
+    "why": "*Too big* là to quá. *To* và *two* đọc giống hệt nhưng nghĩa khác."
+   },
+   {"n": 5, "q": "How much {} this hat? (is / are)", "a": ["is"], "why": "*This hat* là một cái, dùng *is*."},
+   {"n": 6, "q": "{} jeans are cheap. (This / These)", "a": ["These"], "why": "*Jeans* luôn tính là nhiều, nên dùng *These*."}
+  ]
+ },
+ "listen": {
+  "title": "Today at City Market",
+  "scene": "Thông báo trong trung tâm mua sắm. Nghe xem món nào giảm giá và ở đâu.",
+  "voices": {"Voice": "bm_george"},
+  "script": [
+   {"who": "Voice", "t": "Good morning, everyone! Welcome to City Market.", "vi": "Chào buổi sáng! Chào mừng quý khách đến City Market."},
+   {"who": "Voice", "t": "We have a big sale today. All shoes are half price.", "vi": "Hôm nay có đợt giảm giá lớn. Tất cả giày giảm một nửa."},
+   {"who": "Voice", "t": "T-shirts are only 8 dollars, on the second floor.", "vi": "Áo thun chỉ 8 đô, ở tầng hai."},
+   {"who": "Voice", "t": "Do you need a new bag? Small bags are 15 dollars, and large bags are 20.", "vi": "Quý khách cần túi mới? Túi nhỏ 15 đô, túi lớn 20 đô."},
+   {"who": "Voice", "t": "The sale ends at 6:00 today. Thank you!", "vi": "Đợt giảm giá kết thúc lúc 6 giờ hôm nay. Xin cảm ơn!"}
+  ],
+  "questions": [
+   {"n": 3, "q": "What is half price today?", "opts": ["T-shirts", "Shoes", "Bags"], "a": 1, "ev": "All shoes are half price.", "why": "*Half price* là nửa giá."},
+   {
+    "n": 4,
+    "q": "The shoes were 40 dollars. How much are they today?",
+    "opts": ["40 dollars", "14 dollars", "20 dollars"],
+    "a": 2,
+    "ev": "All shoes are half price.",
+    "why": "Một nửa của 40 là 20."
+   },
+   {
+    "n": 5,
+    "q": "T-shirts are on the {} floor.",
+    "a": ["second"],
+    "ev": "T-shirts are only 8 dollars, on the second floor.",
+    "why": "*Second* là thứ hai. Số tầng dùng *first, second, third*."
+   },
+   {
+    "n": 6,
+    "q": "A large bag is {} dollars.",
+    "a": ["20", "twenty"],
+    "ev": "Small bags are 15 dollars, and large bags are 20.",
+    "why": "Túi nhỏ 15, túi lớn 20. Nghe từ chỉ cỡ đứng trước con số."
+   },
+   {
+    "n": 7,
+    "q": "When does the sale finish?",
+    "opts": ["At 6:00 today", "Tomorrow morning", "On Sunday"],
+    "a": 0,
+    "ev": "The sale ends at 6:00 today.",
+    "why": "*Ends* là kết thúc, đi với *at* + giờ."
+   }
+  ]
+ },
+ "read": {
+  "title": "An online order",
+  "scene": "Khoa đặt hàng trên mạng và nhận được email này.",
+  "head": [["From", "Blue Tree Clothes"], ["Subject", "Your order"]],
+  "paras": [
+   "Hello Khoa,",
+   "Thank you for your order!",
+   "1 shirt, blue, large: $25\n2 T-shirts, white, medium: $16\nTotal: $41",
+   "Your clothes arrive on Friday.",
+   "Is something too big or too small? You can send it back in 14 days. Please keep the receipt."
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "How many things does Khoa buy?",
+    "opts": ["Three", "One", "Two"],
+    "a": 0,
+    "ev": "1 shirt, blue, large: $25\n2 T-shirts, white, medium: $16\nTotal: $41",
+    "why": "Một áo sơ mi và hai áo thun là ba món."
+   },
+   {
+    "n": 9,
+    "q": "What size are the T-shirts?",
+    "opts": ["Large", "Medium", "Small"],
+    "a": 1,
+    "ev": "2 T-shirts, white, medium: $16",
+    "why": "Cỡ L là của áo sơ mi xanh. Hai món nằm sát nhau nên dễ lấy nhầm."
+   },
+   {"n": 10, "q": "The clothes arrive on {}.", "a": ["Friday"], "ev": "Your clothes arrive on Friday.", "why": "*Arrive* là đến nơi. Thứ đi với *on*."},
+   {
+    "n": 11,
+    "q": "The shirt is too small. What can Khoa do?",
+    "opts": ["Send it back", "Pay again", "Go to the shop on Friday"],
+    "a": 0,
+    "ev": "You can send it back in 14 days.",
+    "why": "*Send it back* là gửi trả lại. Có hạn 14 ngày và cần giữ biên lai."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "These shoes are nice.", "note": "*These* có âm *z* cuối và âm *i* dài. *This* có âm *s* và âm *i* ngắn. Hai từ khác nhau ở cả hai chỗ."},
+  {"t": "This shirt is too small.", "note": "*Shirt* đọc *shớt*, có âm *t* cuối. *Sh* phải khác *s* trong *small*."},
+  {"t": "Can I try it on?", "note": "Nối âm thành *trai-i-ton*. Nhấn vào *on*."},
+  {"t": "Which shop has the cheap shoes?", "note": "Tập phân biệt *ch* bật hơi trong *which, cheap* và *sh* kéo dài trong *shop, shoes*."}
+ ],
+ "traps": [
+  {
+   "name": "*Can I help you?* chỉ là lời chào",
+   "t": "Can I help you?",
+   "wrong": "Nghĩ rằng phải mua, nên ngại và bỏ đi.",
+   "out": "Muốn xem tiếp thì nói *I'm just looking, thanks.* Người bán sẽ để bạn tự nhiên."
+  },
+  {
+   "name": "*Half price* không phải *a half*",
+   "t": "All shoes are half price.",
+   "wrong": "Tưởng giảm một ít, hoặc nghe *half* thành *have*.",
+   "out": "*Half price* là trả một nửa. Lấy giá trên nhãn chia hai."
+  },
+  {
+   "name": "*Two for ten dollars*",
+   "t": "T-shirts are two for 10 dollars.",
+   "wrong": "Tưởng mỗi cái 2 đô hoặc mỗi cái 10 đô.",
+   "out": "Là hai cái tổng cộng 10 đô. Mua một cái thì hỏi *How much is one?*"
+  }
+ ],
+ "stuck": [
+  {"when": "Bạn không biết tên món đồ", "t": "How much is this one?", "why": "Cầm lên hoặc chỉ tay. *This one* thay cho mọi món."},
+  {"when": "Người bán mời nhiều quá", "t": "Let me think about it.", "why": "Một câu lịch sự để dừng lại, không hứa mua."},
+  {"when": "Bạn không biết cỡ của mình ở nước khác", "t": "I don't know my size.", "why": "Người bán sẽ nhìn và đưa cỡ cho bạn thử."}
+ ],
+ "mistakes": [
+  {"bad": "How much this shirt?", "good": "How much is this shirt?", "why": "Thiếu *is*. Câu nào cũng cần động từ."},
+  {"bad": "I like this shoes.", "good": "I like these shoes.", "why": "*Shoes* là nhiều, đi với *these*."},
+  {"bad": "It very expensive.", "good": "It's very expensive.", "why": "Trước tính từ cần *is*: *It's expensive*, *It's small*."}
+ ],
+ "quick": [
+  {"when": "Người bán hỏi có cần giúp không, bạn chỉ muốn xem.", "t": "I'm just looking, thanks."},
+  {"when": "Bạn thích đôi giày ở kệ xa. Hỏi giá.", "t": "How much are those shoes?"},
+  {"when": "Áo đẹp nhưng bạn muốn màu đen.", "t": "Do you have it in black?"},
+  {"when": "Bạn mặc thử và thấy quá rộng.", "t": "It's too big. Do you have a small?"},
+  {"when": "Bạn quyết định mua.", "t": "I'll take it, thank you."},
+  {"when": "Bạn trả tiền xong và cần biên lai.", "t": "Can I have a receipt, please?"}
+ ],
+ "scenes": [
+  {
+   "id": "clothes",
+   "title": "Buy a jacket",
+   "you": "Trời lạnh và bạn cần mua áo khoác. Bạn có tối đa 50 đô.",
+   "facts": [["You want", "A black jacket"], ["Size", "Medium"], ["Money", "50 dollars"]],
+   "them": "Clerk",
+   "voice": "bf_emma",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hello! Can I help you?", "do": "Nói bạn tìm áo khoác.", "hint": "Yes, please. I want to buy …", "model": "Yes, please. I want to buy a jacket."},
+    {"t": "We have these jackets here. They're very warm.", "do": "Hỏi giá.", "hint": "How much … these?", "model": "They're nice. How much are they?"},
+    {"t": "They're 45 dollars. What color would you like?", "do": "Nói màu và cỡ.", "hint": "Do you have … in …?", "model": "Do you have a medium in black?"},
+    {"t": "Yes, here you are. Would you like to try it on?", "do": "Đồng ý.", "hint": "Yes, …", "model": "Yes, please. Where can I try it on?"},
+    {
+     "t": "The fitting room is just here. Oh, it looks great on you!",
+     "do": "Quyết định mua hoặc không mua.",
+     "hint": "I'll … / It's nice, but …",
+     "model": "Thank you. I'll take it."
+    }
+   ],
+   "twist": {
+    "from": 3,
+    "turns": [
+     {
+      "t": "Sorry, we don't have black in your size. We have black in large, or blue in medium.",
+      "do": "Không có đúng cái bạn muốn. Chọn một cái, hoặc nói không mua.",
+      "hint": "Can I see …? / No, …",
+      "model": "Can I see the blue one, please?"
+     },
+     {
+      "t": "Here you are. And there's a sale today, so this one is only 30 dollars.",
+      "do": "Hỏi lại giá, hoặc quyết định.",
+      "hint": "30, three zero? / I'll …",
+      "model": "Is that three zero? Great, I'll take it."
+     },
+     {
+      "t": "It's 30, three zero. Take your time. Do you need anything else?",
+      "do": "Nói không cần thêm, xin biên lai nếu mua.",
+      "hint": "No, … Can I have …?",
+      "model": "No, thank you. Can I have a receipt, please?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shoes",
+   "title": "Shoes for your mother",
+   "you": "Bạn mua tặng mẹ một đôi giày. Mẹ thích màu đỏ và mang cỡ 37.",
+   "facts": [["For", "Your mother"], ["Color", "Red"], ["Size", "37"]],
+   "them": "Clerk",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "Hi! Are you looking for shoes?", "do": "Nói mua cho mẹ.", "hint": "Yes, they're for …", "model": "Yes, they're for my mother."},
+    {
+     "t": "How nice! We have these white ones and those red ones over there.",
+     "do": "Hỏi giá đôi đỏ.",
+     "hint": "How much are … ?",
+     "model": "How much are those red ones?"
+    },
+    {"t": "The red ones are 38 dollars. What size is your mother?", "do": "Nói cỡ.", "hint": "She's a size …", "model": "She's a size 37."},
+    {"t": "OK, one moment. Here is a 37. Are they OK?", "do": "Khen và quyết định.", "hint": "They're … I'll …", "model": "They're beautiful. I'll take them."},
+    {"t": "Wonderful! If they're too small, come back with the receipt.", "do": "Cảm ơn.", "hint": "Thank you …", "model": "Thank you very much. Goodbye."}
+   ]
+  },
+  {
+   "id": "market",
+   "title": "At the night market",
+   "you": "Bạn dạo chợ đêm và thích một cái túi. Bạn thấy hơi đắt nên muốn hỏi loại rẻ hơn.",
+   "facts": [["You like", "A brown bag"], ["Money", "15 dollars"], ["You can", "Say no"]],
+   "them": "Seller",
+   "voice": "am_fenrir",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "Hello, my friend! Look, beautiful bags!", "do": "Hỏi giá cái túi nâu.", "hint": "How much is that … ?", "model": "Hello. How much is that brown bag?"},
+    {
+     "t": "This one? It's 25 dollars. Very good bag!",
+     "do": "Nói đắt quá và hỏi cái rẻ hơn.",
+     "hint": "It's too … Do you have …?",
+     "model": "It's nice, but it's too expensive. Do you have a cheap one?"
+    },
+    {"t": "These small ones are 12 dollars.", "do": "Hỏi có màu nâu không.", "hint": "Do you have it in …?", "model": "Do you have it in brown?"},
+    {
+     "t": "Brown or black, both are here. So, which one?",
+     "do": "Chọn một cái, hoặc nói không mua.",
+     "hint": "I'll take … / No, …",
+     "model": "I'll take the small brown one, please."
+    },
+    {"t": "Thank you, my friend. Come again!", "do": "Chào.", "hint": "…", "model": "Thank you. Goodbye!"}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn mua áo trên mạng nhưng áo quá chật. Nhắn cho cửa hàng: nói bạn đã mua gì, vấn đề là gì, và hỏi có cỡ lớn hơn không.",
+  "min": 15,
+  "max": 45,
+  "model": "Hello, I have a problem with my order. This shirt is a medium, and it's too small for me. Do you have it in large? I still have the receipt. Thank you.",
+  "notes": ["*I have a problem with …* mở đầu được cho mọi lời than phiền ở cửa hàng.", "Nói vấn đề bằng *too* + tính từ: *too small, too long, too big*."],
+  "checks": ["Tôi nói rõ món đồ, cỡ và vấn đề.", "Tôi có *is* trước tính từ (*it's too small*).", "Tôi có câu hỏi *Do you have …?*"]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "A birthday present",
+  "you": "Bạn mua áo thun tặng sinh nhật em trai. Hỏi giá, chọn màu và cỡ, rồi kiểm tra tin nhắn xác nhận.",
+  "facts": [["For", "Your brother"], ["You want", "1 T-shirt, green, large"], ["Money", "20 dollars"]],
+  "them": "Clerk",
+  "voice": "af_sarah",
+  "myVoice": "am_puck",
+  "turns": [
+   {"t": "Hi there! Can I help you?", "do": "Nói bạn tìm gì, cho ai.", "model": "Yes, please. I want a T-shirt for my brother."},
+   {"t": "Sure. These T-shirts are new. What color does he like?", "do": "Nói màu và hỏi giá.", "model": "He likes green. How much are these?"},
+   {"t": "They're 18 dollars. We have green in all sizes.", "do": "Nói cỡ. Hỏi lại giá nếu chưa chắc.", "model": "A large, please. Is that one eight or eight zero?"},
+   {
+    "t": "It's 18, one eight. And today, two T-shirts are only 30 dollars. Would you like two?",
+    "do": "Quyết định mua một hay hai, nói rõ.",
+    "model": "No, thank you. Just one, please."
+   },
+   {"t": "No problem. We can send it to your house. I'll send you a message now.", "do": "Cảm ơn và chào.", "model": "Great, thank you. Goodbye."}
+  ],
+  "mail": {
+   "head": [["From", "T-Shirt House"], ["Order", "1 T-shirt"]],
+   "paras": ["Thank you for your order!", "1 T-shirt\nColor: gray\nSize: large\nPrice: $18", "Is everything OK?"]
+  },
+  "task": "So tin nhắn với thẻ thông tin. Có một chỗ sai. Viết trả lời để họ sửa trước khi gửi hàng.",
+  "min": 8,
+  "max": 40,
+  "answer": "Tin nhắn ghi màu xám (*gray*). Bạn chọn màu xanh lá (*green*).",
+  "model": "Hello, there is one problem. I want the T-shirt in green, not gray. The size and the price are OK. Thank you!",
+  "checks": ["Tôi hỏi giá đúng với *is* hoặc *are*.", "Tôi nói được màu và cỡ mình cần.", "Tôi từ chối hoặc nhận lời mời mua thêm một cách rõ ràng.", "Tôi tìm ra màu bị ghi sai."]
+ }
+}

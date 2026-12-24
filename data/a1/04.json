@@ -1,0 +1,307 @@
+{
+ "id": "a1-04",
+ "scene": "Bạn vào một quán ăn, thực đơn toàn tiếng Anh. Bạn cần gọi món, nhờ bỏ bớt một thứ bạn không ăn được, rồi trả tiền.",
+ "main": {
+  "title": "Lunch at the café",
+  "you": "Hoa",
+  "voices": {"Waiter": "am_michael", "Hoa": "af_bella"},
+  "script": [
+   {"who": "Waiter", "t": "Hi! Are you ready to order?", "vi": "Chào chị! Chị gọi món chưa ạ?"},
+   {"who": "Hoa", "t": "Yes. Can I have the chicken soup, please?", "vi": "Rồi ạ. Cho tôi món súp gà."},
+   {"who": "Waiter", "t": "Sure. Anything to drink?", "vi": "Vâng. Chị uống gì không?"},
+   {"who": "Hoa", "t": "An iced tea, please. No sugar.", "vi": "Cho tôi một trà đá. Không đường."},
+   {"who": "Waiter", "t": "OK. Would you like some bread with your soup?", "vi": "Vâng. Chị dùng thêm bánh mì với súp không?"},
+   {"who": "Hoa", "t": "No, thank you. Just the soup.", "vi": "Không, cảm ơn. Súp thôi ạ."},
+   {"who": "Waiter", "t": "No problem. One chicken soup and one iced tea.", "vi": "Vâng ạ. Một súp gà và một trà đá."},
+   {"who": "Hoa", "t": "Yes, that's right. Thank you.", "vi": "Đúng rồi. Cảm ơn anh."}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "What does Hoa drink?",
+    "opts": ["Water", "Iced tea with no sugar", "Iced tea with sugar"],
+    "a": 1,
+    "ev": "An iced tea, please. No sugar.",
+    "why": "*No sugar* là không đường. Hai chữ này gọi được ở mọi quán nước."
+   },
+   {
+    "n": 2,
+    "q": "Does Hoa want bread?",
+    "opts": ["No, she doesn't", "Yes, she does", "She asks about it"],
+    "a": 0,
+    "ev": "No, thank you. Just the soup.",
+    "why": "*Just the soup* nghĩa là chỉ súp thôi. *No, thank you* là cách từ chối lịch sự."
+   }
+  ]
+ },
+ "words": [
+  {"t": "menu", "vi": "thực đơn", "eg": "Can I see the menu, please?"},
+  {"t": "order", "vi": "gọi món", "eg": "Are you ready to order?"},
+  {"t": "chicken", "vi": "thịt gà", "eg": "I'd like the chicken with rice."},
+  {"t": "beef", "vi": "thịt bò", "eg": "Is there beef in this soup?"},
+  {"t": "rice", "vi": "cơm", "eg": "A bowl of rice, please."},
+  {"t": "vegetables", "vi": "rau củ", "eg": "I eat a lot of vegetables."},
+  {"t": "sugar", "vi": "đường", "eg": "Coffee with no sugar, please."},
+  {"t": "ice", "vi": "đá", "eg": "Water with ice, please."},
+  {"t": "hot", "vi": "nóng", "eg": "Be careful, the soup is hot."},
+  {"t": "spicy", "vi": "cay", "eg": "Is this dish spicy?"},
+  {"t": "bill", "vi": "hoá đơn", "eg": "Can we have the bill, please?"},
+  {"t": "cash", "vi": "tiền mặt", "eg": "Can I pay in cash?"}
+ ],
+ "phrases": [
+  {"job": "Xin thực đơn", "t": "Can I see the menu, please?", "vi": "Cho tôi xem thực đơn được không?", "swap": ["the drinks menu", "the menu in English"]},
+  {"job": "Gọi món", "t": "Can I have the chicken soup, please?", "vi": "Cho tôi món súp gà.", "swap": ["a coffee", "the same"]},
+  {"job": "Hỏi trong món có gì", "t": "Is there meat in it?", "vi": "Trong đó có thịt không?", "swap": ["milk", "egg"]},
+  {"job": "Bỏ một thứ", "t": "No onions, please.", "vi": "Đừng cho hành ạ.", "swap": ["No ice", "No sugar"]},
+  {"job": "Hỏi có cay không", "t": "Is it spicy?", "vi": "Món này cay không?", "swap": ["sweet", "very big"]},
+  {"job": "Từ chối lịch sự", "t": "No, thank you. I'm fine.", "vi": "Không, cảm ơn. Tôi đủ rồi.", "swap": ["I'm full.", "Maybe later."]},
+  {"job": "Xin tính tiền", "t": "Can I have the bill, please?", "vi": "Cho tôi tính tiền.", "swap": ["a receipt", "a bag"]},
+  {"job": "Hỏi cách trả", "t": "Can I pay by card?", "vi": "Tôi trả bằng thẻ được không?", "swap": ["in cash", "with my phone"]}
+ ],
+ "grammar": {
+  "h": "*a, an, some*: đếm được và không đếm được",
+  "p": "Tiếng Anh chia đồ ăn thành hai loại. Thứ **đếm được từng cái** (một quả trứng, một cái bánh) thì dùng *a* hoặc *an*. Thứ **không đếm được** (cơm, nước, bánh mì, đường) thì dùng *some*. Gọi món mà thêm đúng chữ nhỏ này, câu nghe tự nhiên hơn hẳn.",
+  "table": {
+   "head": ["Loại", "Dùng", "Ví dụ"],
+   "rows": [["Đếm được, một cái", "*a, an*", "*a sandwich, an egg*"], ["Đếm được, vài cái", "*some*", "*some eggs*"], ["Không đếm được", "*some*", "*some rice, some water*"]]
+  },
+  "note": "Ở quán, người ta vẫn nói *a coffee*, *two teas*, vì ngầm hiểu là một ly, hai ly.",
+  "questions": [
+   {"n": 1, "q": "I'd like ___ egg, please.", "opts": ["an", "a", "some"], "a": 0, "why": "*Egg* đếm được, chỉ một quả, và bắt đầu bằng âm e nên dùng *an*."},
+   {"n": 2, "q": "Can I have ___ rice, please?", "opts": ["some", "a", "an"], "a": 0, "why": "*Rice* không đếm từng hạt, nên không dùng *a*."},
+   {"n": 3, "q": "___ there milk in this?", "opts": ["Are", "Does", "Is"], "a": 2, "why": "*Milk* không đếm được, coi như số ít: *Is there …?*"},
+   {
+    "n": 4,
+    "q": "Which sentence is right?",
+    "opts": ["Two coffees, please.", "A two coffee, please.", "Two coffee, please."],
+    "a": 0,
+    "why": "Từ hai ly trở lên thì thêm *s*: *two coffees*."
+   },
+   {"n": 5, "q": "Can I have {} apple juice, please? (a / an)", "a": ["an"], "why": "*Apple* bắt đầu bằng âm a, dùng *an*."},
+   {"n": 6, "q": "Would you like {} water? (a / some)", "a": ["some"], "why": "Mời nước nói *some water*, vì nước không đếm được."}
+  ]
+ },
+ "listen": {
+  "title": "Two orders",
+  "scene": "Hai người bạn gọi món ở một quán ăn. Nghe xem ai gọi gì.",
+  "voices": {"Waiter": "bf_emma", "Tom": "am_puck", "Ann": "af_heart"},
+  "script": [
+   {"who": "Waiter", "t": "Hello. What can I get you?", "vi": "Chào anh chị. Hai người dùng gì ạ?"},
+   {"who": "Tom", "t": "Can I have the beef noodles? And is it spicy?", "vi": "Cho tôi món mì bò. Món đó có cay không?"},
+   {"who": "Waiter", "t": "A little. We can make it not spicy.", "vi": "Cay một chút. Chúng tôi làm không cay được."},
+   {"who": "Tom", "t": "Not spicy, please. And a small orange juice.", "vi": "Không cay nhé. Và một nước cam nhỏ."},
+   {"who": "Ann", "t": "I'd like the vegetable rice. No egg, please. And some water.", "vi": "Cho tôi cơm rau củ. Đừng cho trứng. Và cho xin nước."},
+   {"who": "Waiter", "t": "OK. That's 21 dollars. Please pay at the desk.", "vi": "Vâng. Tổng cộng 21 đô. Anh chị thanh toán ở quầy nhé."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What does Tom ask about his food?",
+    "opts": ["Is it spicy?", "Is it hot?", "Is it big?"],
+    "a": 0,
+    "ev": "And is it spicy?",
+    "why": "*Spicy* là cay, *hot* thường là nóng. Hỏi về vị cay nên dùng *spicy* để khỏi nhầm."
+   },
+   {"n": 4, "q": "What does Tom drink?", "opts": ["Orange juice", "Nothing", "Water"], "a": 0, "ev": "And a small orange juice.", "why": "Nước lọc là của Ann."},
+   {"n": 5, "q": "Ann doesn't want {} in her rice.", "a": ["egg", "eggs"], "ev": "No egg, please.", "why": "*No* + món là cách bỏ bớt nhanh nhất."},
+   {"n": 6, "q": "The food and drinks cost {} dollars.", "a": ["21", "twenty-one"], "ev": "That's 21 dollars.", "why": "*That's* + số tiền là câu báo tổng tiền ở quán."},
+   {"n": 7, "q": "Where do they pay?", "opts": ["At the table", "At the desk", "Online"], "a": 1, "ev": "Please pay at the desk.", "why": "*At the desk* là ở quầy."}
+  ]
+ },
+ "read": {
+  "title": "The Garden Café menu",
+  "scene": "Đọc thực đơn rồi trả lời. Bạn không cần biết hết mọi từ.",
+  "head": [["Place", "The Garden Café"], ["Lunch", "11:30 to 2:00"]],
+  "paras": [
+   "Food\nChicken soup: $6\nBeef noodles (spicy): $8\nVegetable rice: $7\nEgg sandwich: $5",
+   "Drinks\nHot tea: $2\nIced coffee: $3\nOrange juice: $4",
+   "Lunch for $9: any food and hot tea.",
+   "Please tell us if you can't eat nuts, milk, or egg.",
+   "Cash or card."
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "Which food is spicy?",
+    "opts": ["The chicken soup", "The beef noodles", "The vegetable rice"],
+    "a": 1,
+    "ev": "Beef noodles (spicy): $8",
+    "why": "Chữ trong ngoặc cho biết thêm về món."
+   },
+   {
+    "n": 9,
+    "q": "You have $9. What can you have?",
+    "opts": ["Beef noodles and orange juice", "Two egg sandwiches", "Beef noodles and hot tea"],
+    "a": 2,
+    "ev": "Lunch for $9: any food and hot tea.",
+    "why": "*Any food* là món nào cũng được. Hai sandwich là 10 đô, mì với nước cam là 12 đô."
+   },
+   {"n": 10, "q": "An iced coffee is {} dollars.", "a": ["3", "three"], "ev": "Iced coffee: $3", "why": "Đọc đúng dòng, vì *hot tea* giá 2 đô nằm ngay bên trên."},
+   {
+    "n": 11,
+    "q": "You can't eat egg. What do you do?",
+    "opts": ["Tell the café", "Pay by card", "Come at 2:00"],
+    "a": 0,
+    "ev": "Please tell us if you can't eat nuts, milk, or egg.",
+    "why": "*Tell us* là hãy nói với chúng tôi. Đây là câu quan trọng nếu bạn bị dị ứng."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "Can I have a coffee, please?", "note": "*Can I have a* nói liền: *kə-nai-ha-və*. Nhấn vào *coffee*."},
+  {"t": "Some rice, please.", "note": "*Rice* là cơm, phải có âm *r* cong lưỡi và âm *s* cuối. Nói thành *lice* là con chấy."},
+  {"t": "No ice, please.", "note": "*Ice* có âm *s* cuối. Thiếu nó người ta nghe thành *eye*."},
+  {"t": "Can I have the bill?", "note": "*Bill* có âm *i* ngắn, miệng thả lỏng. Đọc dài thành *beal* sẽ khó hiểu."}
+ ],
+ "traps": [
+  {
+   "name": "*Would you like …?* là lời mời",
+   "t": "Would you like some bread?",
+   "wrong": "Nghe *like* tưởng hỏi sở thích, trả lời *Yes, I like bread*.",
+   "out": "Đây là câu mời. Trả lời *Yes, please* hoặc *No, thank you*."
+  },
+  {
+   "name": "*For here or to go?*",
+   "t": "For here or to go?",
+   "wrong": "Không hiểu, đáp *Yes*. Người bán vẫn chờ vì đây là câu chọn một trong hai.",
+   "out": "*For here* là ăn tại chỗ, *to go* là mang đi. Chọn một rồi thêm *please*."
+  },
+  {
+   "name": "*Hot* có thể là nóng hoặc cay",
+   "t": "Careful, it's very hot.",
+   "wrong": "Tưởng món cay nên không dám ăn, hoặc ngược lại bị bỏng.",
+   "out": "Muốn chắc thì hỏi *Hot or spicy?*"
+  }
+ ],
+ "stuck": [
+  {"when": "Bạn không biết món đó là gì", "t": "What's this, please?", "why": "Chỉ tay vào thực đơn khi hỏi. Không cần đọc tên món."},
+  {"when": "Bạn không biết chọn gì", "t": "What's good here?", "why": "Người phục vụ sẽ gợi ý một hai món, bạn chỉ cần đáp *OK, that, please.*"},
+  {"when": "Bạn cần thêm thời gian", "t": "One more minute, please.", "why": "Nói câu này khi họ quay lại mà bạn vẫn đang xem thực đơn."}
+ ],
+ "mistakes": [
+  {"bad": "Give me a coffee.", "good": "Can I have a coffee, please?", "why": "Tiếng Việt nói \"cho tôi\" là bình thường. *Give me* trong tiếng Anh nghe như ra lệnh."},
+  {"bad": "I want no sugar tea.", "good": "A tea with no sugar, please.", "why": "Nói món trước, rồi mới *with no …*"},
+  {"bad": "How much money bill?", "good": "Can I have the bill, please?", "why": "Chỉ cần xin hoá đơn, trên đó có số tiền."}
+ ],
+ "quick": [
+  {"when": "Bạn vừa ngồi vào bàn và chưa có thực đơn.", "t": "Can I see the menu, please?"},
+  {"when": "Bạn dị ứng sữa và muốn chắc món bánh không có sữa.", "t": "Is there milk in it?"},
+  {"when": "Người phục vụ mời thêm bánh ngọt, bạn đã no.", "t": "No, thank you. I'm full."},
+  {"when": "Bạn gọi trà nhưng họ mang cà phê.", "t": "Sorry, I ordered tea."},
+  {"when": "Bạn muốn mang phần ăn về.", "t": "To go, please."},
+  {"when": "Bạn ăn xong và muốn trả bằng thẻ.", "t": "Can I have the bill, please? Can I pay by card?"}
+ ],
+ "scenes": [
+  {
+   "id": "cafe",
+   "title": "Order lunch",
+   "you": "Bạn ăn trưa một mình ở The Garden Café. Bạn không ăn được hành.",
+   "facts": [["Food", "Chicken soup"], ["Drink", "Orange juice, no ice"], ["Can't eat", "Onions"]],
+   "them": "Waiter",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hello! What can I get you today?", "do": "Gọi món súp gà.", "hint": "Can I have …, please?", "model": "Can I have the chicken soup, please?"},
+    {"t": "Good choice. Anything to drink?", "do": "Gọi nước cam, không đá.", "hint": "…, please. No …", "model": "An orange juice, please. No ice."},
+    {"t": "Sure. There are some onions in the soup. Is that OK?", "do": "Nhờ bỏ hành.", "hint": "Sorry, no …, please.", "model": "Sorry, no onions, please."},
+    {
+     "t": "No problem. We can make it with no onions. Would you like some bread?",
+     "do": "Nhận hoặc từ chối.",
+     "hint": "Yes, please. / No, …",
+     "model": "No, thank you. I'm fine."
+    },
+    {"t": "OK. It's ready in ten minutes. Please sit down.", "do": "Cảm ơn.", "hint": "…", "model": "Great, thank you."}
+   ],
+   "twist": {
+    "from": 2,
+    "turns": [
+     {
+      "t": "Oh, I'm sorry. We have no chicken soup today. We have beef noodles and vegetable rice.",
+      "do": "Món bạn muốn đã hết. Chọn món khác, hoặc hỏi món đó thế nào.",
+      "hint": "The …, please. / Is it spicy?",
+      "model": "Is the beef spicy?"
+     },
+     {
+      "t": "The beef noodles are a little spicy. The vegetable rice isn't. Which one would you like?",
+      "do": "Chọn một món và nhờ không cho hành.",
+      "hint": "The …, please. No …",
+      "model": "The vegetable rice, please. No onions."
+     },
+     {"t": "OK, no onions. It's ready in ten minutes.", "do": "Cảm ơn.", "hint": "…", "model": "Great, thank you."}
+    ]
+   }
+  },
+  {
+   "id": "drinks",
+   "title": "Coffee to go",
+   "you": "Bạn mua đồ uống cho mình và một người bạn, mang đi.",
+   "facts": [["You", "Hot coffee, no sugar"], ["Your friend", "Iced tea"], ["Pay", "By card"]],
+   "them": "Barista",
+   "voice": "am_fenrir",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "Hi there! What would you like?", "do": "Gọi hai món.", "hint": "Can I have … and …?", "model": "Can I have a hot coffee and an iced tea, please?"},
+    {"t": "Sure. Sugar in the coffee?", "do": "Nói không đường.", "hint": "No …", "model": "No sugar, please."},
+    {"t": "OK. For here or to go?", "do": "Chọn mang đi.", "hint": "…, please.", "model": "To go, please."},
+    {"t": "That's 6 dollars and 50 cents.", "do": "Hỏi trả thẻ được không.", "hint": "Can I … by …?", "model": "Can I pay by card?"},
+    {"t": "Yes, right here. And here are your drinks. Have a nice day!", "do": "Cảm ơn và chào.", "hint": "Thanks. You …", "model": "Thanks. You too!"}
+   ]
+  },
+  {
+   "id": "wrong",
+   "title": "The wrong dish",
+   "you": "Bạn gọi cơm rau củ. Người phục vụ mang ra một món khác. Nói lại nhẹ nhàng rồi tính tiền.",
+   "facts": [["You ordered", "Vegetable rice"], ["On the table", "Beef noodles"], ["Then", "Pay in cash"]],
+   "them": "Waiter",
+   "voice": "bm_george",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "Here you are. Beef noodles. Enjoy!", "do": "Nói bạn gọi món khác.", "hint": "Sorry, I ordered …", "model": "Sorry, I ordered the vegetable rice."},
+    {
+     "t": "Oh, I'm so sorry! One minute, please. Here is the vegetable rice. Is it OK now?",
+     "do": "Nói ổn và cảm ơn.",
+     "hint": "Yes, …",
+     "model": "Yes, that's right. Thank you."
+    },
+    {"t": "Would you like anything else?", "do": "Xin tính tiền.", "hint": "Can I have …?", "model": "No, thank you. Can I have the bill, please?"},
+    {"t": "Of course. It's 7 dollars.", "do": "Hỏi trả tiền mặt được không.", "hint": "Can I pay …?", "model": "Here you are. Can I pay in cash?"},
+    {"t": "Cash is fine. Thank you, and sorry again!", "do": "Đáp lại nhẹ nhàng.", "hint": "No …", "model": "No problem. Goodbye!"}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn đặt đồ ăn trưa qua tin nhắn cho hai người. Gọi hai món, hai đồ uống, và nói một thứ bạn không ăn được.",
+  "min": 12,
+  "max": 40,
+  "model": "Hello! Can I have one chicken soup and one egg sandwich, please? And two iced teas with no sugar. No onions in the soup, please. Thank you!",
+  "notes": ["*One … and one …* nói rõ số lượng từng món.", "*With no sugar* đặt sau tên đồ uống."],
+  "checks": ["Tôi dùng *Can I have …, please?*, không dùng *Give me*.", "Món từ hai phần trở lên có *s* ở cuối.", "Tôi nói rõ thứ mình không ăn được."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "Dinner for two",
+  "you": "Bạn đưa một người bạn đi ăn tối. Gọi món cho cả hai, rồi kiểm tra hoá đơn.",
+  "facts": [["You", "Beef noodles, not spicy"], ["Your friend", "Vegetable rice, no egg"], ["Drinks", "Two hot teas"]],
+  "them": "Waiter",
+  "voice": "bf_emma",
+  "myVoice": "am_puck",
+  "turns": [
+   {"t": "Good evening! Are you ready to order?", "do": "Gọi món cho bạn, nhờ làm không cay.", "model": "Yes. Can I have the beef noodles, please? Not spicy."},
+   {"t": "Not spicy, OK. And for your friend?", "do": "Gọi món cho bạn của bạn.", "model": "The vegetable rice, please. No egg."},
+   {"t": "No egg. We have a nice chicken rice too. Would you like that?", "do": "Từ chối lịch sự.", "model": "No, thank you. Just the vegetable rice."},
+   {"t": "Of course. And to drink?", "do": "Gọi đồ uống.", "model": "Two hot teas, please."},
+   {"t": "Lovely. Is that everything?", "do": "Nói đủ rồi.", "model": "Yes, that's everything. Thank you."},
+   {"t": "Great. I'll bring your food soon. And here is the bill for later.", "do": "Cảm ơn.", "model": "Thank you very much."}
+  ],
+  "mail": {
+   "head": [["From", "The Garden Café"], ["Bill", "Table 6"]],
+   "paras": ["Beef noodles: $8\nVegetable rice: $7\nHot tea x 3: $6", "Total: $21", "Thank you! Write to us if there is a problem."]
+  },
+  "task": "Xem hoá đơn và so với thẻ gọi món. Có một chỗ sai. Viết vài câu để họ sửa.",
+  "min": 10,
+  "max": 45,
+  "answer": "Hoá đơn tính 3 trà nóng. Bạn chỉ gọi 2.",
+  "model": "Hello, there is a problem with the bill. We ordered two hot teas, not three. Can you check it, please? Thank you.",
+  "checks": ["Tôi gọi món bằng *Can I have …, please?*", "Tôi nói được một thứ cần bỏ bớt.", "Tôi từ chối lời mời mà vẫn lịch sự.", "Tôi tìm ra món bị tính dư."]
+ }
+}

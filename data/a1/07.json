@@ -1,0 +1,356 @@
+{
+ "id": "a1-07",
+ "scene": "Bạn vừa tới một thành phố mới với cái vali nặng. Bạn cần nói cho tài xế nơi muốn đến, hỏi giá trước khi đi, và biết xe buýt mấy giờ chạy.",
+ "main": {
+  "title": "A taxi to the hotel",
+  "you": "Long",
+  "voices": {"Driver": "am_fenrir", "Long": "am_puck"},
+  "script": [
+   {"who": "Driver", "t": "Hello! Where are you going?", "vi": "Chào anh! Anh đi đâu?"},
+   {"who": "Long", "t": "To the Park Hotel, please. It's on River Street.", "vi": "Cho tôi tới khách sạn Park. Ở đường River."},
+   {"who": "Driver", "t": "OK. Is this your bag?", "vi": "Vâng. Đây là túi của anh à?"},
+   {"who": "Long", "t": "Yes, thank you. How much is it to the hotel?", "vi": "Vâng, cảm ơn anh. Tới khách sạn bao nhiêu tiền?"},
+   {"who": "Driver", "t": "It's about 15 dollars.", "vi": "Khoảng 15 đô."},
+   {"who": "Long", "t": "And how long does it take?", "vi": "Mất bao lâu ạ?"},
+   {"who": "Driver", "t": "Twenty minutes. There's a lot of traffic today.", "vi": "Hai mươi phút. Hôm nay kẹt xe lắm."},
+   {"who": "Long", "t": "That's fine. Let's go.", "vi": "Không sao. Mình đi thôi."}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "Where does Long want to go?",
+    "opts": ["To a hotel", "To the river", "To a park"],
+    "a": 0,
+    "ev": "To the Park Hotel, please.",
+    "why": "*Park Hotel* là tên khách sạn, *River Street* là tên đường. Tên riêng hay làm người nghe tưởng là công viên và con sông."
+   },
+   {
+    "n": 2,
+    "q": "How long does it take?",
+    "opts": ["12 minutes", "15 minutes", "20 minutes"],
+    "a": 2,
+    "ev": "Twenty minutes.",
+    "why": "*How long* hỏi thời gian. Số 15 là tiền."
+   }
+  ]
+ },
+ "words": [
+  {"t": "taxi", "vi": "xe taxi", "eg": "We need a taxi."},
+  {"t": "bus", "vi": "xe buýt", "eg": "The bus is late today."},
+  {"t": "train", "vi": "tàu hoả", "eg": "The train leaves at six."},
+  {"t": "airport", "vi": "sân bay", "eg": "I'm going to the airport."},
+  {"t": "driver", "vi": "tài xế", "eg": "The driver is very friendly."},
+  {"t": "stop", "vi": "trạm dừng; dừng lại", "eg": "Please stop here."},
+  {"t": "leave", "vi": "rời đi, khởi hành", "eg": "What time does the bus leave?"},
+  {"t": "arrive", "vi": "đến nơi", "eg": "We arrive at noon."},
+  {"t": "traffic", "vi": "xe cộ, giao thông", "eg": "There is a lot of traffic today."},
+  {"t": "seat", "vi": "chỗ ngồi", "eg": "Is this seat free?"},
+  {"t": "next", "vi": "kế tiếp", "eg": "When is the next bus?"},
+  {"t": "bag", "vi": "túi, hành lý", "eg": "My bag is very heavy."}
+ ],
+ "phrases": [
+  {"job": "Nói nơi cần đến", "t": "To the Park Hotel, please.", "vi": "Cho tôi tới khách sạn Park.", "swap": ["the airport", "this address"]},
+  {"job": "Hỏi giá trước khi đi", "t": "How much is it to the airport?", "vi": "Tới sân bay bao nhiêu tiền?", "swap": ["the station", "this hotel"]},
+  {"job": "Hỏi mất bao lâu", "t": "How long does it take?", "vi": "Mất bao lâu?", "swap": ["by bus", "to the center"]},
+  {"job": "Hỏi chuyến kế tiếp", "t": "When is the next bus?", "vi": "Chuyến buýt kế tiếp lúc nào?", "swap": ["the next train", "the last bus"]},
+  {"job": "Hỏi xe có tới nơi đó không", "t": "Does this bus go to the center?", "vi": "Xe này có tới trung tâm không?", "swap": ["the airport", "King Street"]},
+  {"job": "Xin dừng xe", "t": "Stop here, please.", "vi": "Cho tôi xuống đây.", "swap": ["at the corner", "next to the bank"]},
+  {"job": "Hỏi chỗ ngồi", "t": "Is this seat free?", "vi": "Chỗ này có ai ngồi chưa?", "swap": ["taken", "OK for me"]},
+  {"job": "Xin biên lai", "t": "Can I have a receipt, please?", "vi": "Cho tôi xin biên lai.", "swap": ["a map", "a ticket"]}
+ ],
+ "grammar": {
+  "h": "*do* và *does* trong câu hỏi",
+  "p": "Muốn hỏi về một hành động, tiếng Anh **mượn thêm *do* hoặc *does*** đặt trước người. *I, you, we, they* mượn *do*. *He, she, it* và một vật mượn *does*. Đã mượn *does* thì động từ phía sau trở về dạng gốc, không còn *s*.",
+  "table": {
+   "head": ["Hỏi về", "Mượn", "Ví dụ"],
+   "rows": [
+    ["*you, we, they*", "*do*", "*Do you go to the airport?*"],
+    ["*he, she, it*, một vật", "*does*", "*Does this bus go to the center?*"],
+    ["Có từ để hỏi", "từ để hỏi + *do, does*", "*When does the train leave?*"]
+   ]
+  },
+  "note": "Trả lời ngắn cũng dùng đúng từ đó: *Yes, it does.* và *No, it doesn't.*",
+  "questions": [
+   {"n": 1, "q": "___ this bus go to the airport?", "opts": ["Do", "Does", "Is"], "a": 1, "why": "*This bus* là một vật, giống *it*, nên mượn *Does*."},
+   {"n": 2, "q": "What time does the train ___?", "opts": ["leaving", "leaves", "leave"], "a": 2, "why": "Đã có *does* thì động từ về dạng gốc."},
+   {"n": 3, "q": "How long ___ it take?", "opts": ["do", "is", "does"], "a": 2, "why": "*It* đi với *does*. Nhớ nguyên câu *How long does it take?*"},
+   {
+    "n": 4,
+    "q": "Which sentence is right?",
+    "opts": ["Are they stop here?", "Do they stop here?", "Does they stop here?"],
+    "a": 1,
+    "why": "*They* là nhiều, mượn *Do*. *Stop* là hành động nên không dùng *Are*."
+   },
+   {"n": 5, "q": "When {} the shops close? (do / does)", "a": ["do"], "why": "*The shops* là nhiều, dùng *do*."},
+   {"n": 6, "q": "\"Does it stop here?\" \"Yes, it {}.\"", "a": ["does"], "why": "Hỏi bằng *does* thì trả lời ngắn bằng *does*."}
+  ]
+ },
+ "listen": {
+  "title": "At the bus station",
+  "scene": "Thông báo ở bến xe, rồi một nhân viên trả lời khách. Ghi lại giờ và số xe.",
+  "voices": {"Voice": "af_sarah", "Man": "am_michael"},
+  "script": [
+   {
+    "who": "Voice",
+    "t": "Good morning. Bus 40 to Lake City leaves at 10:20, from Gate 3.",
+    "vi": "Chào buổi sáng. Xe 40 đi Lake City khởi hành lúc 10 giờ 20, từ cổng 3."
+   },
+   {"who": "Voice", "t": "Bus 14 to the airport is late today. It now leaves at 10:45.", "vi": "Xe 14 đi sân bay hôm nay trễ. Xe sẽ chạy lúc 10 giờ 45."},
+   {"who": "Man", "t": "The airport? You want bus 14. It takes 50 minutes.", "vi": "Sân bay à? Anh đi xe 14. Mất 50 phút."},
+   {"who": "Man", "t": "A ticket is 3 dollars. Please buy it here, not on the bus.", "vi": "Vé 3 đô. Mua ở đây nhé, không mua trên xe."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "Which bus goes to the airport?",
+    "opts": ["Bus 45", "Bus 14", "Bus 40"],
+    "a": 1,
+    "ev": "You want bus 14.",
+    "why": "*FourTEEN* là 14, *FORty* là 40. Hai xe này đi hai nơi khác nhau."
+   },
+   {
+    "n": 4,
+    "q": "What time does the airport bus leave?",
+    "opts": ["At 10:20", "At 10:45", "At 10:50"],
+    "a": 1,
+    "ev": "It now leaves at 10:45.",
+    "why": "*Now* báo giờ mới vì xe bị trễ. 50 là số phút đi đường."
+   },
+   {"n": 5, "q": "The bus takes {} minutes.", "a": ["50", "fifty"], "ev": "It takes 50 minutes.", "why": "*It takes* + thời gian là mất bao lâu."},
+   {
+    "n": 6,
+    "q": "A ticket is {} dollars.",
+    "a": ["3", "three"],
+    "ev": "A ticket is 3 dollars.",
+    "why": "Cổng 3 và giá 3 đô là hai chuyện khác nhau, nghe từ đứng cạnh con số."
+   },
+   {
+    "n": 7,
+    "q": "Where do you buy the ticket?",
+    "opts": ["At the station", "On the bus", "At the airport"],
+    "a": 0,
+    "ev": "Please buy it here, not on the bus.",
+    "why": "*Here* là chỗ nhân viên đang đứng, tức là bến xe."
+   }
+  ]
+ },
+ "read": {
+  "title": "The airport bus",
+  "scene": "Tờ thông tin ở trạm xe buýt. Đọc nhanh để tìm thứ bạn cần.",
+  "head": [["Bus", "14, City Center to Airport"], ["Every day", "5:00 a.m. to 11:00 p.m."]],
+  "paras": [
+   "From the City Center\nEvery 30 minutes",
+   "Stops\nCity Center, Hill Street, Lake Park, Airport",
+   "Tickets\nOne way: $3\nTwo ways: $5\nChildren under 6: free",
+   "Bags are free. Please have your ticket ready.",
+   "On Sunday, the first bus leaves at 6:00."
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "How often is there a bus?",
+    "opts": ["Every 14 minutes", "Every hour", "Every 30 minutes"],
+    "a": 2,
+    "ev": "From the City Center\nEvery 30 minutes",
+    "why": "*Every 30 minutes* là cứ 30 phút một chuyến."
+   },
+   {
+    "n": 9,
+    "q": "You go to the airport and come back. How much is your ticket?",
+    "opts": ["$3", "$6", "$5"],
+    "a": 2,
+    "ev": "Two ways: $5",
+    "why": "*One way* là một chiều, *two ways* là khứ hồi. Mua hai chiều rẻ hơn hai vé lẻ."
+   },
+   {
+    "n": 10,
+    "q": "On Sunday, the first bus leaves at {}:00.",
+    "a": ["6", "six"],
+    "ev": "On Sunday, the first bus leaves at 6:00.",
+    "why": "Ngày thường là 5 giờ. Dòng cuối cùng ghi ngoại lệ, rất hay bị bỏ qua."
+   },
+   {"n": 11, "q": "You have two big bags. How much do you pay for them?", "opts": ["$3", "$6", "Nothing"], "a": 2, "ev": "Bags are free.", "why": "*Free* là miễn phí."}
+  ]
+ },
+ "sounds": [
+  {"t": "How long does it take?", "note": "*Does it* đọc nhẹ: *də-zit*. Nhấn vào *long* và *take*. Nhớ âm *k* cuối của *take*."},
+  {"t": "Stop here, please.", "note": "*Stop* bắt đầu bằng *st*, không thêm *ờ*. Âm *p* cuối phải ngậm môi."},
+  {"t": "To the airport, please.", "note": "*Airport* nhấn vào *AIR*. Âm *t* cuối nhẹ nhưng có."},
+  {"t": "Is this seat free?", "note": "*Seat* có âm *i* dài. Đọc ngắn thành *sit* là \"ngồi\"."}
+ ],
+ "traps": [
+  {
+   "name": "*How long* không hỏi độ dài con đường",
+   "t": "How long does it take?",
+   "wrong": "Trả lời bằng số cây số.",
+   "out": "*How long* hỏi thời gian. Muốn hỏi quãng đường thì dùng *How far is it?*"
+  },
+  {
+   "name": "*The next stop* chưa phải trạm này",
+   "t": "Your stop is the next stop.",
+   "wrong": "Nghe *stop* là đứng dậy xuống luôn.",
+   "out": "*Next* là trạm kế tiếp. Chờ xe dừng lần sau mới xuống."
+  },
+  {
+   "name": "Giá theo người hay theo xe",
+   "t": "It's 10 dollars each.",
+   "wrong": "Tưởng 10 đô cho cả nhóm.",
+   "out": "*Each* là mỗi người. Hỏi *Is that for one person or for the car?*"
+  }
+ ],
+ "stuck": [
+  {"when": "Bạn không đọc được tên nơi cần đến", "t": "To this address, please.", "why": "Đưa điện thoại có địa chỉ. Đây là cách ít sai nhất."},
+  {"when": "Bạn sợ xuống nhầm trạm", "t": "Can you tell me when we get there?", "why": "Nhờ tài xế hoặc người ngồi cạnh nhắc."},
+  {"when": "Bạn lên nhầm xe", "t": "Sorry, wrong bus. Can you stop, please?", "why": "*Wrong* là sai, nhầm. Nói bình tĩnh, tài xế gặp chuyện này hằng ngày."}
+ ],
+ "mistakes": [
+  {"bad": "How long time it take?", "good": "How long does it take?", "why": "Bỏ *time* và thêm *does*."},
+  {"bad": "Does the bus goes to the center?", "good": "Does the bus go to the center?", "why": "Đã có *does* thì *go* không thêm *es*."},
+  {"bad": "I want go to airport.", "good": "To the airport, please.", "why": "Trên taxi chỉ cần nói nơi đến. Nếu nói cả câu thì là *I want to go to the airport*."}
+ ],
+ "quick": [
+  {"when": "Bạn vừa lên taxi. Tài xế quay lại nhìn bạn.", "t": "To the train station, please."},
+  {"when": "Bạn chưa lên taxi và sợ bị tính đắt.", "t": "How much is it to the center?"},
+  {"when": "Xe buýt mở cửa. Bạn không chắc xe có tới sân bay không.", "t": "Excuse me, does this bus go to the airport?"},
+  {"when": "Bạn thấy một ghế trống cạnh một người lạ.", "t": "Excuse me, is this seat free?"},
+  {"when": "Taxi vừa chạy tới đúng cửa nhà bạn.", "t": "Stop here, please. Thank you."},
+  {"when": "Bạn tới bến và không biết còn chuyến nào không.", "t": "When is the next bus, please?"}
+ ],
+ "scenes": [
+  {
+   "id": "taxi",
+   "title": "Take a taxi",
+   "you": "Bạn vừa xuống tàu và cần tới khách sạn. Hỏi giá trước khi đi.",
+   "facts": [["You want", "Green Hotel"], ["Address", "18 Lake Street"], ["Bags", "2"]],
+   "them": "Driver",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Taxi! Hello, where are you going?",
+     "do": "Nói tên khách sạn và địa chỉ.",
+     "hint": "To …, please. It's …",
+     "model": "To the Green Hotel, please. It's 18 Lake Street."
+    },
+    {"t": "Lake Street, OK. Are these your bags?", "do": "Trả lời và hỏi giá.", "hint": "Yes, … How much …?", "model": "Yes, they are. How much is it to the hotel?"},
+    {"t": "It's 14 dollars.", "do": "Hỏi mất bao lâu.", "hint": "OK. How long …?", "model": "OK. How long does it take?"},
+    {"t": "About 25 minutes. There's a lot of traffic.", "do": "Đồng ý đi.", "hint": "That's …", "model": "That's fine. Let's go."},
+    {
+     "t": "Here we are! That's 14 dollars, please.",
+     "do": "Trả tiền và xin biên lai.",
+     "hint": "Here you are. Can I …?",
+     "model": "Here you are. Can I have a receipt, please?"
+    }
+   ],
+   "twist": {
+    "from": 2,
+    "turns": [
+     {
+      "t": "It's 40 dollars. There's a big event today.",
+      "do": "Đắt quá. Nói đắt, và hỏi có xe buýt không.",
+      "hint": "That's too … Is there …?",
+      "model": "That's too expensive. Is there a bus?"
+     },
+     {
+      "t": "There's a bus, but it's slow with two bags. OK, for you, 20 dollars. What do you say?",
+      "do": "Đồng ý, hoặc từ chối lịch sự.",
+      "hint": "OK, … / No, thank you. …",
+      "model": "OK, 20 dollars. How long does it take?"
+     },
+     {
+      "t": "The taxi takes 25 minutes, and the bus takes one hour. The bus stop is over there. So, taxi or bus?",
+      "do": "Chọn một.",
+      "hint": "The …, please.",
+      "model": "The taxi, please. Let's go."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bus",
+   "title": "On the bus",
+   "you": "Xe buýt vừa tới. Bạn muốn tới viện bảo tàng và lần đầu đi tuyến này.",
+   "facts": [["You want", "The museum"], ["Ticket", "One way"], ["Ask", "Where to get off"]],
+   "them": "Driver",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Good morning.", "do": "Hỏi xe có tới bảo tàng không.", "hint": "Hello. Does this bus …?", "model": "Hello. Does this bus go to the museum?"},
+    {"t": "Yes, it does. One way or two ways?", "do": "Mua vé một chiều và hỏi giá.", "hint": "One …, please. How much …?", "model": "One way, please. How much is it?"},
+    {
+     "t": "It's 2 dollars.",
+     "do": "Đưa tiền, nhờ tài xế nhắc khi tới nơi.",
+     "hint": "Here you are. Can you tell me when …?",
+     "model": "Here you are. Can you tell me when we get there?"
+    },
+    {
+     "t": "Sure. It's the fourth stop, across from the park.",
+     "do": "Nhắc lại trạm.",
+     "hint": "The … stop, …",
+     "model": "The fourth stop, across from the park. Thank you."
+    },
+    {"t": "That's right. Please sit down.", "do": "Cảm ơn.", "hint": "…", "model": "Thank you very much."}
+   ]
+  },
+  {
+   "id": "seat",
+   "title": "On the train",
+   "you": "Bạn lên tàu và tìm chỗ. Có một ghế trống cạnh một phụ nữ. Bắt chuyện một chút.",
+   "facts": [["You're going to", "Lake City"], ["Train arrives", "3:40"], ["Ask her", "Where she is going"]],
+   "them": "Woman",
+   "voice": "bf_emma",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hello.", "do": "Hỏi chỗ trống.", "hint": "Excuse me, is …?", "model": "Excuse me, is this seat free?"},
+    {
+     "t": "Yes, it is. Please sit down. Where are you going?",
+     "do": "Trả lời và hỏi lại.",
+     "hint": "I'm going to … And you?",
+     "model": "I'm going to Lake City. And you?"
+    },
+    {"t": "I'm going to the airport. What time do we arrive in Lake City, do you know?", "do": "Trả lời theo thẻ.", "hint": "At …", "model": "Yes, at 3:40."},
+    {"t": "Oh, good. Would you like some tea?", "do": "Nhận hoặc từ chối lịch sự.", "hint": "Yes, please. / No, …", "model": "Yes, please. That's very kind."}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn của bạn sắp tới sân bay thành phố bạn. Nhắn cách đi về trung tâm: đi xe gì, giá bao nhiêu, mất bao lâu.",
+  "min": 15,
+  "max": 50,
+  "model": "Hi Leo! Take bus 14 from the airport to the center. The bus leaves every 30 minutes. A ticket is 3 dollars, and it takes 50 minutes. A taxi is about 20 dollars. See you soon!",
+  "notes": ["*Take* + phương tiện, *from … to …* cho điểm đi và điểm đến.", "*It takes* + thời gian nói mất bao lâu."],
+  "checks": ["Tôi có đủ ba thông tin: xe, giá, thời gian.", "Động từ sau *the bus* và *it* có *s* (*leaves*, *takes*).", "Tôi có câu bắt đầu bằng *Take …*"]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "To the airport",
+  "you": "Sáng mai bạn bay. Gọi hãng taxi đặt xe, hỏi giá, rồi kiểm tra tin nhắn xác nhận.",
+  "facts": [["From", "12 Garden Street"], ["To", "The airport"], ["Time", "5:30 a.m., tomorrow"]],
+  "them": "Clerk",
+  "voice": "am_fenrir",
+  "myVoice": "af_bella",
+  "turns": [
+   {"t": "City Taxi, hello. Where are you going?", "do": "Nói nơi đến và thời gian.", "model": "Hello. To the airport, please, tomorrow morning."},
+   {"t": "Tomorrow, OK. What time do you want the taxi?", "do": "Nói giờ.", "model": "At 5:30 in the morning, please."},
+   {"t": "5:30 a.m. And where are you?", "do": "Đọc địa chỉ.", "model": "12 Garden Street."},
+   {"t": "Garden Street, number 12. It's 30 dollars to the airport.", "do": "Hỏi lại giá hoặc hỏi mất bao lâu.", "model": "OK. How long does it take?"},
+   {"t": "It's 30 dollars, three zero, and it takes about 40 minutes. Is that OK?", "do": "Đồng ý.", "model": "Yes, that's fine. Thank you."},
+   {"t": "Great. I'll send you a message. See you tomorrow!", "do": "Cảm ơn và chào.", "model": "Thank you. Goodbye."}
+  ],
+  "mail": {
+   "head": [["From", "City Taxi"]],
+   "paras": ["Your taxi for tomorrow", "From: 12 Garden Street\nTo: the airport\nTime: 5:30 p.m.\nPrice: $30", "Is this right? Please write back."]
+  },
+  "task": "So tin nhắn với thẻ thông tin. Có một chỗ sai rất dễ bỏ qua. Viết trả lời để họ sửa.",
+  "min": 8,
+  "max": 40,
+  "answer": "Tin nhắn ghi 5:30 *p.m.* (chiều). Bạn cần 5:30 *a.m.* (sáng).",
+  "model": "Hello, the time is wrong. I need the taxi at 5:30 a.m., in the morning, not p.m. Everything else is OK. Thank you.",
+  "checks": [
+   "Tôi nói được nơi đến, giờ và địa chỉ.",
+   "Tôi hỏi *How much* hoặc *How long* trước khi đồng ý.",
+   "Câu hỏi của tôi có *do* hoặc *does*.",
+   "Tôi phát hiện *a.m.* bị ghi thành *p.m.*"
+  ]
+ }
+}

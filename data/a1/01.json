@@ -1,0 +1,379 @@
+{
+ "id": "a1-01",
+ "scene": "Bạn tới một câu lạc bộ tiếng Anh lần đầu. Bạn cần nói tên, nơi ở, việc đang làm, và hỏi lại người kia để câu chuyện đi tiếp.",
+ "main": {
+  "title": "Nam meets Anna",
+  "you": "Nam",
+  "voices": {"Anna": "af_heart", "Nam": "am_puck"},
+  "script": [
+   {"who": "Anna", "t": "Hi, I'm Anna. What's your name?", "vi": "Chào bạn, mình là Anna. Bạn tên gì?"},
+   {"who": "Nam", "t": "I'm Nam. Nice to meet you.", "vi": "Mình là Nam. Rất vui được gặp bạn."},
+   {"who": "Anna", "t": "Nice to meet you too. Where are you from?", "vi": "Mình cũng rất vui. Bạn đến từ đâu?"},
+   {"who": "Nam", "t": "I'm from Vietnam. I live in Da Nang. And you?", "vi": "Mình đến từ Việt Nam. Mình sống ở Đà Nẵng. Còn bạn?"},
+   {"who": "Anna", "t": "I'm from Canada. Are you a student?", "vi": "Mình đến từ Canada. Bạn là sinh viên à?"},
+   {"who": "Nam", "t": "No, I'm not. I'm a cook. What do you do?", "vi": "Không. Mình là đầu bếp. Bạn làm nghề gì?"},
+   {"who": "Anna", "t": "I'm a nurse. This is my friend Leo. He's a nurse too.", "vi": "Mình là y tá. Đây là Leo, bạn mình. Anh ấy cũng là y tá."},
+   {"who": "Nam", "t": "Hi, Leo! Nice to meet you.", "vi": "Chào Leo! Rất vui được gặp bạn."}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "Where does Nam live?",
+    "opts": ["In Canada", "In Da Nang", "In Hanoi"],
+    "a": 1,
+    "ev": "I live in Da Nang.",
+    "why": "*I live in …* cho biết nơi đang sống. *I'm from …* cho biết quê quán hoặc đất nước. Canada là nơi Anna đến từ."
+   },
+   {
+    "n": 2,
+    "q": "What does Nam do?",
+    "opts": ["He's a nurse", "He's a student", "He's a cook"],
+    "a": 2,
+    "ev": "I'm a cook.",
+    "why": "Anna hỏi *Are you a student?* và Nam trả lời *No, I'm not*. Câu ngay sau mới là nghề thật của Nam."
+   }
+  ]
+ },
+ "words": [
+  {"t": "name", "vi": "tên", "eg": "My name is Lan."},
+  {"t": "friend", "vi": "bạn bè", "eg": "This is my friend Leo."},
+  {"t": "student", "vi": "học sinh, sinh viên", "eg": "She is a student in Hue."},
+  {"t": "teacher", "vi": "giáo viên", "eg": "My teacher is from London."},
+  {"t": "nurse", "vi": "y tá", "eg": "Anna is a nurse."},
+  {"t": "cook", "vi": "đầu bếp", "eg": "Nam is a cook in a small restaurant."},
+  {"t": "office", "vi": "văn phòng", "eg": "I work in an office."},
+  {"t": "city", "vi": "thành phố", "eg": "Da Nang is a big city."},
+  {"t": "country", "vi": "đất nước", "eg": "What country are you from?"},
+  {"t": "live", "vi": "sống, ở", "eg": "I live in Can Tho."},
+  {"t": "work", "vi": "làm việc", "eg": "I work in a hotel."},
+  {"t": "married", "vi": "đã kết hôn", "eg": "Are you married?"}
+ ],
+ "phrases": [
+  {"job": "Nói tên", "t": "I'm Nam. Nice to meet you.", "vi": "Mình là Nam. Rất vui được gặp bạn.", "swap": ["My name's Nam.", "Please call me Nam."]},
+  {"job": "Nói bạn đến từ đâu", "t": "I'm from Vietnam.", "vi": "Tôi đến từ Việt Nam.", "swap": ["Hue", "the south of Vietnam"]},
+  {"job": "Nói nơi đang sống", "t": "I live in Da Nang.", "vi": "Tôi sống ở Đà Nẵng.", "swap": ["a small town", "Hanoi with my family"]},
+  {"job": "Nói nghề nghiệp", "t": "I'm a cook.", "vi": "Tôi là đầu bếp.", "swap": ["a student", "an office worker"]},
+  {"job": "Hỏi lại cùng câu đó", "t": "And you?", "vi": "Còn bạn thì sao?", "swap": ["What about you?", "How about your friend?"]},
+  {"job": "Hỏi nghề nghiệp", "t": "What do you do?", "vi": "Bạn làm nghề gì?", "swap": ["What does your wife do?", "Where do you work?"]},
+  {"job": "Giới thiệu người khác", "t": "This is my friend Leo.", "vi": "Đây là Leo, bạn tôi.", "swap": ["my sister Mai", "my teacher, Ms. Brown"]},
+  {"job": "Chào khi chia tay", "t": "It was nice to meet you.", "vi": "Rất vui vì đã được gặp bạn.", "swap": ["See you next week.", "See you later."]}
+ ],
+ "grammar": {
+  "h": "*am, is, are*: tiếng Anh không bỏ được từ \"là\"",
+  "p": "Tiếng Việt nói \"Tôi khoẻ\", \"Cô ấy đẹp\", không cần từ \"là\". Tiếng Anh thì **câu nào cũng phải có động từ**. Khi không có động từ hành động, hãy đặt *am*, *is* hoặc *are* vào. Chọn từ nào là do người đứng trước quyết định.",
+  "table": {
+   "head": ["Ai", "Dùng", "Nói gọn", "Câu hỏi"],
+   "rows": [
+    ["I", "*am*", "*I'm a cook.*", "*Am I late?*"],
+    ["He, She, It, một người", "*is*", "*She's from Canada.*", "*Is she a nurse?*"],
+    ["You, We, They, nhiều người", "*are*", "*They're students.*", "*Are you married?*"]
+   ]
+  },
+  "note": "Nói nghề của một người phải có *a* hoặc *an*: *I'm a teacher*, *I'm an office worker*. Dùng *an* khi từ đứng sau bắt đầu bằng âm u, e, o, a, i.",
+  "questions": [
+   {"n": 1, "q": "I ___ a student.", "opts": ["is", "am", "are"], "a": 1, "why": "*I* luôn đi với *am*. Khi nói thường gọn lại thành *I'm*."},
+   {"n": 2, "q": "My friend Leo ___ from Canada.", "opts": ["am", "is", "are"], "a": 1, "why": "*My friend Leo* là một người, giống như *he*, nên dùng *is*."},
+   {
+    "n": 3,
+    "q": "___ you a teacher?",
+    "opts": ["Do", "Is", "Are"],
+    "a": 2,
+    "why": "*You* đi với *are*. Câu hỏi thì đưa *are* ra đầu câu. *A teacher* không phải hành động nên không dùng *Do*."
+   },
+   {
+    "n": 4,
+    "q": "Which sentence is right?",
+    "opts": ["She is a nurse.", "She is nurse.", "She nurse."],
+    "a": 0,
+    "why": "Cần đủ hai thứ: *is* làm động từ, và *a* trước tên nghề của một người."
+   },
+   {"n": 5, "q": "They {} from Hue. (are / is)", "a": ["are"], "why": "*They* là nhiều người, dùng *are*."},
+   {"n": 6, "q": "He's {} office worker. (a / an)", "a": ["an"], "why": "*Office* bắt đầu bằng âm o, nên dùng *an* cho dễ đọc."}
+  ]
+ },
+ "listen": {
+  "title": "Three people say hello",
+  "scene": "Ba người tự giới thiệu ở câu lạc bộ. Đọc câu hỏi trước, rồi nghe.",
+  "voices": {"Mark": "am_michael", "Yuki": "af_sarah", "Sara": "bf_emma"},
+  "script": [
+   {
+    "who": "Mark",
+    "t": "Hello, everyone. My name's Mark. I'm from Australia, and I'm an English teacher.",
+    "vi": "Chào mọi người. Tôi là Mark. Tôi đến từ Úc và là giáo viên tiếng Anh."
+   },
+   {
+    "who": "Yuki",
+    "t": "Hi, I'm Yuki. I'm from Japan, but I live in Hanoi now. I work in a bank.",
+    "vi": "Chào mọi người, mình là Yuki. Mình đến từ Nhật nhưng giờ sống ở Hà Nội. Mình làm ở ngân hàng."
+   },
+   {
+    "who": "Sara",
+    "t": "Hi, I'm Sara. I'm a student. I'm 19 years old. This is my brother, Ben.",
+    "vi": "Chào mọi người, em là Sara. Em là sinh viên, 19 tuổi. Đây là Ben, anh trai em."
+   },
+   {"who": "Mark", "t": "Nice to meet you all. The class is on Monday, in Room 5.", "vi": "Rất vui được gặp mọi người. Lớp học vào thứ Hai, ở phòng 5."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What is Mark's job?",
+    "opts": ["He works in a bank", "He's a teacher", "He's a student"],
+    "a": 1,
+    "ev": "I'm from Australia, and I'm an English teacher.",
+    "why": "*English teacher* là giáo viên dạy tiếng Anh. Ngân hàng là chỗ làm của Yuki."
+   },
+   {
+    "n": 4,
+    "q": "Where does Yuki live now?",
+    "opts": ["In Hanoi", "In Australia", "In Japan"],
+    "a": 0,
+    "ev": "I'm from Japan, but I live in Hanoi now.",
+    "why": "*But* báo hiệu ý trái ngược: quê ở Nhật nhưng hiện sống ở Hà Nội. Từ *now* trong câu hỏi khớp với *now* trong lời nói."
+   },
+   {
+    "n": 5,
+    "q": "Sara is {} years old.",
+    "a": ["19", "nineteen"],
+    "ev": "I'm 19 years old.",
+    "why": "*nineTEEN* nhấn ở cuối. Nói tuổi dùng *am, is, are*, không dùng *have*."
+   },
+   {
+    "n": 6,
+    "q": "Who is Ben?",
+    "opts": ["Sara's teacher", "Sara's brother", "Sara's friend"],
+    "a": 1,
+    "ev": "This is my brother, Ben.",
+    "why": "*This is my …* dùng để giới thiệu người đứng cạnh. *Brother* là anh hoặc em trai."
+   },
+   {
+    "n": 7,
+    "q": "The class is in Room {}.",
+    "a": ["5", "five"],
+    "ev": "The class is on Monday, in Room 5.",
+    "why": "*Room* + số là tên phòng. Ngày thì đi với *on*, phòng đi với *in*."
+   }
+  ]
+ },
+ "read": {
+  "title": "Anna's message",
+  "scene": "Tối đó Anna nhắn cho Nam. Đọc rồi trả lời câu hỏi.",
+  "head": [["From", "Anna"], ["To", "Nam"]],
+  "paras": [
+   "Hi Nam, it's Anna from the English club.",
+   "It was nice to meet you today! Leo and I are at the club every Monday and Thursday.",
+   "There is a small party on Saturday at my house. My husband is a good cook, like you!",
+   "My address is 24 Green Street. Are you free?"
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "How does Anna know Nam?",
+    "opts": ["From the English club", "From work", "From school"],
+    "a": 0,
+    "ev": "Hi Nam, it's Anna from the English club.",
+    "why": "*It's Anna from …* là cách nhắc người kia nhớ mình là ai khi nhắn lần đầu."
+   },
+   {
+    "n": 9,
+    "q": "When are Anna and Leo at the club?",
+    "opts": ["On Saturdays", "Every day", "On Mondays and Thursdays"],
+    "a": 2,
+    "ev": "Leo and I are at the club every Monday and Thursday.",
+    "why": "*Every Monday* là thứ Hai hằng tuần. Thứ Bảy là ngày có tiệc."
+   },
+   {
+    "n": 10,
+    "q": "Is Anna married?",
+    "opts": ["No, she isn't", "We don't know", "Yes, she is"],
+    "a": 2,
+    "ev": "My husband is a good cook, like you!",
+    "why": "Có từ *husband* (chồng) nghĩa là cô ấy đã kết hôn. Đọc hiểu nhiều khi phải suy ra từ một từ như vậy."
+   },
+   {
+    "n": 11,
+    "q": "Anna's house is number {} on Green Street.",
+    "a": ["24", "twenty-four"],
+    "ev": "My address is 24 Green Street.",
+    "why": "Địa chỉ tiếng Anh viết số nhà trước, tên đường sau."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "Nice to meet you.", "note": "Âm cuối của *nice* là *s*, phải nghe được. *Meet you* thường nối thành *mee-tchu*."},
+  {"t": "I live in Vietnam.", "note": "*Live* có âm *v* ở cuối, nối luôn sang *in*: *li-vin*. Bỏ âm *v* thì người nghe không nhận ra từ."},
+  {"t": "What do you do?", "note": "Bốn từ nói liền thành một hơi, nhấn vào chữ *do* cuối cùng."},
+  {"t": "She's a nurse, and he's a cook.", "note": "*She's* có âm *z* nhẹ ở cuối. Thiếu nó câu thành *She a nurse*, tức là mất động từ."}
+ ],
+ "traps": [
+  {
+   "name": "*What do you do?* là hỏi nghề",
+   "t": "What do you do?",
+   "wrong": "Hiểu từng chữ thành \"Bạn làm gì?\", rồi trả lời việc đang làm lúc đó.",
+   "out": "Nhớ cả câu là một cụm hỏi nghề. Trả lời *I'm a …* hoặc *I work in …*"
+  },
+  {
+   "name": "*Where are you from?* khác *Where do you live?*",
+   "t": "Where do you live?",
+   "wrong": "Trả lời quê quán khi người ta hỏi chỗ ở hiện tại.",
+   "out": "Nghe chữ cuối: *from* là đến từ đâu, *live* là đang ở đâu."
+  },
+  {
+   "name": "*And you?* là đến lượt bạn hỏi",
+   "t": "I'm from Canada. And you?",
+   "wrong": "Trả lời xong rồi im, cuộc nói chuyện dừng lại.",
+   "out": "Trả lời câu đó, rồi luôn hỏi thêm một câu mới, ví dụ *What do you do?*"
+  }
+ ],
+ "stuck": [
+  {
+   "when": "Bạn không nghe rõ tên người kia",
+   "t": "Sorry, what's your name again?",
+   "why": "*Again* cho thấy họ đã nói rồi và bạn muốn nghe lại. Rất bình thường khi mới gặp."
+  },
+  {"when": "Bạn không biết tên nghề của mình bằng tiếng Anh", "t": "I work in a factory.", "why": "Nói nơi làm việc thay cho tên nghề. Người nghe vẫn hiểu."},
+  {"when": "Bạn hết chuyện để hỏi", "t": "Is this your first time here?", "why": "Câu này dùng được ở mọi lớp học, sự kiện, bữa tiệc."}
+ ],
+ "mistakes": [
+  {"bad": "I student.", "good": "I'm a student.", "why": "Thiếu *am* và thiếu *a*. Tiếng Anh luôn cần động từ."},
+  {"bad": "I have 20 years old.", "good": "I'm 20 years old.", "why": "Nói tuổi dùng *am, is, are*, không dùng *have*."},
+  {"bad": "I am live in Hue.", "good": "I live in Hue.", "why": "Câu đã có động từ *live* thì không thêm *am*."}
+ ],
+ "quick": [
+  {"when": "Có người bắt tay và nói tên họ. Đáp lại và nói tên bạn.", "t": "Nice to meet you. I'm Lan."},
+  {"when": "Đồng nghiệp mới hỏi bạn đến từ đâu.", "t": "I'm from Vietnam. I live in Hanoi."},
+  {"when": "Bạn muốn biết người ngồi cạnh làm nghề gì.", "t": "What do you do?"},
+  {"when": "Bạn đi cùng em gái. Giới thiệu em với bạn mình.", "t": "This is my sister, Mai."},
+  {"when": "Có người hỏi bạn có phải sinh viên không, mà bạn đã đi làm.", "t": "No, I'm not. I work in an office."},
+  {"when": "Bạn phải về trước. Chào người mới quen.", "t": "It was nice to meet you. See you later."}
+ ],
+ "scenes": [
+  {
+   "id": "club",
+   "title": "At the English club",
+   "you": "Bạn tới câu lạc bộ tiếng Anh lần đầu. Emma đến bắt chuyện. Dùng thông tin thật của bạn.",
+   "facts": [["Name", "Your name"], ["From", "Your country"], ["Home", "Your city"], ["Job", "Your job"]],
+   "them": "Emma",
+   "voice": "bf_emma",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hi! I'm Emma. What's your name?", "do": "Nói tên và chào.", "hint": "I'm … Nice to …", "model": "I'm Nam. Nice to meet you."},
+    {"t": "Nice to meet you too. Where are you from?", "do": "Nói bạn đến từ đâu, rồi hỏi lại.", "hint": "I'm from … And you?", "model": "I'm from Vietnam. And you?"},
+    {"t": "I'm from England, but I live here now. Where do you live?", "do": "Nói nơi bạn đang sống.", "hint": "I live in …", "model": "I live in Da Nang."},
+    {"t": "Oh, nice! So, what do you do?", "do": "Nói nghề của bạn, rồi hỏi nghề của Emma.", "hint": "I'm a … What do you do?", "model": "I'm a cook. What do you do?"},
+    {
+     "t": "I'm a teacher at a small school. Oh, the class starts now. Let's go in!",
+     "do": "Đồng ý và nói rất vui được gặp cô ấy.",
+     "hint": "OK. It was nice to …",
+     "model": "OK. It was nice to meet you."
+    }
+   ],
+   "twist": {
+    "from": 3,
+    "turns": [
+     {
+      "t": "Oh, nice! Sorry, what's your name again? And how do you spell it?",
+      "do": "Emma quên tên bạn. Nói lại tên và đánh vần.",
+      "hint": "I'm … It's …",
+      "model": "I'm Nam. It's N-A-M."
+     },
+     {
+      "t": "Thank you! I'm a teacher. What about you? What do you do?",
+      "do": "Nói nghề của bạn.",
+      "hint": "I'm a … / I work in …",
+      "model": "I'm a cook. I work in a small restaurant."
+     },
+     {
+      "t": "That's great. Oh, the class starts now. Let's go in!",
+      "do": "Đồng ý và nói rất vui được gặp cô ấy.",
+      "hint": "OK. It was nice to …",
+      "model": "OK. It was nice to meet you."
+     }
+    ]
+   }
+  },
+  {
+   "id": "work",
+   "title": "A new person at work",
+   "you": "Hôm nay công ty có người mới, tên David, ngồi cạnh bạn. Bạn chủ động làm quen.",
+   "facts": [["You", "Work here"], ["David", "New today"], ["Your friend", "Mai, at the next desk"]],
+   "them": "David",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "Hi there. Is this desk free?", "do": "Nói bàn còn trống, rồi nói tên bạn.", "hint": "Yes, it is. I'm …", "model": "Yes, it is. I'm Lan. Nice to meet you."},
+    {"t": "Thanks! I'm David. Today is my first day.", "do": "Hỏi David đến từ đâu.", "hint": "Where … from?", "model": "Nice to meet you, David. Where are you from?"},
+    {"t": "I'm from New York. I live near the office now. And you?", "do": "Nói nơi bạn sống.", "hint": "I live …", "model": "I live near the office too."},
+    {"t": "Great! And who is that?", "do": "Giới thiệu Mai.", "hint": "This is my friend …", "model": "This is my friend Mai. She's very nice."},
+    {"t": "Hi, Mai! Thank you both. See you at lunch!", "do": "Chào lại.", "hint": "See you …", "model": "See you at lunch!"}
+   ]
+  },
+  {
+   "id": "party",
+   "title": "At a birthday party",
+   "you": "Bạn dự tiệc sinh nhật của Anna và chỉ quen mỗi Anna. Một người khách tới bắt chuyện.",
+   "facts": [["You know", "Anna"], ["Anna is", "Your friend from the English club"], ["Tom", "You don't know him"]],
+   "them": "Tom",
+   "voice": "bm_george",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Hello! Are you a friend of Anna?",
+     "do": "Trả lời, và nói bạn quen Anna từ đâu.",
+     "hint": "Yes, I am. I'm her friend from …",
+     "model": "Yes, I am. I'm her friend from the English club."
+    },
+    {"t": "Oh, I see. I'm Tom. I'm Anna's brother.", "do": "Chào Tom và nói tên bạn.", "hint": "Nice to … I'm …", "model": "Nice to meet you, Tom. I'm Lan."},
+    {
+     "t": "Nice to meet you. Are you a student, or do you work?",
+     "do": "Nói bạn đi học hay đi làm.",
+     "hint": "I'm … / I work …",
+     "model": "I work in an office. What do you do?"
+    },
+    {"t": "I'm a cook, so the food tonight is from me! Are you hungry?", "do": "Trả lời Tom.", "hint": "Yes, I am. / No, thank you.", "model": "Yes, I am! Thank you."}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Viết 4 đến 5 câu giới thiệu bản thân để gửi vào nhóm chat của câu lạc bộ: tên, nơi ở, nghề, và một câu hỏi cho mọi người.",
+  "min": 15,
+  "max": 50,
+  "model": "Hi everyone! I'm Lan. I'm from Vietnam, and I live in Can Tho. I'm a student. This is my first English club. Where are you from?",
+  "notes": [
+   "Mỗi câu một thông tin. Câu ngắn và đúng tốt hơn câu dài mà sai.",
+   "*I'm from …, and I live in …* nối hai ý bằng *and*.",
+   "Kết bằng một câu hỏi để người khác có cớ trả lời bạn."
+  ],
+  "checks": ["Câu nào cũng có động từ (*am*, *live*, *work* …).", "Tôi có *a* hoặc *an* trước tên nghề.", "Tôi viết hoa *I*, tên người và tên nơi chốn."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "Your first class",
+  "you": "Bạn tới lớp mới. Cô Grace hỏi chuyện để làm quen. Sau đó cô gửi thông tin của bạn để bạn kiểm tra.",
+  "facts": [["Name", "Your name"], ["Class", "English 1"], ["Day", "Tuesday"], ["Home, job", "Your real information"]],
+  "them": "Grace",
+  "voice": "af_sarah",
+  "myVoice": "am_puck",
+  "turns": [
+   {"t": "Good morning, and welcome! I'm Grace, your teacher. And you are?", "do": "Nói tên và chào.", "model": "Good morning. I'm Nam. Nice to meet you."},
+   {"t": "Nice to meet you! Where do you live?", "do": "Nói nơi bạn sống.", "model": "I live in Da Nang, near the beach."},
+   {"t": "Oh, that's a nice place. And what do you do?", "do": "Nói nghề, rồi hỏi cô một câu.", "model": "I'm a cook. Where are you from?"},
+   {"t": "I'm from Canada. My husband and I live here now. This is Leo, your classmate.", "do": "Chào Leo.", "model": "Hi, Leo. Nice to meet you. I'm Nam."},
+   {"t": "Wonderful. Class is every Tuesday. I'll send you a message now. See you!", "do": "Cảm ơn và chào.", "model": "Thank you. See you on Tuesday."}
+  ],
+  "mail": {
+   "head": [["From", "Grace"]],
+   "paras": ["Hello!", "It was nice to meet you today. Here is your class information.", "Class: English 1\nDay: every Thursday\nTeacher: Grace", "Is this right?"]
+  },
+  "task": "Đọc tin nhắn và so với thẻ thông tin. Có một chỗ sai. Viết trả lời, nói cái đúng là gì.",
+  "min": 10,
+  "max": 45,
+  "answer": "Tin nhắn ghi thứ Năm. Trên thẻ và khi nói chuyện, lớp học vào thứ Ba.",
+  "model": "Hi Grace,\nThank you for your message. My class is on Tuesday, not Thursday. Is that right?\nSee you soon,\nNam",
+  "checks": [
+   "Tôi nói được tên, nơi ở và nghề, câu nào cũng có động từ.",
+   "Tôi hỏi lại cô ít nhất một câu.",
+   "Tôi trả lời mà không mở lời thoại.",
+   "Tôi tìm ra ngày bị ghi sai và viết ngày đúng."
+  ]
+ }
+}

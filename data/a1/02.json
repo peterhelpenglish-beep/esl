@@ -1,0 +1,368 @@
+{
+ "id": "a1-02",
+ "scene": "Người kia nói nhanh, bạn chỉ nghe được một nửa. Bạn không cần giả vờ hiểu. Bài này cho bạn vài câu ngắn để người ta nói lại, nói chậm hơn và đánh vần giúp bạn.",
+ "main": {
+  "title": "A name at the front desk",
+  "you": "Huy",
+  "voices": {"Clerk": "bf_emma", "Huy": "am_puck"},
+  "script": [
+   {"who": "Clerk", "t": "Good morning. You're in Room 14 with Mr. Haynes.", "vi": "Chào buổi sáng. Anh ở phòng 14 với thầy Haynes."},
+   {"who": "Huy", "t": "Sorry, can you say that again, please?", "vi": "Xin lỗi, chị nói lại được không ạ?"},
+   {"who": "Clerk", "t": "Yes, of course. Room 14, with Mr. Haynes.", "vi": "Vâng, tất nhiên. Phòng 14, với thầy Haynes."},
+   {"who": "Huy", "t": "Can you speak slowly, please? My English isn't very good.", "vi": "Chị nói chậm giúp tôi được không? Tiếng Anh của tôi chưa tốt lắm."},
+   {"who": "Clerk", "t": "No problem. Your teacher is Mr. Haynes.", "vi": "Không sao. Giáo viên của anh là thầy Haynes."},
+   {"who": "Huy", "t": "How do you spell that?", "vi": "Tên đó đánh vần thế nào ạ?"},
+   {"who": "Clerk", "t": "H-A-Y-N-E-S. Haynes.", "vi": "H-A-Y-N-E-S. Haynes."},
+   {"who": "Huy", "t": "Thank you. Room 14, Mr. Haynes.", "vi": "Cảm ơn chị. Phòng 14, thầy Haynes."}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "What is Huy's problem?",
+    "opts": ["He is late", "The woman speaks too fast", "He has no teacher"],
+    "a": 1,
+    "ev": "Can you speak slowly, please?",
+    "why": "Huy xin *speak slowly*, nghĩa là nói chậm. Người ta chỉ xin như vậy khi nghe không kịp."
+   },
+   {
+    "n": 2,
+    "q": "What does Huy ask the woman to do?",
+    "opts": ["Call Mr. Haynes", "Spell the name", "Write an email"],
+    "a": 1,
+    "ev": "How do you spell that?",
+    "why": "*How do you spell …?* là hỏi cách đánh vần từng chữ. Chị ấy đọc luôn H-A-Y-N-E-S."
+   }
+  ]
+ },
+ "words": [
+  {"t": "again", "vi": "lại, lần nữa", "eg": "Can you say that again?"},
+  {"t": "slowly", "vi": "chậm", "eg": "Please speak slowly."},
+  {"t": "spell", "vi": "đánh vần", "eg": "How do you spell your name?"},
+  {"t": "repeat", "vi": "nhắc lại", "eg": "Can you repeat the number, please?"},
+  {"t": "mean", "vi": "có nghĩa là", "eg": "What does this word mean?"},
+  {"t": "word", "vi": "từ", "eg": "I don't know this word."},
+  {"t": "understand", "vi": "hiểu", "eg": "Sorry, I don't understand."},
+  {"t": "know", "vi": "biết", "eg": "I don't know the answer."},
+  {"t": "write", "vi": "viết", "eg": "Can you write it here, please?"},
+  {"t": "letter", "vi": "chữ cái", "eg": "B is a letter."},
+  {"t": "question", "vi": "câu hỏi", "eg": "I have a question."},
+  {"t": "loud", "vi": "to, lớn tiếng", "eg": "The music is very loud."}
+ ],
+ "phrases": [
+  {"job": "Nhờ nói lại", "t": "Sorry, can you say that again, please?", "vi": "Xin lỗi, bạn nói lại được không?", "swap": ["repeat that", "say the number again"]},
+  {"job": "Nhờ nói chậm", "t": "Can you speak slowly, please?", "vi": "Bạn nói chậm giúp tôi được không?", "swap": ["a little louder", "in English"]},
+  {"job": "Hỏi đánh vần", "t": "How do you spell that?", "vi": "Từ đó đánh vần thế nào?", "swap": ["your name", "your email"]},
+  {"job": "Hỏi nghĩa", "t": "What does this word mean?", "vi": "Từ này nghĩa là gì?", "swap": ["\"sold out\"", "this sign"]},
+  {"job": "Nói chưa hiểu", "t": "Sorry, I don't understand.", "vi": "Xin lỗi, tôi không hiểu.", "swap": ["I don't know.", "I'm not sure."]},
+  {"job": "Nhờ viết ra", "t": "Can you write it down, please?", "vi": "Bạn viết ra giúp tôi được không?", "swap": ["here", "on this paper"]},
+  {"job": "Nhắc lại để chắc", "t": "Room 14, right?", "vi": "Phòng 14, đúng không?", "swap": ["Mr. Haynes", "Monday"]},
+  {"job": "Báo đã hiểu", "t": "OK, I understand now. Thank you.", "vi": "À, tôi hiểu rồi. Cảm ơn bạn.", "swap": ["I see.", "Got it."]}
+ ],
+ "grammar": {
+  "h": "*Can you …?* và *I don't …*: hai khung câu cứu bạn",
+  "p": "Muốn **nhờ** ai, dùng *Can you* + động từ gốc. Không thêm *to*, không thêm *s*. Muốn nói **không**, dùng *I don't* + động từ gốc. Tiếng Việt chỉ cần chữ \"không\", tiếng Anh cần mượn thêm *do*.",
+  "table": {
+   "head": ["Bạn muốn", "Khung câu", "Ví dụ"],
+   "rows": [
+    ["Nhờ người khác", "*Can you* + động từ", "*Can you help me, please?*"],
+    ["Nói \"không\" về mình", "*I don't* + động từ", "*I don't understand.*"],
+    ["Hỏi về người khác", "*Do you* + động từ", "*Do you know this word?*"]
+   ]
+  },
+  "note": "Thêm *please* ở cuối thì câu nhờ lịch sự hơn hẳn. Đừng nói *I no understand*, vì *no* không đứng trước động từ.",
+  "questions": [
+   {"n": 1, "q": "Can you ___ slowly, please?", "opts": ["speaks", "speak", "to speak"], "a": 1, "why": "Sau *can* là động từ gốc, không *to*, không *s*."},
+   {"n": 2, "q": "I ___ understand.", "opts": ["don't", "not", "no"], "a": 0, "why": "Nói \"không\" với động từ hành động thì mượn *do*: *don't*."},
+   {"n": 3, "q": "___ you know her name?", "opts": ["Do", "Is", "Are"], "a": 0, "why": "*Know* là động từ hành động, nên câu hỏi mượn *Do*."},
+   {
+    "n": 4,
+    "q": "Which sentence is right?",
+    "opts": ["You can help me please?", "Can you to help me?", "Can you help me?"],
+    "a": 2,
+    "why": "*Can* đứng đầu câu hỏi, rồi tới người, rồi động từ gốc."
+   },
+   {"n": 5, "q": "What does this word {}? (mean / means)", "a": ["mean"], "why": "Đã có *does* thì động từ trở về dạng gốc: *mean*."},
+   {
+    "n": 6,
+    "q": "I {} know this word. (don't / am not)",
+    "a": ["don't"],
+    "why": "*Know* là động từ hành động, dùng *don't*. *Am not* đi với nghề, tính từ: *I'm not tired*."
+   }
+  ]
+ },
+ "listen": {
+  "title": "Three short calls",
+  "scene": "Ba câu nói bạn có thể gặp mỗi ngày. Nghe xem họ cần bạn làm gì.",
+  "voices": {"Woman": "af_sarah", "Man": "am_michael", "Teacher": "bf_emma"},
+  "script": [
+   {"who": "Woman", "t": "Hello? I can't hear you. Can you speak a little louder, please?", "vi": "Alô? Tôi không nghe thấy anh. Anh nói to hơn một chút được không?"},
+   {"who": "Man", "t": "My name is Clark. That's C-L-A-R-K. My number is 555 0162.", "vi": "Tôi tên Clark. C-L-A-R-K. Số của tôi là 555 0162."},
+   {"who": "Teacher", "t": "Open your book to page 30, please. Page 30. Do you have any questions?", "vi": "Mở sách trang 30 nhé. Trang 30. Các em có câu hỏi nào không?"},
+   {"who": "Teacher", "t": "OK. Write the new words in your notebook.", "vi": "Được rồi. Viết các từ mới vào vở."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What does the woman want?",
+    "opts": ["A louder voice", "A new phone", "A slower voice"],
+    "a": 0,
+    "ev": "Can you speak a little louder, please?",
+    "why": "*Louder* là to hơn. *Slower* mới là chậm hơn. Hai từ này hay đi với *speak*, nghe kỹ để không làm ngược."
+   },
+   {
+    "n": 4,
+    "q": "The man's name is {}.",
+    "a": ["Clark"],
+    "ev": "My name is Clark. That's C-L-A-R-K. My number is 555 0162.",
+    "why": "Ông ấy đánh vần từng chữ. *K* đọc là *kay*, *C* đọc là *see*."
+   },
+   {
+    "n": 5,
+    "q": "The last four numbers are …",
+    "opts": ["0612", "0126", "0162"],
+    "a": 2,
+    "ev": "My number is 555 0162.",
+    "why": "Số điện thoại đọc từng số một: *zero one six two*. Viết ngay từng số khi nghe."
+   },
+   {
+    "n": 6,
+    "q": "The students open the book to page {}.",
+    "a": ["30", "thirty"],
+    "ev": "Open your book to page 30, please.",
+    "why": "*THIRty* nhấn ở đầu là 30. *thirTEEN* nhấn ở cuối là 13."
+   },
+   {
+    "n": 7,
+    "q": "What do the students write?",
+    "opts": ["The new words", "Their questions", "Their names"],
+    "a": 0,
+    "ev": "Write the new words in your notebook.",
+    "why": "*Notebook* là vở ghi. Câu hỏi thì cô chỉ hỏi miệng."
+   }
+  ]
+ },
+ "read": {
+  "title": "A note on the door",
+  "scene": "Huy đến phòng 14 và thấy tờ giấy này trên cửa.",
+  "head": [["Room", "14"], ["Teacher", "Mr. Haynes"]],
+  "paras": [
+   "Hello, everyone!",
+   "There is no class in this room today. Please go to Room 40 on the second floor.",
+   "We start at 9:15, not 9:00.",
+   "You need: a pen, your book, and a notebook.",
+   "Do you have a question? My phone number is 555 0117."
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "Where is the class today?",
+    "opts": ["In Room 40", "In Room 14", "On the first floor"],
+    "a": 0,
+    "ev": "Please go to Room 40 on the second floor.",
+    "why": "Tờ giấy dán ở phòng 14 nhưng bảo đi sang phòng 40. *14* và *40* nghe gần giống nhau, đọc thì phải nhìn kỹ."
+   },
+   {
+    "n": 9,
+    "q": "What time does the class start?",
+    "opts": ["9:00", "9:50", "9:15"],
+    "a": 2,
+    "ev": "We start at 9:15, not 9:00.",
+    "why": "*Not 9:00* nói rõ giờ cũ đã đổi."
+   },
+   {
+    "n": 10,
+    "q": "What do students need?",
+    "opts": ["A pen and two books", "A computer", "Only a pen"],
+    "a": 0,
+    "ev": "You need: a pen, your book, and a notebook.",
+    "why": "*Your book* là sách học, *notebook* là vở ghi. Vậy là một bút và hai quyển."
+   },
+   {
+    "n": 11,
+    "q": "A student has a question. What can she do?",
+    "opts": ["Go to Room 14", "Call Mr. Haynes", "Write on the door"],
+    "a": 1,
+    "ev": "My phone number is 555 0117.",
+    "why": "Thầy để số điện thoại ngay sau câu *Do you have a question?*, nên có gì hỏi thì gọi số đó."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "Can you say that again, please?", "note": "*Can you* đọc nhẹ và nhanh: *kən-yu*. Nhấn vào *again*."},
+  {"t": "How do you spell that?", "note": "*Spell* bắt đầu bằng *sp*, đừng thêm âm *ờ* ở giữa. Âm *l* cuối phải có."},
+  {"t": "I don't understand.", "note": "*Don't* đọc rõ, vì đó là chữ mang nghĩa \"không\". *UnderSTAND* nhấn ở cuối."},
+  {"t": "A, E, I. G, J.", "say": "A. E. I. G. J.", "note": "Các chữ hay nhầm: *A* đọc *ây*, *E* đọc *i*, *I* đọc *ai*. *G* đọc *ji*, *J* đọc *jay*."}
+ ],
+ "traps": [
+  {
+   "name": "Gật đầu dù không hiểu",
+   "t": "Do you understand?",
+   "wrong": "Trả lời *Yes* cho xong, rồi đi nhầm phòng hoặc làm sai việc.",
+   "out": "Nói *Sorry, not really. Can you say that again, please?* Người ta vui lòng nhắc lại hơn là sửa sai cho bạn."
+  },
+  {
+   "name": "Chữ *E* và chữ *I*",
+   "t": "My name is Lien. That's L-I-E-N.",
+   "wrong": "Nghe *i* thì viết chữ I, trong khi tiếng Anh đọc chữ E là *i*.",
+   "out": "Đọc lại từng chữ cho họ nghe: *L, I, E, N, right?* Sai chỗ nào họ sẽ sửa ngay."
+  },
+  {
+   "name": "*What?* nghe cộc",
+   "t": "Sorry?",
+   "wrong": "Nghe không rõ thì hỏi *What?*, người nghe tưởng bạn khó chịu.",
+   "out": "Dùng *Sorry?* lên giọng ở cuối. Một từ thôi mà lịch sự."
+  }
+ ],
+ "stuck": [
+  {"when": "Họ nhắc lại rồi mà bạn vẫn không hiểu", "t": "Can you write it down, please?", "why": "Đọc chữ dễ hơn nghe. Đưa luôn giấy hoặc điện thoại cho họ."},
+  {"when": "Bạn biết nghĩa nhưng quên từ tiếng Anh", "t": "How do you say this in English?", "why": "Chỉ vào đồ vật hoặc hình trên điện thoại khi hỏi."},
+  {
+   "when": "Ồn quá, không nghe được gì",
+   "t": "Sorry, I can't hear you.",
+   "why": "*Can't hear* là không nghe thấy tiếng. *Don't understand* là nghe được nhưng không hiểu."
+  }
+ ],
+ "mistakes": [
+  {"bad": "I no understand.", "good": "I don't understand.", "why": "Trước động từ dùng *don't*, không dùng *no*."},
+  {"bad": "Can you to repeat?", "good": "Can you repeat that, please?", "why": "Sau *can* không có *to*."},
+  {"bad": "How to spell your name?", "good": "How do you spell your name?", "why": "Câu hỏi cần *do you*. *How to spell* chỉ là một cụm từ, chưa thành câu hỏi."}
+ ],
+ "quick": [
+  {"when": "Người ta vừa đọc số phòng và bạn nghe không kịp.", "t": "Sorry, can you say that again, please?"},
+  {"when": "Nhân viên nói quá nhanh.", "t": "Can you speak slowly, please?"},
+  {"when": "Bạn phải ghi tên một người nước ngoài.", "t": "How do you spell that?"},
+  {"when": "Bạn thấy chữ *closed* trên cửa và không biết nghĩa.", "t": "Excuse me, what does this word mean?"},
+  {"when": "Có người nói với bạn một câu dài và bạn không hiểu.", "t": "Sorry, I don't understand."},
+  {"when": "Điện thoại rè, bạn không nghe thấy gì.", "t": "Sorry, I can't hear you."}
+ ],
+ "scenes": [
+  {
+   "id": "desk",
+   "title": "At the school desk",
+   "you": "Bạn đến trường hỏi lớp học của mình. Người ở quầy nói khá nhanh. Đừng ngại nhờ họ nói lại.",
+   "facts": [["You need", "Your room and your teacher's name"], ["Write down", "The room number"], ["Write down", "The name, letter by letter"]],
+   "them": "Clerk",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hi! You're in Room 13 with Ms. Wright.", "do": "Nhờ nói lại.", "hint": "Sorry, can you … again?", "model": "Sorry, can you say that again, please?"},
+    {
+     "t": "Sure. It's Room 13. And your teacher is Ms. Wright.",
+     "do": "Hỏi cách đánh vần tên cô giáo.",
+     "hint": "How do you … ?",
+     "model": "Thank you. How do you spell Wright?"
+    },
+    {"t": "It's W-R-I-G-H-T. Wright.", "do": "Nhắc lại số phòng cho chắc.", "hint": "Room …, right?", "model": "Thank you. And it's Room 13, right?"},
+    {
+     "t": "Room 13, one three. It's on the first floor. Do you have any other questions?",
+     "do": "Nói không, và cảm ơn.",
+     "hint": "No, …",
+     "model": "No, thank you. I understand now."
+    },
+    {"t": "Great. Have a good class!", "do": "Cảm ơn.", "hint": "Thank you.", "model": "Thank you. Have a good day."}
+   ],
+   "twist": {
+    "from": 2,
+    "turns": [
+     {
+      "t": "It's W-R-I-G-H-T. But she's not here today. Your teacher today is Mr. Reid.",
+      "do": "Có thay đổi. Hỏi lại tên thầy, hoặc hỏi đánh vần.",
+      "hint": "Sorry, can you spell …?",
+      "model": "Sorry, how do you spell his name?"
+     },
+     {
+      "t": "It's Mr. Reid, R-E-I-D. And the room is 30, not 13.",
+      "do": "Nhắc lại cả tên và số phòng.",
+      "hint": "Mr. …, Room …, right?",
+      "model": "Mr. Reid, Room 30, right?"
+     },
+     {"t": "Room 30, three zero. It's upstairs. Have a good class!", "do": "Cảm ơn.", "hint": "Thank you. I … now.", "model": "Thank you. I understand now."}
+    ]
+   }
+  },
+  {
+   "id": "phone",
+   "title": "A bad phone line",
+   "you": "Có người gọi tới gặp chị Mai, nhưng đường dây rất rè. Bạn cần ghi lại tên và số của họ.",
+   "facts": [["Mai", "Not here now"], ["Write down", "The caller's name"], ["Write down", "The phone number"]],
+   "them": "Caller",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Hello, this is Paul Kerr. Is Mai there, please?",
+     "do": "Nói Mai không có ở đây. Nhờ nói lại tên.",
+     "hint": "Mai isn't here. Sorry, … your name again?",
+     "model": "Sorry, Mai isn't here now. What's your name again?"
+    },
+    {"t": "It's Paul. Paul Kerr.", "do": "Hỏi đánh vần họ.", "hint": "How do you … ?", "model": "How do you spell Kerr?"},
+    {"t": "K-E-R-R. My number is 555 0139.", "do": "Nhờ đọc lại số, chậm thôi.", "hint": "Can you … slowly, please?", "model": "Can you say the number slowly, please?"},
+    {"t": "555 0139. Please tell her I called.", "do": "Đọc lại số cho chắc.", "hint": "555 …, right?", "model": "555 0139, right? OK, I'll tell her."},
+    {"t": "Thank you very much. Goodbye.", "do": "Chào.", "hint": "… Goodbye.", "model": "You're welcome. Goodbye."}
+   ]
+  },
+  {
+   "id": "class",
+   "title": "A new word in class",
+   "you": "Bạn đang trong lớp. Cô dùng một từ mới. Hỏi cho tới khi bạn hiểu.",
+   "facts": [["New word", "\"quiet\""], ["You don't know", "What it means"], ["You need", "To write it in your notebook"]],
+   "them": "Teacher",
+   "voice": "bf_emma",
+   "myVoice": "am_puck",
+   "turns": [
+    {
+     "t": "OK, everyone. Please be quiet now.",
+     "do": "Bạn không biết từ *quiet*. Hỏi nghĩa.",
+     "hint": "Sorry, what does … mean?",
+     "model": "Sorry, what does quiet mean?"
+    },
+    {
+     "t": "Good question. Quiet means no noise. Don't talk.",
+     "do": "Nói đã hiểu, rồi hỏi đánh vần.",
+     "hint": "I see. How do you … ?",
+     "model": "I see. How do you spell it?"
+    },
+    {"t": "Q-U-I-E-T.", "do": "Q là chữ khó nghe. Nhờ cô viết lên bảng.", "hint": "Can you … on the board?", "model": "Can you write it on the board, please?"},
+    {"t": "There you go. Is it OK now?", "do": "Nói đã hiểu và cảm ơn.", "hint": "Yes, I …", "model": "Yes, I understand now. Thank you."}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn nhận được tin nhắn từ lớp học mà không hiểu hết. Viết tin trả lời: nói bạn chưa hiểu, hỏi nghĩa của từ *register*, và nhờ họ nhắn lại số phòng.",
+  "min": 12,
+  "max": 45,
+  "model": "Hello, thank you for your message. Sorry, I don't understand it all. What does \"register\" mean? And can you send me the room number again, please? Thank you!",
+  "notes": [
+   "*I don't understand it all* nghĩa là hiểu một phần. Nói vậy nhẹ nhàng hơn *I don't understand*.",
+   "Mỗi điều cần hỏi viết thành một câu hỏi riêng, người đọc trả lời không bị sót."
+  ],
+  "checks": ["Tôi dùng *I don't* + động từ, không viết *I no*.", "Tôi có câu hỏi *What does … mean?*", "Tôi có câu nhờ *Can you …, please?*"]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "The language center",
+  "you": "Bạn tới trung tâm ngoại ngữ để hỏi lớp học. Nhân viên nói nhanh và có tên khó. Hỏi lại cho tới khi chắc, rồi kiểm tra tin nhắn họ gửi.",
+  "facts": [["You need", "Teacher's name, room, start time"], ["Listen for", "Room 15 or 50?"], ["Remember", "Write it down"]],
+  "them": "Officer",
+  "voice": "am_fenrir",
+  "myVoice": "af_bella",
+  "turns": [
+   {"t": "Welcome! Your class is with Ms. Leigh in Room 15.", "do": "Nhờ nói lại, chậm hơn.", "model": "Sorry, can you say that again slowly, please?"},
+   {"t": "Of course. Ms. Leigh. Room 15.", "do": "Hỏi đánh vần tên cô giáo.", "model": "Thank you. How do you spell Leigh?"},
+   {"t": "L-E-I-G-H. And the room is 15, one five.", "do": "Nhắc lại cả hai thông tin.", "model": "Ms. Leigh, Room 15, right?"},
+   {
+    "t": "Very good. The class starts at half past seven. Do you know half past seven?",
+    "do": "Trả lời thật. Chưa chắc thì hỏi nghĩa.",
+    "model": "Sorry, what does half past seven mean?"
+   },
+   {"t": "It means 7:30. I'll send you a message now, OK?", "do": "Cảm ơn.", "model": "OK, I understand now. Thank you."}
+  ],
+  "mail": {"head": [["From", "City Language Center"]], "paras": ["Hello! Here is your class.", "Teacher: Ms. Leigh\nRoom: 50\nTime: 7:30 p.m.", "Please bring your ID."]},
+  "task": "So tin nhắn với những gì bạn vừa nghe. Có một chỗ sai. Viết trả lời, và hỏi luôn nghĩa của từ *ID*.",
+  "min": 12,
+  "max": 45,
+  "answer": "Tin nhắn ghi phòng 50. Trên điện thoại nhân viên nói phòng 15, *one five*. *ID* là giấy tờ tuỳ thân.",
+  "model": "Hello, thank you for your message. Is it Room 15 or Room 50? You said Room 15. And what does \"ID\" mean? Thank you.",
+  "checks": ["Tôi nhờ nói lại hoặc nói chậm ít nhất một lần.", "Tôi hỏi đánh vần tên cô giáo.", "Tôi nhắc lại thông tin để kiểm tra.", "Tôi tìm ra số phòng bị ghi sai."]
+ }
+}

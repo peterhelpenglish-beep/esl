@@ -1,0 +1,361 @@
+{
+ "id": "a1-06",
+ "scene": "Điện thoại hết pin giữa một thành phố lạ. Bạn hỏi đường một người đi bộ, nhắc lại chỉ dẫn cho chắc, rồi nhắn cho bạn mình cách tới.",
+ "main": {
+  "title": "Where is the station?",
+  "you": "Vy",
+  "voices": {"Man": "bm_george", "Vy": "af_bella"},
+  "script": [
+   {"who": "Vy", "t": "Excuse me. Where is the train station, please?", "vi": "Xin lỗi, ga tàu ở đâu ạ?"},
+   {"who": "Man", "t": "The station? Go straight down this street.", "vi": "Ga tàu à? Đi thẳng đường này."},
+   {"who": "Vy", "t": "OK, go straight.", "vi": "Vâng, đi thẳng."},
+   {"who": "Man", "t": "Then turn left at the bank.", "vi": "Rồi rẽ trái ở chỗ ngân hàng."},
+   {"who": "Vy", "t": "Turn left at the bank. Is it far?", "vi": "Rẽ trái ở ngân hàng. Có xa không ạ?"},
+   {"who": "Man", "t": "No, it's about five minutes. The station is next to a big hotel.", "vi": "Không, khoảng năm phút. Ga nằm cạnh một khách sạn lớn."},
+   {"who": "Vy", "t": "Next to the hotel. Thank you very much!", "vi": "Cạnh khách sạn. Cảm ơn chú nhiều!"},
+   {"who": "Man", "t": "You're welcome.", "vi": "Không có gì."}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "Where does Vy turn left?",
+    "opts": ["At the bank", "At the station", "At the hotel"],
+    "a": 0,
+    "ev": "Then turn left at the bank.",
+    "why": "*At* + địa điểm cho biết rẽ ở chỗ nào. Khách sạn là mốc để nhận ra ga."
+   },
+   {
+    "n": 2,
+    "q": "Is the station far?",
+    "opts": ["No, five minutes", "No, one minute", "Yes, one hour"],
+    "a": 0,
+    "ev": "No, it's about five minutes.",
+    "why": "*About* là khoảng. *Far* là xa."
+   }
+  ]
+ },
+ "words": [
+  {"t": "straight", "vi": "thẳng", "eg": "Go straight for five minutes."},
+  {"t": "left", "vi": "bên trái", "eg": "Turn left at the bank."},
+  {"t": "right", "vi": "bên phải", "eg": "The café is on the right."},
+  {"t": "corner", "vi": "góc đường", "eg": "The shop is on the corner."},
+  {"t": "street", "vi": "con đường", "eg": "I live on this street."},
+  {"t": "bridge", "vi": "cây cầu", "eg": "Go over the bridge."},
+  {"t": "station", "vi": "nhà ga", "eg": "Where is the train station?"},
+  {"t": "bank", "vi": "ngân hàng", "eg": "There is a bank near here."},
+  {"t": "hospital", "vi": "bệnh viện", "eg": "The hospital is on King Street."},
+  {"t": "near", "vi": "gần", "eg": "Is there a pharmacy near here?"},
+  {"t": "far", "vi": "xa", "eg": "Is it far from here?"},
+  {"t": "map", "vi": "bản đồ", "eg": "Can you show me on the map?"}
+ ],
+ "phrases": [
+  {"job": "Bắt chuyện hỏi đường", "t": "Excuse me. Where is the station, please?", "vi": "Xin lỗi, nhà ga ở đâu ạ?", "swap": ["the hospital", "the bus stop"]},
+  {"job": "Hỏi có gần đây không", "t": "Is there a bank near here?", "vi": "Gần đây có ngân hàng không?", "swap": ["a pharmacy", "a toilet"]},
+  {"job": "Hỏi có xa không", "t": "Is it far?", "vi": "Có xa không?", "swap": ["near here", "ten minutes from here"]},
+  {"job": "Nhắc lại chỉ dẫn", "t": "Go straight, then turn left. OK.", "vi": "Đi thẳng, rồi rẽ trái. Vâng.", "swap": ["then turn right", "over the bridge"]},
+  {"job": "Nhờ chỉ trên bản đồ", "t": "Can you show me on the map?", "vi": "Chỉ giúp tôi trên bản đồ được không?", "swap": ["on my phone", "on this map"]},
+  {"job": "Chỉ đường cho người khác", "t": "It's next to the bank.", "vi": "Nó ở cạnh ngân hàng.", "swap": ["across from the school", "on the corner"]},
+  {"job": "Nói mình cũng không biết", "t": "Sorry, I'm not from here.", "vi": "Xin lỗi, tôi không phải người ở đây.", "swap": ["I don't know.", "I'm new here too."]},
+  {"job": "Cảm ơn", "t": "Thank you very much. That's very kind.", "vi": "Cảm ơn nhiều. Bạn tốt quá.", "swap": ["Thanks for your help.", "That's great, thanks."]}
+ ],
+ "grammar": {
+  "h": "Chỉ đường: động từ đứng đầu, và nhóm từ chỉ chỗ",
+  "p": "Khi chỉ đường, tiếng Anh **bắt đầu luôn bằng động từ**, không cần nói \"bạn\": *Go*, *Turn*, *Stop*. Khi nói một nơi ở đâu, dùng *It's* + từ chỉ chỗ. Khi nói có một nơi nào đó, dùng *There is*.",
+  "table": {
+   "head": ["Bạn muốn nói", "Khung câu", "Ví dụ"],
+   "rows": [
+    ["Chỉ đường", "Động từ gốc", "*Turn right at the school.*"],
+    ["Nơi đó ở đâu", "*It's* + chỗ", "*It's next to the bank.*"],
+    ["Ở đây có gì", "*There is a* …", "*There is a café on the corner.*"],
+    ["Hỏi có không", "*Is there a* …", "*Is there a toilet near here?*"]
+   ]
+  },
+  "note": "Bốn từ chỉ chỗ dùng nhiều nhất: *next to* (cạnh), *across from* (đối diện), *between* (ở giữa), *on the corner* (ở góc đường).",
+  "questions": [
+   {"n": 1, "q": "___ left at the hotel.", "opts": ["Turns", "You turning", "Turn"], "a": 2, "why": "Chỉ đường thì bắt đầu bằng động từ gốc."},
+   {"n": 2, "q": "___ there a bank near here?", "opts": ["Is", "Are", "Does"], "a": 0, "why": "*A bank* là một, nên hỏi *Is there*."},
+   {
+    "n": 3,
+    "q": "The café is ___ the bank and the school.",
+    "opts": ["between", "across", "next"],
+    "a": 0,
+    "why": "*Between … and …* là ở giữa hai nơi. *Next* phải đi với *to*."
+   },
+   {
+    "n": 4,
+    "q": "Which sentence is right?",
+    "opts": ["There is a park on this street.", "It is have a park here.", "Have a park on this street."],
+    "a": 0,
+    "why": "Tiếng Việt nói \"có\", nhưng tiếng Anh dùng *There is*, không dùng *have*."
+   },
+   {"n": 5, "q": "The pharmacy is next {} the hospital.", "a": ["to"], "why": "Cụm cố định: *next to*."},
+   {"n": 6, "q": "{} there any shops here? (Is / Are)", "a": ["Are"], "why": "*Shops* là nhiều, nên dùng *Are there*."}
+  ]
+ },
+ "listen": {
+  "title": "Three places",
+  "scene": "Ba người hỏi đường và được trả lời. Vẽ thử đường đi ra giấy khi nghe.",
+  "voices": {"Woman": "af_heart", "Man": "am_michael"},
+  "script": [
+   {
+    "who": "Woman",
+    "t": "The post office? Go straight, and turn right at the school. It's on the left.",
+    "vi": "Bưu điện à? Đi thẳng, rẽ phải ở trường học. Nó nằm bên trái."
+   },
+   {
+    "who": "Man",
+    "t": "The museum is far from here. Take bus 12. It stops across from the museum.",
+    "vi": "Bảo tàng xa đây lắm. Đi xe buýt số 12. Xe dừng đối diện bảo tàng."
+   },
+   {"who": "Woman", "t": "There's a pharmacy on King Street, between the bank and the café.", "vi": "Có một nhà thuốc trên đường King, ở giữa ngân hàng và quán cà phê."},
+   {"who": "Man", "t": "The toilet? It's upstairs, on the second floor, next to the elevator.", "vi": "Nhà vệ sinh à? Ở trên lầu, tầng hai, cạnh thang máy."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "Where do you turn right?",
+    "opts": ["At the school", "At the bank", "At the post office"],
+    "a": 0,
+    "ev": "Go straight, and turn right at the school.",
+    "why": "*Turn right at* + mốc. Bưu điện là nơi bạn muốn tới."
+   },
+   {
+    "n": 4,
+    "q": "How do you go to the museum?",
+    "opts": ["By bus", "On foot", "By train"],
+    "a": 0,
+    "ev": "Take bus 12.",
+    "why": "*Take* + phương tiện là đi bằng phương tiện đó. *Far* cho biết không nên đi bộ."
+   },
+   {"n": 5, "q": "The bus number is {}.", "a": ["12", "twelve"], "ev": "Take bus 12.", "why": "*Twelve* là 12, *twenty* là 20. Nghe âm *v* ở *twelve*."},
+   {
+    "n": 6,
+    "q": "What is next to the pharmacy?",
+    "opts": ["The hotel", "The school and the bank", "The bank and the café"],
+    "a": 2,
+    "ev": "There's a pharmacy on King Street, between the bank and the café.",
+    "why": "*Between A and B* nghĩa là hai bên là A và B."
+   },
+   {
+    "n": 7,
+    "q": "The toilet is on the {} floor.",
+    "a": ["second"],
+    "ev": "It's upstairs, on the second floor, next to the elevator.",
+    "why": "*Upstairs* là trên lầu. Tầng dùng số thứ tự: *second*."
+   }
+  ]
+ },
+ "read": {
+  "title": "How to find my house",
+  "scene": "Vy được mời tới nhà bạn. Đọc tin nhắn chỉ đường.",
+  "head": [["From", "Emma"], ["To", "Vy"]],
+  "paras": [
+   "Hi Vy! Here is the way to my house.",
+   "Take bus 7 and get off at the park. Go over the bridge, then turn left. That's Hill Street.",
+   "My house is number 31. It's a white house across from a small shop.",
+   "There is a big dog next door, but he's very friendly!",
+   "Call me if there is a problem. See you at 6:00!"
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "Where does Vy get off the bus?",
+    "opts": ["At the park", "At the bridge", "On Hill Street"],
+    "a": 0,
+    "ev": "Take bus 7 and get off at the park.",
+    "why": "*Get off* là xuống xe. Sau đó mới đi bộ qua cầu."
+   },
+   {
+    "n": 9,
+    "q": "What does Vy do after the bridge?",
+    "opts": ["Go straight", "Turn right", "Turn left"],
+    "a": 2,
+    "ev": "Go over the bridge, then turn left.",
+    "why": "*Then* là rồi sau đó. Đọc chỉ đường thì làm theo đúng thứ tự."
+   },
+   {"n": 10, "q": "Emma's house is number {}.", "a": ["31", "thirty-one"], "ev": "My house is number 31.", "why": "Số 7 là số xe buýt, 6:00 là giờ hẹn."},
+   {
+    "n": 11,
+    "q": "What is across from the house?",
+    "opts": ["A big dog", "A park", "A small shop"],
+    "a": 2,
+    "ev": "It's a white house across from a small shop.",
+    "why": "*Across from* là đối diện. *Next door* là nhà bên cạnh."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "Turn right at the lights.", "note": "*Right* và *lights* đều có âm *t* rõ ở cuối. *R* cong lưỡi, *L* chạm lưỡi lên răng."},
+  {"t": "Go straight.", "note": "*Straight* có ba phụ âm đầu *str*, đừng chen *ờ* vào giữa. Cuối từ có âm *t*."},
+  {"t": "It's next to the bank.", "note": "*Next to* đọc gọn thành *neks-tu*, chỉ một âm *t*."},
+  {"t": "Excuse me.", "note": "*Excuse* ở đây kết thúc bằng âm *z*: *iks-kiuz-mi*. Nhấn vào *cuse*."}
+ ],
+ "traps": [
+  {
+   "name": "*Right* có hai nghĩa",
+   "t": "It's on the right. Right?",
+   "wrong": "Nghe *right* nào cũng tưởng là rẽ phải.",
+   "out": "*On the right* và *turn right* là bên phải. *Right?* một mình ở cuối câu là \"đúng không?\""
+  },
+  {
+   "name": "*First floor* tuỳ nước",
+   "t": "It's on the first floor.",
+   "wrong": "Ở Mỹ *first floor* là tầng trệt, ở Anh là tầng trên tầng trệt. Lên nhầm tầng.",
+   "out": "Hỏi lại: *Is that upstairs?*"
+  },
+  {
+   "name": "*Block* không phải cục gạch",
+   "t": "It's two blocks from here.",
+   "wrong": "Không hiểu *block*, nên không biết đi bao xa.",
+   "out": "*Block* là đoạn đường giữa hai ngã tư. *Two blocks* là qua hai ngã tư."
+  }
+ ],
+ "stuck": [
+  {
+   "when": "Họ chỉ đường dài quá, bạn không nhớ hết",
+   "t": "Sorry, first I go straight, and then?",
+   "why": "Nhắc lại phần bạn đã hiểu rồi hỏi tiếp. Họ chỉ cần nói phần còn lại."
+  },
+  {"when": "Bạn không biết đọc tên nơi cần tới", "t": "I want to go here.", "why": "Đưa địa chỉ trên điện thoại hoặc trên giấy."},
+  {"when": "Có người hỏi đường bạn mà bạn không biết", "t": "Sorry, I'm not from here.", "why": "Trả lời vậy là đủ và lịch sự. Không cần giải thích thêm."}
+ ],
+ "mistakes": [
+  {"bad": "Where the station?", "good": "Where is the station?", "why": "Thiếu *is*."},
+  {"bad": "Have a bank near here?", "good": "Is there a bank near here?", "why": "\"Có … không?\" khi hỏi địa điểm là *Is there …?*"},
+  {"bad": "Turn to left.", "good": "Turn left.", "why": "*Left* và *right* đi thẳng sau *turn*, không có *to*."}
+ ],
+ "quick": [
+  {"when": "Bạn cần tìm nhà vệ sinh trong trung tâm mua sắm.", "t": "Excuse me, where is the toilet, please?"},
+  {"when": "Bạn đau đầu và cần mua thuốc.", "t": "Excuse me, is there a pharmacy near here?"},
+  {"when": "Người ta chỉ đường xong, bạn muốn biết có đi bộ được không.", "t": "Is it far?"},
+  {"when": "Bạn có bản đồ trong tay nhưng không biết mình ở đâu.", "t": "Can you show me on the map, please?"},
+  {"when": "Khách du lịch hỏi bạn quán cà phê, quán nằm ngay góc đường.", "t": "It's on the corner."},
+  {"when": "Có người hỏi đường ở nơi bạn mới tới lần đầu.", "t": "Sorry, I'm not from here."}
+ ],
+ "scenes": [
+  {
+   "id": "street",
+   "title": "Find the hospital",
+   "you": "Bạn đi thăm một người bạn nằm viện và bị lạc. Hỏi một người trên đường.",
+   "facts": [["You want", "City Hospital"], ["You are", "On foot"], ["Remember", "Say the directions again"]],
+   "them": "Woman",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hi, are you OK? Can I help you?", "do": "Hỏi bệnh viện ở đâu.", "hint": "Yes, please. Where is …?", "model": "Yes, please. Where is City Hospital?"},
+    {
+     "t": "City Hospital? Go straight, and turn right at the school.",
+     "do": "Nhắc lại chỉ dẫn.",
+     "hint": "Go …, then turn …",
+     "model": "Go straight, then turn right at the school."
+    },
+    {"t": "Yes. Then you can see it. It's across from the park.", "do": "Hỏi có xa không.", "hint": "Is it …?", "model": "Is it far?"},
+    {"t": "It's about ten minutes on foot.", "do": "Cảm ơn.", "hint": "Thank you …", "model": "OK. Thank you very much."},
+    {"t": "You're welcome. Have a good day!", "do": "Chào.", "hint": "You …", "model": "You too. Goodbye."}
+   ],
+   "twist": {
+    "from": 1,
+    "turns": [
+     {
+      "t": "City Hospital? Oh, it's far from here. You can't walk.",
+      "do": "Không đi bộ được. Hỏi cách đi khác.",
+      "hint": "Is there a bus? / How can I go there?",
+      "model": "Is there a bus near here?"
+     },
+     {
+      "t": "Take bus 15. The bus stop is over there, next to the bank.",
+      "do": "Nhắc lại số xe và chỗ đón.",
+      "hint": "Bus …, next to …, right?",
+      "model": "Bus 15, next to the bank, right?"
+     },
+     {
+      "t": "Bus 15, one five, next to the bank. Get off at the park.",
+      "do": "Cảm ơn, nhắc lại chỗ xuống.",
+      "hint": "Get off at … Thank you …",
+      "model": "Get off at the park. Thank you very much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tourist",
+   "title": "Help a tourist",
+   "you": "Lần này bạn là người chỉ đường. Một khách du lịch hỏi bạn trên phố nhà bạn.",
+   "facts": [["Café", "On the corner, next to the bank"], ["Museum", "Straight, then left at the bridge"], ["Time", "5 minutes on foot"]],
+   "them": "Tourist",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Excuse me. Is there a good café near here?",
+     "do": "Trả lời có, và nói ở đâu.",
+     "hint": "Yes, there is. It's …",
+     "model": "Yes, there is. It's on the corner, next to the bank."
+    },
+    {"t": "Great, thank you. And where is the museum?", "do": "Chỉ đường tới bảo tàng.", "hint": "Go …, then …", "model": "Go straight, then turn left at the bridge."},
+    {"t": "Left at the bridge, OK. Is it far?", "do": "Nói mất bao lâu.", "hint": "No, it's about …", "model": "No, it's about five minutes."},
+    {"t": "Thank you very much. You're very kind!", "do": "Đáp lại.", "hint": "You're …", "model": "You're welcome. Have a nice day!"}
+   ]
+  },
+  {
+   "id": "building",
+   "title": "Inside a big building",
+   "you": "Bạn có hẹn ở một toà nhà lớn. Hỏi bảo vệ chỗ văn phòng và nhà vệ sinh.",
+   "facts": [["You want", "Room 305"], ["You also want", "The toilet"], ["Say again", "The floor"]],
+   "them": "Guard",
+   "voice": "am_fenrir",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "Good morning. Can I help you?", "do": "Hỏi phòng 305 ở đâu.", "hint": "Where is …, please?", "model": "Good morning. Where is Room 305, please?"},
+    {
+     "t": "It's on the third floor. The elevator is on the left.",
+     "do": "Nhắc lại tầng, rồi cảm ơn.",
+     "hint": "The third …, on the …",
+     "model": "The third floor, elevator on the left. Thank you."
+    },
+    {"t": "Right. Is there anything else?", "do": "Hỏi nhà vệ sinh.", "hint": "Is there a …?", "model": "Yes. Is there a toilet on this floor?"},
+    {"t": "Yes, there is. It's next to the elevator, across from the café.", "do": "Cảm ơn.", "hint": "…", "model": "Great. Thank you very much."}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn mời một người bạn nước ngoài tới nhà. Nhắn cách đi từ trạm xe buýt tới nhà bạn, 3 đến 5 câu.",
+  "min": 18,
+  "max": 55,
+  "model": "Hi Mark! Get off the bus at the market. Go straight, and turn right at the pharmacy. My house is number 12. It's next to a small café. Call me if there is a problem!",
+  "notes": ["Mỗi câu một bước, theo đúng thứ tự người đi sẽ gặp.", "Cho một mốc dễ thấy cạnh nhà: *next to*, *across from*."],
+  "checks": ["Câu chỉ đường bắt đầu bằng động từ: *Go*, *Turn*, *Get off*.", "Tôi có ít nhất một mốc dễ nhận ra.", "Tôi không viết *turn to left* hay *turn to right*."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "Meet at the library",
+  "you": "Bạn hẹn một người bạn tên Ken ở thư viện. Hỏi đường, nhắc lại, rồi xem tin nhắn của Ken có đi đúng không.",
+  "facts": [["You want", "The city library"], ["Remember", "Every step"], ["Then", "Help Ken"]],
+  "them": "Woman",
+  "voice": "bf_emma",
+  "myVoice": "am_puck",
+  "turns": [
+   {"t": "Hello. You look lost! Can I help you?", "do": "Hỏi thư viện ở đâu.", "model": "Yes, please. Where is the city library?"},
+   {"t": "Oh, it's easy. Go straight, and turn left at the hotel.", "do": "Nhắc lại.", "model": "Go straight, and turn left at the hotel."},
+   {
+    "t": "Then go over the bridge. The library is on the right, next to the post office.",
+    "do": "Nhắc lại phần này.",
+    "model": "Go over the bridge. It's on the right, next to the post office."
+   },
+   {"t": "It's a big white building. There's a café inside too.", "do": "Hỏi có xa không.", "model": "Thank you. Is it far?"},
+   {"t": "It's about ten minutes. Turn left at the hotel, remember! Good luck!", "do": "Cảm ơn và chào.", "model": "Thank you very much. Goodbye!"}
+  ],
+  "mail": {"head": [["From", "Ken"]], "paras": ["Hi! I'm at the hotel now. Where is the library?", "I think I turn right here, and then I go over the bridge. Is that OK?"]},
+  "task": "Ken đang định đi sai một chỗ. Viết trả lời, chỉ lại đường từ khách sạn tới thư viện.",
+  "min": 12,
+  "max": 50,
+  "answer": "Ken định rẽ phải ở khách sạn. Đúng ra phải rẽ trái.",
+  "model": "Hi Ken! No, turn left at the hotel, not right. Then go over the bridge. The library is on the right, next to the post office. See you soon!",
+  "checks": [
+   "Tôi nhắc lại chỉ dẫn sau mỗi bước.",
+   "Tôi hỏi được *Where is …?* và *Is it far?*",
+   "Tôi phát hiện chỗ Ken đi sai.",
+   "Tin nhắn của tôi chỉ đường đủ các bước, đúng thứ tự."
+  ]
+ }
+}

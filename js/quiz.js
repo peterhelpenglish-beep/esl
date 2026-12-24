@@ -1,6 +1,6 @@
 // Questions, marking and feedback. A question has five fields: n, q ({} is a gap), a, ev (the proof) and why.
 import { $, $$, esc, vi, store, save, t, data } from './util.js';
-import { playerHTML } from './player.js';
+import { playerHTML, clip } from './player.js';
 
 const norm = s => s.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/^\$/, '').replace(/[.,;:!?]+$/, '').replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/ ?(dollars?|p\.?m)$/, '').trim();
 export const isRight = (q, v = '') => q.opts ? v === String(q.a) : q.a.some(a => norm(a) === norm(v));
@@ -17,20 +17,21 @@ export const letterHTML = (p, ev) => `<div class="letter"><dl>${p.head.map(([a, 
 const questionHTML = (q, ans, done) => {
   const v = ans[q.n] ?? '', off = done ? 'disabled' : '', ok = isRight(q, v);
   const field = `<input type="text" data-n="${q.n}" value="${esc(v)}" class="gap ${done ? (ok ? 'good' : 'bad') : ''}" ${off} aria-label="Question ${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
-  return `<fieldset class="item" id="item${q.n}"><legend>${esc(q.q).replace('{}', field)}</legend>${(q.opts || []).map((o, i) =>
+  return `<fieldset class="item" id="item${q.n}"><legend>${esc(q.q).replace('{}', field)}</legend>${q.audio ? clip(q.audio) : ''}${q.hint ? vi('p', q.hint, 'class="hint"') : ''}${(q.opts || []).map((o, i) =>
     `<label class="pick ${!done ? '' : i === q.a ? 'good' : String(i) === v ? 'bad' : ''}"><input type="radio" name="q${q.n}" data-n="${q.n}" value="${i}" ${String(i) === v ? 'checked' : ''} ${off}><span>${esc(o)}</span></label>`).join('')}
     ${done ? `<div class="fb ${ok ? '' : 'no'}"><p><b>${ok ? t('Right') : v ? t('Not quite') : t('Not answered')}</b>${ok ? '' : ` <span class="key">${esc(answer(q))}</span>`}</p>${vi('p', q.why)}
-      <button type="button" class="text" data-ev="${q.n}">${t('Show where it says so')}</button></div>` : ''}</fieldset>`;
+      ${q.ev ? `<button type="button" class="text" data-ev="${q.n}">${t('Show where it says so')}</button>` : ''}</div>` : ''}</fieldset>`;
 };
 
-// One set of questions with its recording or text. s keeps the answers; finished(right) is called after marking.
+// One set of questions with its recording or text, or without any (p is null). s keeps the answers; finished(right) is called after marking.
 export function mountQuiz(root, p, questions, s, finished) {
   s.ans ??= {};
-  const sound = !!p.script;
-  root.innerHTML = `<div class="cols">${sound ? `<div class="rec">${playerHTML(p)}</div>` : ''}<div class="source"></div><form></form></div>`;
+  const sound = !!p?.script;
+  root.innerHTML = `<div class="${p ? 'cols' : ''}">${sound ? `<div class="rec">${playerHTML(p)}</div>` : ''}<div class="source"></div><form></form></div>`;
   const src = $('.source', root), form = $('form', root);
   let open = !!s.done;
   const source = ev => {
+    if (!p) return;
     src.innerHTML = !sound ? letterHTML(p, ev) : open
       ? `${scriptHTML(p, ev)}<label class="switch"><input type="checkbox" data-tr> ${t('Vietnamese translation')}</label>`
       : `${vi('p', data.notes.hidden, 'class="hint"')}<button type="button" class="text" data-open>${t('Show the words now')}</button>`;

@@ -29,6 +29,8 @@ export function stop() { if (now) finish(false); }
 
 const STOP = () => t('Stop'), LISTEN = () => t('Listen');
 export const clip = src => `<button type="button" class="clip" data-clip="${esc(src)}">${LISTEN()}</button>`;
+// The same button without words, for long lists.
+export const icon = src => clip(src).replace('"clip"', '"clip icon"');
 export const playerHTML = p => `<div class="player" data-src="${esc(p.audio)}" data-dur="${p.dur}"><button type="button" class="btn" data-play>${t('Play')}</button>
   <input type="range" min="0" max="${p.dur}" step="0.1" value="0" aria-label="Position in the recording"><span class="at">0:00 / ${time(p.dur)}</span>
   <label>${t('Speed')} <select><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select></label></div>`;

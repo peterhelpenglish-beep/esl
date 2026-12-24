@@ -1,0 +1,362 @@
+{
+ "id": "a1-08",
+ "scene": "Người ta hay hỏi \"Một ngày của bạn thế nào?\". Bài này giúp bạn kể lịch thường ngày cho gọn, rồi hỏi lại để câu chuyện đi tiếp.",
+ "main": {
+  "title": "Early or late?",
+  "you": "Trang",
+  "voices": {"Ben": "bm_george", "Trang": "af_bella"},
+  "script": [
+   {"who": "Ben", "t": "You look tired, Trang. What time do you get up?", "vi": "Trông bạn mệt thế, Trang. Bạn dậy lúc mấy giờ?"},
+   {"who": "Trang", "t": "I get up at 5:30 every day.", "vi": "Ngày nào mình cũng dậy lúc 5 giờ 30."},
+   {"who": "Ben", "t": "Wow, that's early! Why?", "vi": "Ôi, sớm thế! Sao vậy?"},
+   {"who": "Trang", "t": "I always make breakfast for my family. Then I go to work at 7:00.", "vi": "Mình luôn nấu bữa sáng cho cả nhà. Rồi 7 giờ mình đi làm."},
+   {"who": "Ben", "t": "And in the evening?", "vi": "Còn buổi tối?"},
+   {"who": "Trang", "t": "I usually study English, and I sometimes watch TV. What about you?", "vi": "Mình thường học tiếng Anh, thỉnh thoảng xem TV. Còn bạn?"},
+   {"who": "Ben", "t": "I never get up early! I work at night.", "vi": "Mình chẳng bao giờ dậy sớm! Mình làm ca đêm."},
+   {"who": "Trang", "t": "Really? So you sleep in the morning?", "vi": "Thật à? Vậy bạn ngủ buổi sáng à?"}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "Why does Trang get up early?",
+    "opts": ["To study English", "To make breakfast", "To watch TV"],
+    "a": 1,
+    "ev": "I always make breakfast for my family.",
+    "why": "Ben hỏi *Why?* và câu trả lời ngay sau là lý do. Học tiếng Anh là việc buổi tối."
+   },
+   {
+    "n": 2,
+    "q": "When does Ben work?",
+    "opts": ["In the morning", "At night", "In the evening"],
+    "a": 1,
+    "ev": "I work at night.",
+    "why": "*At night* là ban đêm. Cả ba buổi kia mới dùng *in the*."
+   }
+  ]
+ },
+ "words": [
+  {"t": "get up", "vi": "thức dậy, ra khỏi giường", "eg": "I get up at six."},
+  {"t": "breakfast", "vi": "bữa sáng", "eg": "I have breakfast at home."},
+  {"t": "lunch", "vi": "bữa trưa", "eg": "We have lunch at noon."},
+  {"t": "dinner", "vi": "bữa tối", "eg": "My mother cooks dinner."},
+  {"t": "usually", "vi": "thường", "eg": "I usually walk to work."},
+  {"t": "always", "vi": "luôn luôn", "eg": "She always gets up early."},
+  {"t": "sometimes", "vi": "thỉnh thoảng", "eg": "I sometimes work on Saturday."},
+  {"t": "never", "vi": "không bao giờ", "eg": "He never drinks coffee."},
+  {"t": "start", "vi": "bắt đầu", "eg": "I start work at eight."},
+  {"t": "finish", "vi": "kết thúc", "eg": "What time do you finish work?"},
+  {"t": "sleep", "vi": "ngủ", "eg": "I sleep seven hours."},
+  {"t": "busy", "vi": "bận", "eg": "I'm very busy on Monday."}
+ ],
+ "phrases": [
+  {"job": "Nói giờ dậy", "t": "I get up at six.", "vi": "Tôi dậy lúc sáu giờ.", "swap": ["go to bed at eleven", "have lunch at noon"]},
+  {"job": "Nói thói quen", "t": "I usually have lunch at work.", "vi": "Tôi thường ăn trưa ở chỗ làm.", "swap": ["walk to school", "cook dinner"]},
+  {"job": "Nói việc hiếm khi làm", "t": "I never drink coffee.", "vi": "Tôi không bao giờ uống cà phê.", "swap": ["work on Sunday", "watch TV"]},
+  {"job": "Hỏi giờ làm một việc", "t": "What time do you start work?", "vi": "Mấy giờ bạn bắt đầu làm?", "swap": ["finish class", "go to bed"]},
+  {"job": "Hỏi thời gian rảnh", "t": "What do you do in the evening?", "vi": "Buổi tối bạn làm gì?", "swap": ["on Sunday", "after work"]},
+  {"job": "Nói về người khác", "t": "My sister works at night.", "vi": "Chị tôi làm ca đêm.", "swap": ["studies in the morning", "lives in Hue"]},
+  {"job": "Hỏi tần suất", "t": "How often do you exercise?", "vi": "Bao lâu bạn tập thể dục một lần?", "swap": ["eat out", "see your family"]},
+  {"job": "Tỏ ra quan tâm", "t": "Really? That's early!", "vi": "Thật à? Sớm thế!", "swap": ["That's late!", "That sounds nice."]}
+ ],
+ "grammar": {
+  "h": "Thói quen hằng ngày: khi nào động từ thêm *s*",
+  "p": "Nói về việc lặp đi lặp lại thì dùng động từ ở dạng đơn giản nhất. Chỉ có **một điều phải nhớ**: khi nói về *he, she, it* hoặc một người khác, động từ thêm *s*. Tiếng Việt không đổi động từ nên lỗi này ai cũng mắc.",
+  "table": {
+   "head": ["Ai", "Động từ", "Ví dụ"],
+   "rows": [
+    ["*I, you, we, they*", "giữ nguyên", "*I work at night.*"],
+    ["*he, she, it*, một người", "thêm *s* hoặc *es*", "*Ben works at night.*"],
+    ["Nói \"không\"", "*don't* hoặc *doesn't* + gốc", "*She doesn't work on Sunday.*"]
+   ]
+  },
+  "note": "*Always, usually, sometimes, never* đứng **trước** động từ chính: *I always get up early.* Nhưng đứng **sau** *am, is, are*: *I'm always busy.* Ba từ đổi đặc biệt: *have* thành *has*, *go* thành *goes*, *study* thành *studies*.",
+  "questions": [
+   {"n": 1, "q": "My brother ___ in a bank.", "opts": ["work", "works", "is work"], "a": 1, "why": "*My brother* là một người, giống *he*, nên thêm *s*."},
+   {"n": 2, "q": "I ___ up at six every day.", "opts": ["am get", "get", "gets"], "a": 1, "why": "*I* thì giữ nguyên động từ."},
+   {"n": 3, "q": "She ___ breakfast at seven.", "opts": ["haves", "have", "has"], "a": 2, "why": "*Have* đổi thành *has* khi đi với *she*."},
+   {
+    "n": 4,
+    "q": "Which sentence is right?",
+    "opts": ["Never I drink coffee.", "I never drink coffee.", "I drink never coffee."],
+    "a": 1,
+    "why": "*Never* đứng ngay trước động từ chính."
+   },
+   {"n": 5, "q": "He {} work on Sunday. (don't / doesn't)", "a": ["doesn't"], "why": "*He* dùng *doesn't*, và động từ sau đó về dạng gốc."},
+   {"n": 6, "q": "My mother {} to the market in the morning. (go)", "a": ["goes"], "why": "*Go* thêm *es* thành *goes* khi nói về một người."}
+  ]
+ },
+ "listen": {
+  "title": "A nurse's day",
+  "scene": "Một chương trình radio hỏi chuyện cô y tá Rosa. Nghe giờ giấc của cô ấy.",
+  "voices": {"Host": "am_michael", "Rosa": "af_sarah"},
+  "script": [
+   {
+    "who": "Host",
+    "t": "Today we have Rosa. She's a nurse. Rosa, what time do you start work?",
+    "vi": "Hôm nay chúng ta có Rosa. Cô ấy là y tá. Rosa, chị bắt đầu làm lúc mấy giờ?"
+   },
+   {"who": "Rosa", "t": "I start at 8:00 in the evening, and I finish at 6:00 in the morning.", "vi": "Tôi bắt đầu lúc 8 giờ tối và xong lúc 6 giờ sáng."},
+   {"who": "Host", "t": "That's a long night! What do you do after work?", "vi": "Một đêm dài đấy! Sau giờ làm chị làm gì?"},
+   {
+    "who": "Rosa",
+    "t": "I have breakfast with my son. He goes to school at 7:15. Then I sleep.",
+    "vi": "Tôi ăn sáng với con trai. Cháu đi học lúc 7 giờ 15. Rồi tôi ngủ."
+   },
+   {"who": "Rosa", "t": "On my free days, I usually go to the beach. I never cook on Sunday!", "vi": "Ngày nghỉ tôi thường ra biển. Chủ nhật tôi không bao giờ nấu ăn!"}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "When does Rosa start work?",
+    "opts": ["At 6:00 in the morning", "At 8:00 in the morning", "At 8:00 in the evening"],
+    "a": 2,
+    "ev": "I start at 8:00 in the evening, and I finish at 6:00 in the morning.",
+    "why": "*Start* là bắt đầu, *finish* là xong. Nghe luôn cụm *in the evening* phía sau."
+   },
+   {
+    "n": 4,
+    "q": "Who does she have breakfast with?",
+    "opts": ["Her husband", "The other nurses", "Her son"],
+    "a": 2,
+    "ev": "I have breakfast with my son.",
+    "why": "*Son* là con trai."
+   },
+   {"n": 5, "q": "Her son goes to school at 7:{}.", "a": ["15", "fifteen"], "ev": "He goes to school at 7:15.", "why": "*FifTEEN* nhấn cuối là 15."},
+   {
+    "n": 6,
+    "q": "What does she do on her free days?",
+    "opts": ["She goes to the beach", "She cooks", "She sleeps all day"],
+    "a": 0,
+    "ev": "On my free days, I usually go to the beach.",
+    "why": "*Usually* là thường. Chủ nhật cô ấy *never cook*."
+   },
+   {
+    "n": 7,
+    "q": "Rosa finishes work at {} in the morning.",
+    "a": ["6", "six"],
+    "ev": "I start at 8:00 in the evening, and I finish at 6:00 in the morning.",
+    "why": "*Start* là bắt đầu, *finish* là xong. Nghe đủ cả hai giờ rồi mới chọn."
+   }
+  ]
+ },
+ "read": {
+  "title": "Kenji's week",
+  "scene": "Kenji viết vài dòng về tuần của mình cho lớp tiếng Anh.",
+  "head": [["Class", "English 1"], ["Name", "Kenji"]],
+  "paras": [
+   "I'm a student and I also work in a small restaurant.",
+   "From Monday to Friday, I get up at 7:00 and I have class from 8:30 to 12:00.",
+   "I work on Tuesday and Friday evenings. I finish at 10:30, so I go to bed late.",
+   "On Saturday, I play football with my friends. On Sunday, I call my parents in Japan. My mother always asks, \"Do you eat well?\""
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "When does Kenji work?",
+    "opts": ["Two evenings a week", "On Saturday and Sunday", "Every evening"],
+    "a": 0,
+    "ev": "I work on Tuesday and Friday evenings.",
+    "why": "Thứ Ba và thứ Sáu là hai buổi tối một tuần."
+   },
+   {
+    "n": 9,
+    "q": "Why does he go to bed late?",
+    "opts": ["He plays football", "He finishes work late", "He watches TV"],
+    "a": 1,
+    "ev": "I finish at 10:30, so I go to bed late.",
+    "why": "*So* nghĩa là vì vậy. Lý do nằm ở nửa câu trước."
+   },
+   {
+    "n": 10,
+    "q": "His class finishes at {}:00.",
+    "a": ["12", "twelve"],
+    "ev": "From Monday to Friday, I get up at 7:00 and I have class from 8:30 to 12:00.",
+    "why": "*From 8:30 to 12:00*: con số sau *to* là giờ kết thúc."
+   },
+   {
+    "n": 11,
+    "q": "Where do Kenji's parents live?",
+    "opts": ["With Kenji", "Near the restaurant", "In Japan"],
+    "a": 2,
+    "ev": "On Sunday, I call my parents in Japan.",
+    "why": "Anh ấy phải gọi điện cho bố mẹ, nên họ ở xa."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "She works at night.", "note": "*Works* có hai âm cuối *k* và *s* đi liền nhau. Nghe được *s* mới biết là nói về *she*."},
+  {"t": "He watches TV.", "note": "*Watches* có thêm một âm tiết: *wat-chiz*."},
+  {"t": "I usually get up at six.", "note": "*Usually* đọc *YU-zhu-ờ-li*, nhấn đầu. *Get up at* nối thành *ge-tắp-pət*."},
+  {"t": "What time do you go to bed?", "note": "*Bed* có âm *d* cuối. Thiếu nó dễ nghe thành *bet* hoặc *be*."}
+ ],
+ "traps": [
+  {
+   "name": "*I have breakfast* không phải \"tôi có bữa sáng\"",
+   "t": "I have breakfast at seven.",
+   "wrong": "Dịch từng chữ rồi thắc mắc, hoặc tự nói *I eat the breakfast*.",
+   "out": "*Have breakfast, have lunch, have dinner* là ăn sáng, ăn trưa, ăn tối. Học nguyên cụm, không có *a* hay *the*."
+  },
+  {
+   "name": "*How often* chờ số lần, không chờ giờ",
+   "t": "How often do you exercise?",
+   "wrong": "Trả lời *At six o'clock*.",
+   "out": "Trả lời bằng tần suất: *every day*, *twice a week*, *never*."
+  },
+  {
+   "name": "*Late* và *lately*",
+   "t": "I finish late.",
+   "wrong": "Thêm *ly* thành *I finish lately*, câu đổi nghĩa thành \"dạo gần đây\".",
+   "out": "Muốn nói trễ, muộn thì chỉ dùng *late*."
+  }
+ ],
+ "stuck": [
+  {"when": "Bạn không nhớ cách nói giờ", "t": "I get up early, before six.", "why": "Nói khoảng: *before* (trước), *after* (sau), *about* (khoảng)."},
+  {"when": "Bạn không biết tên một việc", "t": "I work at home and help my family.", "why": "Nói chung chung bằng từ dễ, thay vì dừng lại tìm từ khó."},
+  {"when": "Người kia trả lời cụt ngủn", "t": "Really? Why?", "why": "Hai từ này đủ để họ kể thêm."}
+ ],
+ "mistakes": [
+  {"bad": "She work at night.", "good": "She works at night.", "why": "*She* thì động từ thêm *s*."},
+  {"bad": "I am get up at six.", "good": "I get up at six.", "why": "Đã có động từ *get up* thì không thêm *am*."},
+  {"bad": "I go to work always early.", "good": "I always go to work early.", "why": "*Always* đứng trước động từ chính."}
+ ],
+ "quick": [
+  {"when": "Đồng nghiệp mới hỏi mấy giờ bạn bắt đầu làm.", "t": "I start work at eight."},
+  {"when": "Bạn muốn biết cuối tuần người kia làm gì.", "t": "What do you do on the weekend?"},
+  {"when": "Người ta mời cà phê, mà bạn không bao giờ uống.", "t": "No, thank you. I never drink coffee."},
+  {"when": "Có người hỏi chị gái bạn làm nghề gì.", "t": "She works in a hospital."},
+  {"when": "Bạn của bạn nói dậy lúc 4 giờ sáng.", "t": "Really? That's very early! Why?"},
+  {"when": "Người ta rủ bạn học tối thứ Hai nhưng thứ Hai bạn luôn bận.", "t": "Sorry, I'm always busy on Monday."}
+ ],
+ "scenes": [
+  {
+   "id": "coworker",
+   "title": "Coffee break",
+   "you": "Giờ nghỉ, đồng nghiệp Emma ngồi xuống cạnh bạn. Kể về ngày của bạn, dùng thông tin thật.",
+   "facts": [["Get up", "Your real time"], ["Start work or class", "Your real time"], ["Evening", "What you usually do"]],
+   "them": "Emma",
+   "voice": "bf_emma",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Good morning! You're here early. What time do you get up?", "do": "Nói giờ bạn dậy.", "hint": "I get up at …", "model": "I get up at six every day."},
+    {"t": "Me too! And what do you do before work?", "do": "Kể một hai việc.", "hint": "I usually … Then I …", "model": "I usually make breakfast. Then I take the bus."},
+    {
+     "t": "Nice. I never have breakfast. What do you do in the evening?",
+     "do": "Kể việc buổi tối, rồi hỏi lại Emma.",
+     "hint": "I usually … What about you?",
+     "model": "I usually study English. What about you?"
+    },
+    {
+     "t": "I usually watch TV, and I go to bed at ten. Oh, my husband works at night, so he sleeps now.",
+     "do": "Tỏ ra quan tâm và hỏi thêm.",
+     "hint": "Really? Where does he …?",
+     "model": "Really? Where does he work?"
+    },
+    {"t": "He works at the airport. OK, back to work! See you at lunch.", "do": "Chào.", "hint": "See you …", "model": "See you at lunch!"}
+   ],
+   "twist": {
+    "from": 2,
+    "turns": [
+     {
+      "t": "Nice. Oh no, I have a problem. My son finishes school at 4:00, and I finish work at 6:00. What do you do in the afternoon?",
+      "do": "Emma đang cần nhờ. Nói buổi chiều bạn làm gì, có rảnh không.",
+      "hint": "I work until … / I'm free after …",
+      "model": "I finish at three, so I'm free. Can I help?"
+     },
+     {
+      "t": "The school is near here. Are you free at 4:00 today, or are you busy?",
+      "do": "Trả lời rõ là rảnh hay bận.",
+      "hint": "Yes, I'm free. / Sorry, I'm …",
+      "model": "Yes, I'm free at 4:00."
+     },
+     {"t": "OK, thank you for telling me! You're a good friend. See you at lunch.", "do": "Chào.", "hint": "See you …", "model": "No problem. See you at lunch!"}
+    ]
+   }
+  },
+  {
+   "id": "doctor",
+   "title": "Your sleep",
+   "you": "Bạn thấy mệt và đi khám. Bác sĩ hỏi về giờ giấc của bạn. Trả lời theo thẻ.",
+   "facts": [["Go to bed", "1:00 a.m."], ["Get up", "6:00 a.m."], ["Coffee", "4 cups every day"], ["Exercise", "Never"]],
+   "them": "Doctor",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Hello. So, you're always tired. What time do you go to bed?",
+     "do": "Trả lời theo thẻ.",
+     "hint": "I go to bed at …",
+     "model": "I go to bed at one in the morning."
+    },
+    {"t": "That's late. And what time do you get up?", "do": "Trả lời theo thẻ.", "hint": "I … at …", "model": "I get up at six."},
+    {"t": "Hmm, only five hours. Do you drink coffee?", "do": "Nói số ly mỗi ngày.", "hint": "Yes, I drink …", "model": "Yes, I drink four cups every day."},
+    {"t": "That's a lot! And how often do you exercise?", "do": "Trả lời thật.", "hint": "I …", "model": "I never exercise. I'm always busy."},
+    {
+     "t": "I see. Please go to bed before eleven, and drink only one coffee, in the morning. OK?",
+     "do": "Nhắc lại lời dặn và cảm ơn.",
+     "hint": "Before …, and … coffee. …",
+     "model": "Before eleven, and one coffee. Thank you, doctor."
+    }
+   ]
+  },
+  {
+   "id": "roommate",
+   "title": "A new roommate",
+   "you": "Bạn sắp ở chung phòng với Alex. Hỏi về giờ giấc để xem hai người có hợp không.",
+   "facts": [["You", "Get up early, study at night"], ["Alex", "Ask about his day"], ["Important", "You don't like loud music"]],
+   "them": "Alex",
+   "voice": "am_fenrir",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hi! So we're roommates now. Do you get up early?", "do": "Trả lời và hỏi lại.", "hint": "Yes, I … And you?", "model": "Yes, I get up at six. And you?"},
+    {"t": "Not me! I work in a café, so I start at noon.", "do": "Hỏi mấy giờ Alex xong việc.", "hint": "What time do you …?", "model": "What time do you finish?"},
+    {
+     "t": "I finish at nine. Then I usually play music at home.",
+     "do": "Nói buổi tối bạn học, nhờ mở nhỏ.",
+     "hint": "I study … Can you …?",
+     "model": "I study at night. Can you play it quietly, please?"
+    },
+    {"t": "Sure, no problem. I never play it after ten. Do you cook?", "do": "Trả lời.", "hint": "Yes, I … / No, I …", "model": "Yes, I usually cook dinner."},
+    {"t": "Great! We can cook together sometimes.", "do": "Đồng ý.", "hint": "That …", "model": "That sounds nice!"}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Viết 5 câu về một ngày bình thường của bạn, và 1 câu về một người trong gia đình bạn.",
+  "min": 25,
+  "max": 65,
+  "model": "I get up at six, and I usually have breakfast at home. I start work at eight. I have lunch with my friends. I finish at five, and then I cook dinner. I never go to bed late. My brother works at night, so he sleeps in the morning.",
+  "notes": ["*And then* nối hai việc xảy ra lần lượt.", "Câu cuối nói về *my brother* nên động từ có *s*: *works, sleeps*."],
+  "checks": ["Câu về người khác có *s* ở động từ.", "Tôi dùng ít nhất hai từ *always, usually, sometimes, never*, đặt đúng chỗ.", "Giờ đi với *at*, buổi đi với *in the*."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "A radio interview",
+  "you": "Một chương trình radio nhỏ phỏng vấn bạn về một ngày của bạn. Sau đó họ gửi bản tóm tắt để bạn kiểm tra.",
+  "facts": [["Get up", "5:45"], ["Work", "From 8:00 to 4:30"], ["Evening", "English class, Monday and Wednesday"], ["Never", "Watch TV"]],
+  "them": "Host",
+  "voice": "af_heart",
+  "myVoice": "am_puck",
+  "turns": [
+   {"t": "Hello, and welcome! First question: what time do you get up?", "do": "Trả lời theo thẻ.", "model": "Hello. I get up at 5:45."},
+   {"t": "Wow, that's early! And when do you work?", "do": "Nói giờ làm.", "model": "I work from 8:00 to 4:30."},
+   {"t": "I see. What do you do in the evening?", "do": "Kể việc buổi tối.", "model": "I have an English class on Monday and Wednesday."},
+   {"t": "Great! And do you watch TV after class?", "do": "Trả lời theo thẻ.", "model": "No, I never watch TV."},
+   {"t": "That's interesting. And what about your family? What do they do?", "do": "Kể một câu về một người trong nhà.", "model": "My sister works in a hotel."},
+   {"t": "Thank you so much. I'll send you the text now.", "do": "Cảm ơn.", "model": "Thank you. Goodbye."}
+  ],
+  "mail": {
+   "head": [["From", "City Radio"], ["Subject", "Your day"]],
+   "paras": [
+    "Hello! Here is our text about you:",
+    "\"Our guest gets up at 5:45 and works from 8:00 to 4:30. In the evening, our guest has an English class on Monday and Friday, and never watches TV.\"",
+    "Is everything right?"
+   ]
+  },
+  "task": "So đoạn viết với thẻ của bạn. Có một chỗ sai. Viết trả lời, nói cái đúng.",
+  "min": 8,
+  "max": 40,
+  "answer": "Họ ghi lớp học thứ Hai và thứ Sáu. Trên thẻ là thứ Hai và thứ Tư.",
+  "model": "Hello, thank you for the text. One thing is wrong. My English class is on Monday and Wednesday, not Friday. Everything else is right.",
+  "checks": ["Tôi nói giờ với *at*, khoảng giờ với *from … to*.", "Tôi đặt *never* trước động từ.", "Khi nói về người nhà, động từ có *s*.", "Tôi tìm ra ngày bị ghi sai."]
+ }
+}

@@ -12,7 +12,7 @@ export const table = t => `<table class="tbl" lang="vi"><thead><tr>${t.head.map(
 
 // The name under which progress is saved. Sites on the same GitHub account share one storage, so it must be unique.
 const KEY = 'everyday-english-v1';
-export let store = { units: {}, wrong: {}, track: 'c' };
+export let store = { units: {}, wrong: {}, deck: {}, checks: {}, track: 'c' };
 try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { }
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
 export const stateOf = id => store.units[id] ??= { q: {}, scenes: {}, dictation: {} };
@@ -35,6 +35,7 @@ export const code = id => id.toUpperCase().replace(/-0?/, '.');
 export const levelOf = id => id.slice(0, 2);
 export const trackOf = id => /[ct]/.test(id[3]) ? id[3] : null; // c: work, t: school, null: everyone
 export const TRACKS = { c: 'Work', t: 'School' };
+export const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const unitsOf = level => data.units.filter(u => levelOf(u.id) === level && [null, store.track].includes(trackOf(u.id)));
 
 // Loads one unit and puts each recording next to the line it belongs to.
@@ -48,7 +49,7 @@ export async function getUnit(id) {
     Object.assign(u[part], { audio: src, dur });
     u[part].script.forEach((x, i) => { x.at = at[i]; });
   }
-  for (const part of ['phrases', 'sounds', 'traps', 'stuck']) u[part].forEach((x, i) => { x.audio = sound[`${part}/${i}`].src; });
+  for (const part of ['words', 'phrases', 'sounds', 'traps', 'stuck', 'quick']) u[part].forEach((x, i) => { x.audio = sound[`${part}/${i}`].src; });
   for (const s of [...u.scenes, u.mission]) for (const [name, turns] of [['turns', s.turns], ['twist', s.twist?.turns || []]]) turns.forEach((x, i) => {
     x.audio = sound[`${s.id}/${name}/${i}`].src;
     x.modelAudio = sound[`${s.id}/${name}/${i}/model`].src;

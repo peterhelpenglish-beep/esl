@@ -6,23 +6,25 @@ import { startRecording, stopRecording } from './record.js';
 import { letterHTML } from './quiz.js';
 import { ticksHTML } from './unit.js';
 import { recordMission, goalsHTML } from './progress.js';
+import { addUnit } from './deck.js';
 
 const card = c => `<div class="card">${vi('p', c.you)}<dl>${c.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
 const ROUNDS = ['With help', 'On your own', 'With a surprise'];
 
-export function playPage(u, id) {
+// random: the learner came here from "a random situation"
+export function playPage(u, id, random) {
   const c = u.scenes.find(x => x.id === id) || u.scenes[0], s = stateOf(u.id), N = data.notes;
   const rounds = c.twist ? 3 : 2, done = s.scenes[c.id] || 0, exit = `#unit/${u.id}`;
-  app.innerHTML = `<div class="wrap page"><p><a href="${exit}">${t('Back to the unit')}</a></p><h1>${esc(c.title)}</h1>${card(c)}
-    <ol class="rounds">${ROUNDS.slice(0, rounds).map((x, i) => `<li><button type="button" class="btn ${i === Math.min(done, rounds - 1) ? '' : 'line'}" data-round="${i}">${t(x)}</button>${vi('p', N.rounds[i])}</li>`).join('')}</ol></div>`;
+  app.innerHTML = `<div class="wrap page"><p><a href="${random ? '#review' : exit}">${t(random ? 'Back to review' : 'Back to the unit')}</a></p><h1>${esc(c.title)}</h1>${card(c)}
+    <ol class="rounds">${ROUNDS.slice(0, rounds).map((x, i) => `<li><button type="button" class="btn ${i === (random ? 1 : Math.min(done, rounds - 1)) ? '' : 'line'}" data-round="${i}">${t(x)}</button>${vi('p', N.rounds[i])}</li>`).join('')}</ol></div>`;
   $$('[data-round]').forEach(b => { b.onclick = () => {
     const r = +b.dataset.round, turns = r === 2 ? [...c.turns.slice(0, c.twist.from), ...c.twist.turns] : c.turns;
     talk(c, turns, r === 0, answers => {
       s.scenes[c.id] = Math.max(done, r + 1); save();
       app.innerHTML = `<div class="wrap page"><h1>${t('Listen to yourself')}</h1>${vi('p', N.compare)}${reviewHTML(c, turns, answers)}
-        <p class="row onward"><button type="button" class="btn line" data-more>${t('Choose another round')}</button><a class="btn" href="${exit}">${t('Back to the unit')}</a></p></div>`;
+        <p class="row onward"><button type="button" class="btn line" data-more>${t('Choose another round')}</button>${random ? `<a class="btn" href="#mix">${t('Another situation')}</a>` : `<a class="btn" href="${exit}">${t('Back to the unit')}</a>`}</p></div>`;
       mountReview(turns, answers);
-      $('[data-more]').onclick = () => { stop(); playPage(u, id); };
+      $('[data-more]').onclick = () => { stop(); playPage(u, id, random); };
     });
   }; });
   scrollTo(0, 0);
@@ -74,7 +76,7 @@ function mountReview(turns, answers) {
 export function missionPage(u) {
   const m = u.mission, s = stateOf(u.id), N = data.notes, exit = `#unit/${u.id}`;
   app.innerHTML = `<div class="wrap page"><p><a href="${exit}">${t('Back to the unit')}</a></p><h1>${t('Final mission')}</h1>${card(m)}<ul class="rules">${N.missionrules.map(x => vi('li', x)).join('')}</ul>
-    <p><button type="button" class="btn" data-go>${t('Start the call')}</button></p></div>`;
+    <p><button type="button" class="btn" data-go>${t('Start')}</button></p></div>`;
   $('[data-go]').onclick = () => talk(m, m.turns, false, write);
   scrollTo(0, 0);
 
@@ -94,6 +96,7 @@ export function missionPage(u) {
       const all = $$('[data-tick]').every(x => x.checked);
       stop();
       recordMission(u.id, all);
+      addUnit(u);
       const g = s.mission.done ? 'cando' : all ? 'later' : 'more';
       app.innerHTML = `<div class="wrap page"><h1>${t(g === 'cando' ? 'Can do' : 'Mission done')}</h1>${vi('p', N.result[g], 'class="lead"')}${goalsHTML(u.id)}<p class="row onward"><a class="btn" href="${exit}">${t('Back to the unit')}</a></p></div>`;
       scrollTo(0, 0);

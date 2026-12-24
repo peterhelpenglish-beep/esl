@@ -1,11 +1,9 @@
 // What counts as learned, mistakes to review, and what to do next.
-import { $, app, esc, vi, md, store, save, stateOf, data, getUnit, unitsOf, code, t } from './util.js';
-import { mountQuiz } from './quiz.js';
+import { $, app, esc, vi, md, store, save, stateOf, data, unitsOf, code, t } from './util.js';
+import { missed, dueCount } from './deck.js';
 
-const DAY = 864e5, GAPS = [1, 3, 7]; // days until the next look at a mistake; right three times in a row clears it
-const AGAIN = 7 * DAY; // the final mission counts for good when it is done again after this long
-const today = () => new Date().setHours(0, 0, 0, 0);
-const PARTS = ['main', 'listen', 'read'];
+const DAY = 864e5, AGAIN = 7 * DAY; // the final mission counts for good when it is done again after this long
+const PARTS = ['main', 'listen', 'read', 'grammar'];
 
 // The three things that make a unit "Can do".
 export function goals(id) {
@@ -30,7 +28,7 @@ export function record(id, part, questions, right) {
   const s = stateOf(id).q[part];
   s.total = questions.length;
   s.best = Math.max(s.best ?? 0, right.length);
-  for (const q of questions) if (!right.includes(q)) store.wrong[`${id}/${part}/${q.n}`] = { step: 0, due: today() + DAY };
+  for (const q of questions) if (!right.includes(q)) missed(id, part, q.n);
   save();
 }
 export function recordMission(id, ticks) {
@@ -40,12 +38,19 @@ export function recordMission(id, ticks) {
   save();
 }
 
-const due = () => Object.entries(store.wrong).filter(([, w]) => w.due <= Date.now());
+// Checkpoints: the first half of a level, the second half, and the whole level. Offered once their units are written.
+export function checksOf(level) {
+  const list = unitsOf(level), half = Math.ceil(list.length / 2);
+  return [[`${level}-1`, list.slice(0, half)], [`${level}-2`, list.slice(half)], [level, list]].filter(([, us]) => us.every(u => u.ready)).map(([id, units]) => ({ id, units, whole: id === level }));
+}
 function nextStep() {
-  const n = due().length, ready = data.levels.flatMap(l => unitsOf(l.id)).filter(u => u.ready);
-  if (n) return { href: '#review', text: t('Review mistakes'), why: 'review' };
+  const n = dueCount(), ready = data.levels.flatMap(l => unitsOf(l.id)).filter(u => u.ready);
+  if (n) return { href: '#review/today', text: t('Review now'), why: 'review', n };
   const again = ready.find(u => { const m = store.units[u.id]?.mission; return m?.first && !m.done && Date.now() - m.first >= AGAIN; });
   if (again) return { href: `#mission/${again.id}`, text: t('Do the mission again'), why: 'again', u: again };
+  const practiced = u => ['Practiced', 'Can do'].includes(status(u.id));
+  const check = data.levels.flatMap(l => checksOf(l.id)).find(c => !store.checks[c.id] && c.units.every(practiced));
+  if (check) return { href: `#check/${check.id}`, text: t('Take the checkpoint'), why: 'check' };
   const open = ready.find(u => status(u.id) === 'Learning');
   if (open) return { href: `#unit/${open.id}`, text: t('Continue'), why: 'open', u: open };
   const fresh = ready.find(u => status(u.id) === 'Not started');
@@ -54,14 +59,19 @@ function nextStep() {
 export const nextHTML = () => {
   const x = nextStep();
   if (!x) return `<div class="next">${vi('p', data.notes.next.none)}</div>`;
-  return `<div class="next"><div>${x.u ? `<h2>${code(x.u.id)} ${esc(x.u.title)}</h2>` : ''}${vi('p', data.notes.next[x.why])}</div><a class="btn" href="${x.href}">${x.text}</a></div>`;
+  return `<div class="next"><div>${x.u ? `<h2>${code(x.u.id)} ${esc(x.u.title)}</h2>` : ''}${vi('p', data.notes.next[x.why].replace('{n}', x.n))}</div><a class="btn" href="${x.href}">${x.text}</a></div>`;
 };
 
+export const checkRow = c => {
+  const s = store.checks[c.id], n = c.units;
+  return `<li><a href="#check/${c.id}"><span class="what"><b>${c.whole ? `${c.id.toUpperCase()}: ${t('Whole level')}` : `${code(n[0].id)}–${code(n.at(-1).id)}`}</b><small lang="vi">${esc(data.notes[c.whole ? 'checkwhole' : 'checkhalf'])}</small></span><span class="tag ${s ? (s.best >= 0.8 * s.total ? 's-practiced' : 's-learning') : ''}">${s ? `${s.best}/${s.total}` : t('Not started')}</span></a></li>`;
+};
 export function progressPage() {
-  const n = data.notes, started = data.units.filter(u => store.units[u.id]), waiting = Object.keys(store.wrong).length, now = due().length;
+  const n = data.notes, started = data.units.filter(u => store.units[u.id]), checks = data.levels.flatMap(l => checksOf(l.id)).filter(c => store.checks[c.id]);
   app.innerHTML = `<div class="wrap page"><h1>${t('Your progress')}</h1>${nextHTML()}
     <section class="part"><h2>${t('Situations')}</h2>${started.length ? started.map(u => `<article class="row-unit"><h3><a href="#unit/${u.id}">${code(u.id)} ${esc(u.title)}</a> ${tag(u.id)}</h3>${goalsHTML(u.id)}</article>`).join('') : vi('p', n.empty)}</section>
-    <section class="part"><h2>${t('Mistakes to review')}</h2>${vi('p', n.mistakes)}<p><b lang="vi">${esc(n.count.replace('{now}', now).replace('{later}', waiting - now))}</b></p>${waiting ? `<p><a class="btn ${now ? '' : 'line'}" href="#review">${t('Review mistakes')}</a></p>` : ''}</section>
+    ${checks.length ? `<section class="part"><h2>${t('Checkpoints')}</h2><ul class="units">${checks.map(checkRow).join('')}</ul></section>` : ''}
+    <p class="onward"><a class="btn line" href="#review">${t('Open your review book')}</a></p>
     <section class="part"><h2>${t('Keep a copy')}</h2>${vi('p', n.backup)}<p class="row"><button class="btn line" type="button" data-save>${t('Download progress')}</button><label class="btn line">${t('Restore from a file')}<input type="file" accept=".json,application/json"></label></p><p class="said" role="status" lang="vi"></p></section></div>`;
   $('[data-save]').onclick = () => {
     const a = document.createElement('a');
@@ -79,31 +89,4 @@ export function progressPage() {
       $('.said').textContent = n.restored;
     } catch { $('.said').textContent = n.badfile; }
   };
-}
-
-/* Review: one earlier mistake at a time, with its recording or text */
-export async function reviewPage() {
-  const all = Object.entries(store.wrong), list = (due().length ? due() : all).sort((a, b) => a[1].due - b[1].due).slice(0, 20), total = list.length;
-  let right = 0;
-  const step = async () => {
-    const [key, w] = list.shift() || [];
-    if (!key) {
-      app.innerHTML = `<div class="wrap page"><h1>${t('Review mistakes')}</h1>${total ? `<p class="score"><b>${right}/${total}</b></p>` : vi('p', data.notes.noreview)}${nextHTML()}</div>`;
-      return;
-    }
-    const [id, part, n] = key.split('/'), u = await getUnit(id), p = u[part], q = p.questions.find(x => x.n === +n);
-    if (location.hash !== '#review') return;
-    if (!q) { delete store.wrong[key]; save(); return step(); } // the question no longer exists
-    app.innerHTML = `<div class="wrap page"><p class="lead">${total - list.length} / ${total}</p><h1>${esc(p.title)}</h1><div class="quiz"></div><p class="after"></p></div>`;
-    mountQuiz($('.quiz'), p, [q], { once: true }, ok => {
-      if (ok.length) {
-        right++; w.step++;
-        if (w.step >= GAPS.length) delete store.wrong[key]; else w.due = today() + GAPS[w.step] * DAY;
-      } else Object.assign(w, { step: 0, due: today() + DAY });
-      $('.after').innerHTML = `<button type="button" class="btn">${list.length ? t('Next') : t('Finish')}</button>`;
-      $('.after button').onclick = step;
-    });
-    scrollTo(0, 0);
-  };
-  await step();
 }

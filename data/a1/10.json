@@ -1,0 +1,377 @@
+{
+ "id": "a1-10",
+ "scene": "Ngày đầu ở lớp mới hoặc chỗ làm mới. Bạn cần chào mọi người, hỏi chỗ này chỗ kia ở đâu, mượn đồ, và điền một tờ mẫu đơn.",
+ "main": {
+  "title": "Welcome to the office",
+  "you": "Bao",
+  "voices": {"Kim": "af_sarah", "Bao": "am_puck"},
+  "script": [
+   {"who": "Kim", "t": "Good morning! Are you the new assistant?", "vi": "Chào buổi sáng! Anh là trợ lý mới phải không?"},
+   {"who": "Bao", "t": "Yes, I am. I'm Bao. It's my first day.", "vi": "Vâng. Tôi là Bảo. Hôm nay là ngày đầu của tôi."},
+   {
+    "who": "Kim",
+    "t": "Welcome! I'm Kim. This is your desk, and that's our manager's office.",
+    "vi": "Chào mừng anh! Tôi là Kim. Đây là bàn của anh, kia là phòng quản lý."
+   },
+   {"who": "Bao", "t": "Thank you. Do I need a password for the computer?", "vi": "Cảm ơn chị. Máy tính có cần mật khẩu không ạ?"},
+   {"who": "Kim", "t": "Yes, you do. Here it is. And please fill in this form.", "vi": "Có. Đây ạ. Và anh điền giúp tờ mẫu này nhé."},
+   {"who": "Bao", "t": "Sure. Can I borrow a pen, please?", "vi": "Vâng. Cho tôi mượn cây bút được không?"},
+   {"who": "Kim", "t": "Of course. We have a meeting at 10:00 in Room 2.", "vi": "Tất nhiên. Mình có cuộc họp lúc 10 giờ ở phòng 2."},
+   {"who": "Bao", "t": "10:00, Room 2. Thanks for your help, Kim.", "vi": "10 giờ, phòng 2. Cảm ơn chị đã giúp, Kim."}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "What does Bao need to do now?",
+    "opts": ["Buy a pen", "Go to a meeting", "Fill in a form"],
+    "a": 2,
+    "ev": "And please fill in this form.",
+    "why": "*Fill in* là điền vào. Cuộc họp tới 10 giờ mới bắt đầu."
+   },
+   {
+    "n": 2,
+    "q": "What does Bao borrow?",
+    "opts": ["A pen", "A desk", "A computer"],
+    "a": 0,
+    "ev": "Can I borrow a pen, please?",
+    "why": "*Borrow* là mượn. Bàn và máy tính là của công việc."
+   }
+  ]
+ },
+ "words": [
+  {"t": "manager", "vi": "quản lý", "eg": "My manager is very kind."},
+  {"t": "desk", "vi": "bàn làm việc", "eg": "Your desk is next to the window."},
+  {"t": "form", "vi": "mẫu đơn", "eg": "Please fill in this form."},
+  {"t": "password", "vi": "mật khẩu", "eg": "I need a password for the computer."},
+  {"t": "meeting", "vi": "cuộc họp", "eg": "The meeting starts at ten."},
+  {"t": "break", "vi": "giờ nghỉ", "eg": "We have a break at noon."},
+  {"t": "borrow", "vi": "mượn", "eg": "Can I borrow your pen?"},
+  {"t": "help", "vi": "giúp đỡ", "eg": "Can you help me, please?"},
+  {"t": "need", "vi": "cần", "eg": "I need a new notebook."},
+  {"t": "first", "vi": "đầu tiên", "eg": "Today is my first day."},
+  {"t": "homework", "vi": "bài tập về nhà", "eg": "Do we have homework today?"},
+  {"t": "signature", "vi": "chữ ký", "eg": "Put your signature here."}
+ ],
+ "phrases": [
+  {"job": "Nói mình là người mới", "t": "It's my first day.", "vi": "Hôm nay là ngày đầu của tôi.", "swap": ["first class", "first week"]},
+  {"job": "Hỏi chỗ", "t": "Where is the meeting room?", "vi": "Phòng họp ở đâu ạ?", "swap": ["my desk", "the toilet"]},
+  {"job": "Mượn đồ", "t": "Can I borrow a pen, please?", "vi": "Cho tôi mượn cây bút được không?", "swap": ["your book", "a phone charger"]},
+  {"job": "Nhờ giúp", "t": "Can you help me with this form?", "vi": "Bạn giúp tôi điền mẫu này được không?", "swap": ["the computer", "my homework"]},
+  {"job": "Hỏi mình có cần làm gì không", "t": "Do I need a password?", "vi": "Tôi có cần mật khẩu không?", "swap": ["an ID card", "to sign here"]},
+  {"job": "Hỏi giờ nghỉ", "t": "What time is the break?", "vi": "Mấy giờ thì nghỉ?", "swap": ["the meeting", "lunch"]},
+  {"job": "Nói đã làm xong", "t": "I'm finished. Is this right?", "vi": "Tôi xong rồi. Thế này đúng chưa?", "swap": ["Is this OK?", "What's next?"]},
+  {"job": "Cảm ơn", "t": "Thanks for your help.", "vi": "Cảm ơn bạn đã giúp.", "swap": ["your time", "the pen"]}
+ ],
+ "grammar": {
+  "h": "*my, your, his, her* và *'s*: đồ của ai",
+  "p": "Tiếng Việt đặt người sở hữu ở sau: \"bàn **của tôi**\". Tiếng Anh thì ngược lại, **người đứng trước, đồ đứng sau**: *my desk*. Với tên người, thêm *'s* rồi mới tới đồ: *Kim's desk* là bàn của Kim.",
+  "table": {
+   "head": ["Người", "Của người đó", "Ví dụ"],
+   "rows": [
+    ["*I*", "*my*", "*This is my desk.*"],
+    ["*you*", "*your*", "*Is this your pen?*"],
+    ["*he*, *she*", "*his*, *her*", "*Her name is Kim.*"],
+    ["*we*, *they*", "*our*, *their*", "*Our manager is kind.*"],
+    ["Tên người", "tên + *'s*", "*Kim's office is here.*"]
+   ]
+  },
+  "note": "*His* là của anh ấy, *her* là của cô ấy: chọn theo **người có đồ**, không theo món đồ. Đừng nhầm *your* (của bạn) với *you're* (*you are*).",
+  "questions": [
+   {
+    "n": 1,
+    "q": "This is Kim. ___ desk is over there.",
+    "opts": ["She", "His", "Her"],
+    "a": 2,
+    "why": "Kim ở bài này là phụ nữ nên dùng *Her*. *She* là \"cô ấy\", không phải \"của cô ấy\"."
+   },
+   {"n": 2, "q": "Excuse me, is this ___ pen?", "opts": ["your", "you're", "you"], "a": 0, "why": "Trước một món đồ thì dùng *your*."},
+   {"n": 3, "q": "Where is ___ office?", "opts": ["manager the", "the manager's", "the manager"], "a": 1, "why": "Phòng của quản lý: thêm *'s* vào *manager*."},
+   {"n": 4, "q": "We love ___ new teacher.", "opts": ["us", "we", "our"], "a": 2, "why": "*We* có dạng sở hữu là *our*."},
+   {"n": 5, "q": "He's new here. {} name is Bao. (His / He)", "a": ["His"], "why": "\"Tên của anh ấy\" là *His name*."},
+   {"n": 6, "q": "They have a big office. {} office is on the second floor. (Their / They)", "a": ["Their"], "why": "*They* có dạng sở hữu là *Their*."}
+  ]
+ },
+ "listen": {
+  "title": "First day at school",
+  "scene": "Buổi học đầu tiên. Cô giáo dặn vài điều. Nghe và ghi lại.",
+  "voices": {"Teacher": "bf_emma", "Student": "am_michael"},
+  "script": [
+   {"who": "Teacher", "t": "Good morning, and welcome to English 1. My name is Helen Ford.", "vi": "Chào buổi sáng, chào mừng tới lớp English 1. Cô tên là Helen Ford."},
+   {"who": "Teacher", "t": "Our class is from 9:00 to 11:30. We have a break at 10:15.", "vi": "Lớp mình học từ 9 giờ đến 11 giờ 30. Mình nghỉ giải lao lúc 10 giờ 15."},
+   {"who": "Student", "t": "Excuse me, do we need a book?", "vi": "Thưa cô, mình có cần sách không ạ?"},
+   {
+    "who": "Teacher",
+    "t": "Yes, you do. It's the green book. You can buy it in the school shop for 12 dollars.",
+    "vi": "Có. Là quyển sách màu xanh lá. Các em mua ở cửa hàng của trường, giá 12 đô."
+   },
+   {"who": "Teacher", "t": "Please turn off your phones, and write your name on this form.", "vi": "Các em tắt điện thoại và viết tên vào tờ này nhé."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What time is the break?",
+    "opts": ["At 9:00", "At 11:30", "At 10:15"],
+    "a": 2,
+    "ev": "We have a break at 10:15.",
+    "why": "Ba mốc giờ: 9:00 bắt đầu, 10:15 nghỉ, 11:30 kết thúc."
+   },
+   {"n": 4, "q": "What color is the book?", "opts": ["Blue", "Red", "Green"], "a": 2, "ev": "It's the green book.", "why": "Màu đứng trước món đồ: *the green book*."},
+   {"n": 5, "q": "The book costs {} dollars.", "a": ["12", "twelve"], "ev": "You can buy it in the school shop for 12 dollars.", "why": "*For* + số tiền là với giá."},
+   {
+    "n": 6,
+    "q": "What do the students do with their phones?",
+    "opts": ["Turn them off", "Put them on the desk", "Give them to the teacher"],
+    "a": 0,
+    "ev": "Please turn off your phones, and write your name on this form.",
+    "why": "*Turn off* là tắt, *turn on* là bật."
+   },
+   {
+    "n": 7,
+    "q": "They write their {} on the form.",
+    "a": ["name", "names"],
+    "ev": "Please turn off your phones, and write your name on this form.",
+    "why": "Tờ đơn này chỉ cần tên."
+   }
+  ]
+ },
+ "read": {
+  "title": "A new student form",
+  "scene": "Bảo cũng đăng ký một lớp học tối. Đây là tờ đơn anh ấy đã điền.",
+  "head": [["School", "City Evening School"], ["Form", "New student"]],
+  "paras": [
+   "First name: Bao\nLast name: Le\nDate of birth: May 8, 2001\nNationality: Vietnamese",
+   "Phone: 555 0143\nEmail: bao.le@mail.example",
+   "Class: English 2, Tuesday and Thursday, 6:30 p.m.",
+   "In an emergency, call: Hoa Le (sister), 555 0175",
+   "Signature: Bao Le",
+   "Please bring this form and a photo to Room 8."
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "What is Bao's last name?",
+    "opts": ["Bao", "Le", "Hoa"],
+    "a": 1,
+    "ev": "Last name: Le",
+    "why": "*Last name* là họ, *first name* là tên. Tiếng Việt viết họ trước nên rất hay điền ngược."
+   },
+   {
+    "n": 9,
+    "q": "Who is Hoa?",
+    "opts": ["Bao's wife", "Bao's sister", "Bao's teacher"],
+    "a": 1,
+    "ev": "In an emergency, call: Hoa Le (sister), 555 0175",
+    "why": "*In an emergency* là khi có chuyện khẩn cấp. Người trong ngoặc là quan hệ với bạn."
+   },
+   {
+    "n": 10,
+    "q": "When is his class?",
+    "opts": ["On Tuesday and Thursday", "Every evening", "On Monday and Thursday"],
+    "a": 0,
+    "ev": "Class: English 2, Tuesday and Thursday, 6:30 p.m.",
+    "why": "*Tuesday* là thứ Ba, *Thursday* là thứ Năm. Hai từ này nhìn và nghe đều gần giống."
+   },
+   {
+    "n": 11,
+    "q": "He brings the form and a {} to Room 8.",
+    "a": ["photo"],
+    "ev": "Please bring this form and a photo to Room 8.",
+    "why": "*Bring* là mang theo. *Photo* là ảnh."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "Can I borrow your pen?", "note": "*Pen* có âm *e* ngắn. Đọc thành *pan* là cái chảo."},
+  {"t": "Where's the manager's office?", "note": "*Manager's* có âm *z* ở cuối, nối sang *office*: *MA-ni-dʒə-zó-fis*."},
+  {"t": "Her desk is here.", "note": "*Her* có âm *h* hơi thở ra. *Desk* có hai âm cuối *s* và *k*."},
+  {"t": "Thanks for your help.", "note": "*Thanks* bắt đầu bằng *th*, lưỡi giữa răng. *Help* có đủ *l* và *p* ở cuối."}
+ ],
+ "traps": [
+  {
+   "name": "*First name* không phải họ",
+   "t": "First name, please.",
+   "wrong": "Điền họ vào ô *First name* vì tiếng Việt viết họ trước.",
+   "out": "*First name* là tên bạn hay được gọi. *Last name*, *family name*, *surname* đều là họ."
+  },
+  {
+   "name": "*Do you mind …?* trả lời ngược",
+   "t": "Do you mind if I sit here?",
+   "wrong": "Muốn nói đồng ý nên đáp *Yes*, thành ra là \"có, tôi phiền\".",
+   "out": "Đồng ý thì nói *No, not at all* hoặc *Please, sit down*."
+  },
+  {
+   "name": "Ngày tháng kiểu Mỹ",
+   "t": "Your start date is 5/8.",
+   "say": "Your start date is May eighth.",
+   "wrong": "Đọc 5/8 là ngày 5 tháng 8.",
+   "out": "Ở Mỹ viết tháng trước: 5/8 là ngày 8 tháng 5. Viết chữ cho chắc: *May 8*."
+  }
+ ],
+ "stuck": [
+  {"when": "Bạn không biết điền gì vào một ô", "t": "What do I write here?", "why": "Chỉ vào ô đó khi hỏi."},
+  {"when": "Bạn quên tên người vừa giới thiệu", "t": "I'm sorry, what's your name again?", "why": "Ngày đầu ai cũng quên. Hỏi sớm đỡ ngại hơn hỏi muộn."},
+  {"when": "Bạn không biết phải làm gì tiếp", "t": "What can I do now?", "why": "Câu này cho thấy bạn chủ động, rất hợp ngày đầu đi làm."}
+ ],
+ "mistakes": [
+  {"bad": "This is desk of me.", "good": "This is my desk.", "why": "Người đứng trước, đồ đứng sau: *my desk*."},
+  {"bad": "Can you borrow me a pen?", "good": "Can I borrow a pen?", "why": "Người mượn là *I*. Nhờ người khác cho mượn thì nói *Can you lend me a pen?*"},
+  {"bad": "She name is Kim.", "good": "Her name is Kim.", "why": "\"Tên của cô ấy\" là *Her name*."}
+ ],
+ "quick": [
+  {"when": "Bạn bước vào văn phòng ngày đầu tiên, có người nhìn bạn.", "t": "Good morning. I'm new here. It's my first day."},
+  {"when": "Bạn cần ký giấy mà không có bút.", "t": "Excuse me, can I borrow a pen, please?"},
+  {"when": "Có một ô trên mẫu đơn bạn không hiểu.", "t": "Sorry, what do I write here?"},
+  {"when": "Bạn không tìm thấy phòng họp.", "t": "Excuse me, where is the meeting room?"},
+  {"when": "Đồng nghiệp vừa chỉ bạn cách dùng máy in.", "t": "Thanks for your help!"},
+  {"when": "Bạn làm xong việc được giao.", "t": "I'm finished. What can I do now?"}
+ ],
+ "scenes": [
+  {
+   "id": "office",
+   "title": "First day at work",
+   "you": "Ngày đầu đi làm ở một công ty nhỏ. Quản lý đón bạn ở cửa.",
+   "facts": [["Name", "Your name"], ["Need", "Your desk, a password"], ["Meeting", "Listen for the time and room"]],
+   "them": "Manager",
+   "voice": "am_michael",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Good morning! Can I help you?",
+     "do": "Chào, nói tên và nói đây là ngày đầu.",
+     "hint": "Good morning. I'm … It's my …",
+     "model": "Good morning. I'm Lan. It's my first day."
+    },
+    {
+     "t": "Welcome, welcome! I'm Peter, the manager. Come in, please.",
+     "do": "Chào và hỏi bàn của bạn ở đâu.",
+     "hint": "Nice to … Where is my …?",
+     "model": "Nice to meet you, Peter. Where is my desk?"
+    },
+    {
+     "t": "It's right here, next to the window. And this is your computer.",
+     "do": "Hỏi có cần mật khẩu không.",
+     "hint": "Do I need …?",
+     "model": "Great. Do I need a password?"
+    },
+    {"t": "Yes. It's on this paper. And we have a team meeting at 9:30 in Room 4.", "do": "Nhắc lại giờ và phòng.", "hint": "9:30, …", "model": "9:30, Room 4. OK."},
+    {"t": "Perfect. Any questions?", "do": "Hỏi một câu, hoặc nói chưa có.", "hint": "Where is …? / No, …", "model": "Yes. Where is the toilet, please?"},
+    {"t": "The toilet and the kitchen are at the end of the hall. Good luck today!", "do": "Cảm ơn.", "hint": "Thanks …", "model": "Thanks for your help."}
+   ],
+   "twist": {
+    "from": 2,
+    "turns": [
+     {
+      "t": "It's here, but the computer isn't ready. I'm sorry. Do you have your own laptop today?",
+      "do": "Có hoặc không. Nếu không, hỏi mình làm gì trước được.",
+      "hint": "Yes, I do. / No, … What can I do now?",
+      "model": "No, I don't. What can I do now?"
+     },
+     {
+      "t": "No problem at all. Please fill in this form first, and then meet the team at 9:30 in Room 4.",
+      "do": "Nhắc lại, và mượn bút.",
+      "hint": "OK. The form, then … Can I borrow …?",
+      "model": "OK. The form, then Room 4 at 9:30. Can I borrow a pen?"
+     },
+     {"t": "Here's a pen. Take your time, and ask me if you have a question.", "do": "Cảm ơn.", "hint": "Thanks …", "model": "Thanks for your help."}
+    ]
+   }
+  },
+  {
+   "id": "school",
+   "title": "First day at school",
+   "you": "Bạn vào lớp mới, chưa quen ai. Bắt chuyện với bạn ngồi cạnh và hỏi vài điều.",
+   "facts": [["You need", "A book, the break time"], ["Problem", "You have no pen"], ["Be friendly", "Ask her name"]],
+   "them": "Student",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Hi! Are you new here?", "do": "Trả lời và nói tên.", "hint": "Yes, … I'm …", "model": "Yes, it's my first day. I'm Nam."},
+    {
+     "t": "Nice to meet you, Nam. Sit here! The teacher is very nice.",
+     "do": "Cảm ơn và hỏi tên bạn ấy.",
+     "hint": "Thank you. What's …?",
+     "model": "Thank you. What's your name?"
+    },
+    {"t": "I'm Julia. Do you have the book?", "do": "Nói chưa có, hỏi mua ở đâu.", "hint": "No, I … Where can I …?", "model": "No, I don't. Where can I buy it?"},
+    {
+     "t": "In the school shop, on the first floor. We can look at my book today.",
+     "do": "Cảm ơn, rồi mượn bút.",
+     "hint": "Thanks! Can I …?",
+     "model": "Thanks! Can I borrow a pen too?"
+    },
+    {"t": "Sure, here you are. The break is at 10:15. Let's have a coffee together!", "do": "Đồng ý.", "hint": "Good …", "model": "Good idea! Thank you, Julia."}
+   ]
+  },
+  {
+   "id": "form",
+   "title": "Fill in a form together",
+   "you": "Bạn đăng ký thẻ thư viện. Nhân viên hỏi, bạn trả lời để họ điền giúp.",
+   "facts": [["First name", "Your first name"], ["Last name", "Your last name (spell it)"], ["Phone", "555 0121"], ["Need", "A photo"]],
+   "them": "Clerk",
+   "voice": "bf_emma",
+   "myVoice": "af_bella",
+   "turns": [
+    {
+     "t": "Hello! Would you like a library card?",
+     "do": "Nói có và nhờ giúp điền đơn.",
+     "hint": "Yes, please. Can you help me …?",
+     "model": "Yes, please. Can you help me with the form?"
+    },
+    {"t": "Of course. What's your last name?", "do": "Nói họ và đánh vần.", "hint": "It's …", "model": "It's Tran. T-R-A-N."},
+    {"t": "Thank you. And your first name?", "do": "Nói tên.", "hint": "My first name is …", "model": "My first name is Lan."},
+    {"t": "And your phone number, please?", "do": "Đọc số điện thoại.", "hint": "It's 555 …", "model": "It's 555 0121."},
+    {
+     "t": "Great. Now I need a photo and your signature here.",
+     "do": "Hỏi lại chỗ ký, hoặc đưa ảnh.",
+     "hint": "Here is … Do I sign …?",
+     "model": "Here is my photo. Do I sign here?"
+    },
+    {"t": "Yes, right there. All done! Your card is ready.", "do": "Cảm ơn.", "hint": "…", "model": "Thank you very much for your help."}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn vừa xong ngày đầu tiên. Viết tin nhắn cho một người bạn: chỗ mới thế nào, bạn gặp ai, và ngày mai mấy giờ bắt đầu.",
+  "min": 20,
+  "max": 60,
+  "model": "Hi Mai! Today is my first day at work. My desk is next to a big window. My manager's name is Peter, and he's very kind. We have a meeting every morning at 9:30. I'm tired, but I'm happy. How is your day?",
+  "notes": ["*My manager's name* là tên của quản lý tôi: hai lần sở hữu đi liền nhau.", "*I'm tired, but I'm happy* cho người đọc biết cảm xúc chỉ bằng một câu."],
+  "checks": ["Tôi dùng *my, his, her* hoặc *'s* đúng thứ tự, người trước, đồ sau.", "Mỗi câu đều có động từ.", "Tôi có một câu hỏi cho bạn mình."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "Your first morning",
+  "you": "Sáng đầu tiên ở trường tiếng Anh nơi bạn vừa nhận việc phụ giảng. Hỏi những điều cần biết, rồi sửa thông tin trên thẻ của bạn.",
+  "facts": [["First name", "Minh"], ["Last name", "Do"], ["Job", "Class assistant"], ["Phone", "555 0136"]],
+  "them": "Assistant",
+  "voice": "af_sarah",
+  "myVoice": "am_puck",
+  "turns": [
+   {
+    "t": "Good morning! You're the new class assistant, right?",
+    "do": "Trả lời, nói tên và nói đây là ngày đầu.",
+    "model": "Yes, I am. I'm Minh Do. It's my first day.",
+    "modelSay": "Yes, I am. I'm Minh Doe. It's my first day."
+   },
+   {
+    "t": "Welcome! I'm Rita. This is your desk, and the teachers' room is next door.",
+    "do": "Cảm ơn và hỏi một điều bạn cần biết.",
+    "model": "Thank you, Rita. What time is the first class?"
+   },
+   {"t": "The first class starts at 8:45, and the break is at 10:00. Now, I need your phone number for your ID card.", "do": "Đọc số.", "model": "It's 555 0136."},
+   {"t": "555 0136. And how do you spell your last name?", "do": "Đánh vần họ.", "model": "It's D-O. Do.", "modelSay": "It's D, O. Doe."},
+   {"t": "Thank you. Please sign this form. Do you have a pen?", "do": "Mượn bút, hoặc nói đã có.", "model": "No, I don't. Can I borrow a pen, please?"},
+   {"t": "Here you are. I'll make your card now. Have a great first day!", "do": "Cảm ơn.", "model": "Thanks for your help, Rita."}
+  ],
+  "mail": {
+   "head": [["From", "Rita"], ["Subject", "Your ID card"]],
+   "paras": ["Hi! Is this information right?", "First name: Do\nLast name: Minh\nJob: class assistant\nPhone: 555 0136", "Please tell me before lunch."]
+  },
+  "task": "So với thẻ thông tin của bạn. Có một lỗi mà người Việt rất hay gặp. Viết trả lời để Rita sửa.",
+  "min": 8,
+  "max": 40,
+  "answer": "Họ và tên bị đổi chỗ. Tên (*first name*) là Minh, họ (*last name*) là Do.",
+  "model": "Hi Rita, thank you. My first name and last name are wrong. My first name is Minh, and my last name is Do. My phone number is right.",
+  "checks": ["Tôi chào, nói tên và nói đây là ngày đầu.", "Tôi hỏi được ít nhất một điều mình cần biết.", "Tôi đánh vần và đọc số rõ ràng.", "Tôi phát hiện họ và tên bị đổi chỗ."]
+ }
+}

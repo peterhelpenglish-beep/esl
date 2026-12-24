@@ -1,6 +1,6 @@
 // The home page with the route from A1 to B2, and the list of situations in a level.
 import { $$, app, esc, vi, store, save, data, unitsOf, trackOf, code, TRACKS, t } from './util.js';
-import { nextHTML, status, tag } from './progress.js';
+import { nextHTML, status, tag, checksOf, checkRow } from './progress.js';
 
 const ROW = 104; // height of one level on the route, in pixels
 const y = i => ROW * i + ROW / 2;
@@ -30,13 +30,14 @@ export function homePage() {
 export function levelPage(id) {
   const l = data.levels.find(x => x.id === id);
   if (!l) return homePage();
-  const list = unitsOf(id), forked = list.some(u => trackOf(u.id));
+  const list = unitsOf(id), forked = list.some(u => trackOf(u.id)), checks = checksOf(id);
   const row = u => {
-    const body = `<span class="plate">${code(u.id)}</span><span class="what"><b>${esc(u.title)}</b><span lang="vi">${esc(u.vi)}</span><small lang="vi">${esc(u.mission)}</small></span>`;
+    const body = `<span class="plate">${code(u.id)}</span><span class="what"><b>${esc(u.title)}</b><span lang="vi">${esc(u.vi)}</span><small lang="vi">${esc(u.mission)}</small><small class="focus" lang="vi"><b>${esc(data.notes.focus)}</b> ${esc(u.focus)}<br><b>${esc(data.notes.topic)}</b> ${esc(u.topic)}</small></span>`;
     return `<li>${u.ready ? `<a href="#unit/${u.id}">${body}${tag(u.id)}</a>` : `<div class="soon">${body}<span class="tag">${t('Coming soon')}</span></div>`}</li>`;
   };
   app.innerHTML = `<div class="wrap page"><h1>${id.toUpperCase()}</h1>${vi('p', l.can, 'class="lead"')}
     ${forked ? `<h2 class="group">${t('For everyone')}</h2>` : ''}<ul class="units">${list.filter(u => !trackOf(u.id)).map(row).join('')}</ul>
-    ${forked ? `<h2 class="group">${t('Your branch')}</h2>${trackPicker()}<ul class="units">${list.filter(u => trackOf(u.id)).map(row).join('')}</ul>` : ''}</div>`;
+    ${forked ? `<h2 class="group">${t('Your branch')}</h2>${trackPicker()}<ul class="units">${list.filter(u => trackOf(u.id)).map(row).join('')}</ul>` : ''}
+    ${checks.length ? `<h2 class="group">${t('Checkpoints')}</h2>${vi('p', data.notes.checks)}<ul class="units">${checks.map(checkRow).join('')}</ul>` : ''}</div>`;
   mountTrack(() => levelPage(id));
 }

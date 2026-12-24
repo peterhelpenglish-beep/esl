@@ -6,9 +6,9 @@ import re
 
 VIETNAMESE = re.compile("[ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹáàãéèíìóòõúùýĩũ]")
 # Fields written in Vietnamese. Everything else must be in English.
-EXPLAIN = {"vi", "why", "scene", "job", "h", "p", "table", "note", "notes", "name", "wrong", "out", "when", "you", "do", "task", "answer", "checks", "mission", "can"}
+EXPLAIN = {"vi", "why", "scene", "job", "h", "p", "table", "note", "notes", "name", "wrong", "out", "when", "focus", "topic", "you", "do", "task", "answer", "checks", "mission", "can"}
 TURNS = {"a1": (6, 8), "a2": (8, 12), "b1": (12, 16), "b2": (16, 20)}
-LEAST = {"phrases": 8, "sounds": 4, "traps": 3, "stuck": 3, "mistakes": 3, "scenes": 3}
+LEAST = {"words": 12, "quick": 6, "phrases": 8, "sounds": 4, "traps": 3, "stuck": 3, "mistakes": 3, "scenes": 3}
 QUESTIONS = {"main": 2, "listen": 5, "read": 4}
 err = []
 
@@ -26,7 +26,7 @@ def english(where, x, key=""):
     elif isinstance(x, list):
         for v in x:
             english(where, v, key)
-    elif isinstance(x, str) and VIETNAMESE.search(x) and x != "café" and "café" not in x:
+    elif isinstance(x, str) and VIETNAMESE.search(re.sub("café", "", x, flags=re.I)):
         err.append(f"{where}: Vietnamese in the English field '{key}': {x[:60]}")
 
 
@@ -40,11 +40,24 @@ def scene(where, s, hints):
         err.append(f"{where}: fewer than 4 turns")
 
 
+def answers(at, q):
+    if not q.get("why"):
+        err.append(f"{at}: no explanation")
+    if "opts" in q:
+        if not (isinstance(q["a"], int) and 0 <= q["a"] < len(q["opts"])) or len(set(q["opts"])) < 3:
+            err.append(f"{at}: needs three different choices, one of them the answer")
+    elif q["q"].count("{}") != 1:
+        err.append(f"{at}: needs exactly one gap")
+
+
 def unit(uid):
     level, number = uid.split("-")
     base = f"data/{level}/{number}"
-    u, sound = load(base + ".json"), load(base + ".audio.json")
+    u = load(base + ".json")
+    sound = load(base + ".audio.json") if os.path.exists(base + ".audio.json") else {}
     english(uid, u)
+    if "=>" in json.dumps(u):
+        err.append(f"{uid}: a drafting mark (=>) was left in the text")
     if u["id"] != uid:
         err.append(f"{uid}: the file says it is {u['id']}")
     for k, n in LEAST.items():
@@ -57,6 +70,17 @@ def unit(uid):
         err.append(f"{uid}: the dialogue needs two different voices")
     if not u["scenes"][0].get("twist"):
         err.append(f"{uid}: the first role-play has no surprise")
+    words = [w["t"].lower() for w in u["words"]]
+    if len(set(words)) != len(words):
+        err.append(f"{uid}: a word is listed twice")
+    for w in u["words"]:
+        if not re.search(rf"\b{re.escape(w['t'])}\b", w["eg"], re.I):
+            err.append(f"{uid}: the example of '{w['t']}' does not use the word in this form")
+    drills = u["grammar"]["questions"]
+    if len(drills) < 6 or [q["n"] for q in drills] != list(range(1, len(drills) + 1)):
+        err.append(f"{uid}: needs at least 6 grammar questions, numbered from 1")
+    for q in drills:
+        answers(f"{uid}, grammar question {q['n']}", q)
     ns = []
     for part, least in QUESTIONS.items():
         p = u[part]
@@ -68,14 +92,8 @@ def unit(uid):
             ns.append(q["n"])
             if not any(q["ev"] in x for x in texts):
                 err.append(f"{at}: the evidence is not in the text")
-            if not q.get("why"):
-                err.append(f"{at}: no explanation")
-            if "opts" in q:
-                if not (isinstance(q["a"], int) and 0 <= q["a"] < len(q["opts"])):
-                    err.append(f"{at}: the answer is not one of the choices")
-            elif q["q"].count("{}") != 1:
-                err.append(f"{at}: needs exactly one gap")
-            elif not any(re.search(rf"\b{re.escape(a)}\b", q["ev"], re.I) for a in q["a"]):
+            answers(at, q)
+            if "opts" not in q and not any(re.search(rf"\b{re.escape(a)}\b", q["ev"], re.I) for a in q["a"]):
                 err.append(f"{at}: no accepted answer is in the evidence")
     if ns != list(range(1, len(ns) + 1)):
         err.append(f"{uid}: question numbers are not in sequence")
@@ -90,6 +108,9 @@ def unit(uid):
     # Every line has a recording that was made from its present text.
     from tools.make_audio import SPEED, jobs, name_of
     for key, lines in jobs(u):
+        for _, text in lines:
+            if re.search(r"\d", text):
+                err.append(f"{uid}: the voice would have to guess the number in '{text}'")
         x = sound.get(key)
         if not x or not os.path.exists(x["src"]):
             err.append(f"{uid}: no recording for {key}. Run tools/make_audio.py")
@@ -109,6 +130,9 @@ for l, common, branch in [("a1", 10, 0), ("a2", 10, 0), ("b1", 6, 4), ("b2", 6, 
     if got != [common, branch, branch]:
         err.append(f"units.json: {l} has {got}, needs {[common, branch, branch]}")
 ready = [u["id"] for u in course["units"] if u.get("ready")]
+for u in course["units"]:
+    if not u.get("focus") or not u.get("topic"):
+        err.append(f"units.json: {u['id']} has no grammar focus or word topic")
 for i in ready:
     unit(i)
 

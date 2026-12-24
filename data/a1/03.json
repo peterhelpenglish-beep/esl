@@ -1,0 +1,334 @@
+{
+ "id": "a1-03",
+ "scene": "Bạn muốn đi bảo tàng. Bạn cần hỏi giờ mở cửa, giá vé, và ghi đúng số điện thoại để đặt. Sai một con số là lỡ cả buổi.",
+ "main": {
+  "title": "Calling the museum",
+  "you": "Mai",
+  "voices": {"Clerk": "am_michael", "Mai": "af_bella"},
+  "script": [
+   {"who": "Clerk", "t": "City Museum, good morning.", "vi": "Bảo tàng Thành phố xin chào."},
+   {"who": "Mai", "t": "Hello. What time do you open?", "vi": "Chào anh. Mấy giờ bên anh mở cửa ạ?"},
+   {"who": "Clerk", "t": "We're open from 9:30 to 6:00, Tuesday to Sunday.", "vi": "Chúng tôi mở từ 9 giờ 30 đến 6 giờ, thứ Ba đến Chủ nhật."},
+   {"who": "Mai", "t": "And how much is a ticket?", "vi": "Giá vé là bao nhiêu ạ?"},
+   {"who": "Clerk", "t": "It's 12 dollars. For students, it's 7.", "vi": "12 đô. Sinh viên thì 7 đô."},
+   {"who": "Mai", "t": "I'm a student. Two tickets, please, for Saturday.", "vi": "Em là sinh viên. Cho em hai vé, ngày thứ Bảy."},
+   {"who": "Clerk", "t": "OK. For groups and questions, call 555 0184.", "vi": "Được. Đi theo nhóm hoặc có câu hỏi thì gọi 555 0184."},
+   {"who": "Mai", "t": "555 0184. Thank you!", "vi": "555 0184. Cảm ơn anh!"}
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "What does Mai want to know?",
+    "opts": ["Opening times and prices", "The way to the museum", "The name of the museum"],
+    "a": 0,
+    "ev": "What time do you open?",
+    "why": "Mai hỏi hai điều: *What time …?* là hỏi giờ, *How much …?* là hỏi giá."
+   },
+   {
+    "n": 2,
+    "q": "When is the museum closed?",
+    "opts": ["On Monday", "On Sunday", "On Tuesday"],
+    "a": 0,
+    "ev": "We're open from 9:30 to 6:00, Tuesday to Sunday.",
+    "why": "Mở *Tuesday to Sunday* là từ thứ Ba tới hết Chủ nhật. Ngày còn lại là thứ Hai."
+   }
+  ]
+ },
+ "words": [
+  {"t": "ticket", "vi": "vé", "eg": "How much is a ticket?"},
+  {"t": "price", "vi": "giá", "eg": "The price is on the door."},
+  {"t": "open", "vi": "mở cửa", "eg": "The shop is open now."},
+  {"t": "closed", "vi": "đóng cửa", "eg": "The museum is closed on Monday."},
+  {"t": "hour", "vi": "giờ, tiếng đồng hồ", "eg": "The film is one hour long."},
+  {"t": "minute", "vi": "phút", "eg": "Wait one minute, please."},
+  {"t": "today", "vi": "hôm nay", "eg": "We are open today."},
+  {"t": "tomorrow", "vi": "ngày mai", "eg": "See you tomorrow!"},
+  {"t": "week", "vi": "tuần", "eg": "I go there every week."},
+  {"t": "early", "vi": "sớm", "eg": "The museum opens early."},
+  {"t": "late", "vi": "trễ, muộn", "eg": "Sorry, I'm late."},
+  {"t": "half", "vi": "một nửa", "eg": "It's half past eight."}
+ ],
+ "phrases": [
+  {"job": "Hỏi giờ mở cửa", "t": "What time do you open?", "vi": "Mấy giờ bên bạn mở cửa?", "swap": ["close", "start"]},
+  {"job": "Hỏi giá", "t": "How much is a ticket?", "vi": "Một vé bao nhiêu tiền?", "swap": ["this", "a coffee"]},
+  {"job": "Hỏi giờ hiện tại", "t": "What time is it?", "vi": "Mấy giờ rồi?", "swap": ["now", "in London"]},
+  {"job": "Nói giờ", "t": "It's half past eight.", "vi": "Tám rưỡi.", "swap": ["eight thirty", "ten to nine"]},
+  {"job": "Hỏi số điện thoại", "t": "What's your phone number?", "vi": "Số điện thoại của bạn là gì?", "swap": ["room number", "email"]},
+  {"job": "Nói từ mấy giờ đến mấy giờ", "t": "From nine to five.", "vi": "Từ chín giờ đến năm giờ.", "swap": ["Monday to Friday", "7:00 to 9:30"]},
+  {"job": "Đọc lại số", "t": "555 0184, right?", "vi": "555 0184, đúng không?", "swap": ["Twelve dollars", "Nine thirty"]},
+  {"job": "Mua số lượng", "t": "Two tickets, please.", "vi": "Cho tôi hai vé.", "swap": ["One student ticket", "Three coffees"]}
+ ],
+ "grammar": {
+  "h": "*at, on, from … to*: đặt giờ và ngày vào câu",
+  "p": "Tiếng Việt nói \"lúc 9 giờ\", \"vào thứ Hai\". Tiếng Anh cũng có từ riêng cho từng loại: **giờ** đi với *at*, **ngày và thứ** đi với *on*, **khoảng** thì dùng *from … to*. Học theo cặp, đừng học từng từ rời.",
+  "table": {
+   "head": ["Dùng với", "Từ", "Ví dụ"],
+   "rows": [
+    ["Giờ", "*at*", "*The film starts at 7:30.*"],
+    ["Thứ, ngày", "*on*", "*We're closed on Monday.*"],
+    ["Từ … đến …", "*from … to*", "*from 9:00 to 5:00*"],
+    ["Buổi trong ngày", "*in the*", "*in the morning*"]
+   ]
+  },
+  "note": "Hỏi giờ dùng *What time*, hỏi giá dùng *How much*. Riêng ban đêm nói *at night*, không nói *in the night*.",
+  "questions": [
+   {"n": 1, "q": "The shop opens ___ 9:00.", "opts": ["in", "on", "at"], "a": 2, "why": "Giờ cụ thể đi với *at*."},
+   {"n": 2, "q": "We are closed ___ Sunday.", "opts": ["on", "in", "at"], "a": 0, "why": "Thứ trong tuần đi với *on*."},
+   {"n": 3, "q": "___ is a ticket? It's 7 dollars.", "opts": ["How many", "How much", "What time"], "a": 1, "why": "Câu trả lời là tiền nên câu hỏi phải là *How much*."},
+   {"n": 4, "q": "___ do you close? At six.", "opts": ["How much", "What day", "What time"], "a": 2, "why": "*At six* là giờ, nên hỏi *What time*."},
+   {"n": 5, "q": "The museum is open {} 9:30 to 6:00.", "a": ["from"], "why": "*From … to …* luôn đi thành cặp."},
+   {"n": 6, "q": "I study in {} morning.", "a": ["the"], "why": "Cụm cố định: *in the morning, in the afternoon, in the evening*."}
+  ]
+ },
+ "listen": {
+  "title": "The swimming pool",
+  "scene": "Đây là tổng đài tự động của một hồ bơi. Nghe rồi ghi lại các con số.",
+  "voices": {"Voice": "af_sarah"},
+  "script": [
+   {"who": "Voice", "t": "Thank you for calling the Sun City pool.", "vi": "Cảm ơn bạn đã gọi hồ bơi Sun City."},
+   {"who": "Voice", "t": "We are open every day from 6:00 in the morning to 8:30 in the evening.", "vi": "Chúng tôi mở mỗi ngày từ 6 giờ sáng đến 8 giờ 30 tối."},
+   {"who": "Voice", "t": "A ticket is 4 dollars. For children, it's 2 dollars and 50 cents.", "vi": "Vé 4 đô. Trẻ em 2 đô 50 xu."},
+   {"who": "Voice", "t": "On Friday, the pool closes early, at 5:00.", "vi": "Thứ Sáu, hồ bơi đóng cửa sớm, lúc 5 giờ."},
+   {"who": "Voice", "t": "For swimming lessons, please call 555 0170.", "vi": "Muốn học bơi, vui lòng gọi 555 0170."}
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What time does the pool open?",
+    "opts": ["At 5:00", "At 6:00", "At 8:30"],
+    "a": 1,
+    "ev": "We are open every day from 6:00 in the morning to 8:30 in the evening.",
+    "why": "*From 6:00* là giờ mở, *to 8:30* là giờ đóng."
+   },
+   {
+    "n": 4,
+    "q": "A ticket for one adult is {} dollars.",
+    "a": ["4", "four"],
+    "ev": "A ticket is 4 dollars.",
+    "why": "Giá đầu tiên là giá thường. Giá có *For children* đứng trước là giá trẻ em."
+   },
+   {
+    "n": 5,
+    "q": "How much is a ticket for a child?",
+    "opts": ["$2.15", "$4.00", "$2.50"],
+    "a": 2,
+    "ev": "For children, it's 2 dollars and 50 cents.",
+    "why": "*Cents* là xu. *FIFty* nhấn đầu là 50, *fifTEEN* nhấn cuối là 15."
+   },
+   {
+    "n": 6,
+    "q": "On which day does the pool close early?",
+    "opts": ["Friday", "Sunday", "Every day"],
+    "a": 0,
+    "ev": "On Friday, the pool closes early, at 5:00.",
+    "why": "*Early* là sớm. Các ngày khác đóng lúc 8:30."
+   },
+   {"n": 7, "q": "For lessons, call 555 {}.", "a": ["0170"], "ev": "For swimming lessons, please call 555 0170.", "why": "Số điện thoại đọc từng số một: *seven, zero*."}
+  ]
+ },
+ "read": {
+  "title": "A sign at the cinema",
+  "scene": "Bạn đứng trước rạp phim và đọc bảng thông tin.",
+  "head": [["Place", "Star Cinema"], ["Open", "10:00 a.m. to 11:00 p.m."]],
+  "paras": [
+   "Tickets\nAdults: $9\nStudents: $6\nChildren under 5: free",
+   "Every Wednesday: all tickets are $5.",
+   "Today\nThe Blue House: 5:15 and 8:45\nMy Friend Max: 6:30",
+   "Please come 15 minutes early."
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "How much does a three-year-old child pay?",
+    "opts": ["$5", "Nothing", "$6"],
+    "a": 1,
+    "ev": "Children under 5: free",
+    "why": "*Under 5* là dưới 5 tuổi. *Free* ở đây là miễn phí."
+   },
+   {
+    "n": 9,
+    "q": "You are a student. When is your ticket only $5?",
+    "opts": ["On Sunday", "On Wednesday", "Today"],
+    "a": 1,
+    "ev": "Every Wednesday: all tickets are $5.",
+    "why": "*All tickets* là mọi loại vé. Ngày thường sinh viên trả $6."
+   },
+   {
+    "n": 10,
+    "q": "The film My Friend Max starts at 6:{}.",
+    "a": ["30", "thirty"],
+    "ev": "My Friend Max: 6:30",
+    "why": "Nhìn đúng dòng của phim. Hai giờ ở dòng trên là của phim khác."
+   },
+   {
+    "n": 11,
+    "q": "You want to see The Blue House at 8:45. When do you come?",
+    "opts": ["At 8:30", "At 8:45", "At 9:00"],
+    "a": 0,
+    "ev": "Please come 15 minutes early.",
+    "why": "*15 minutes early* là sớm hơn 15 phút. Lấy 8:45 trừ 15 phút là 8:30."
+   }
+  ]
+ },
+ "sounds": [
+  {"t": "It's thirteen, not thirty.", "note": "*thirTEEN* nhấn sau và kéo dài. *THIRty* nhấn trước, đuôi ngắn."},
+  {"t": "What time is it?", "note": "Nối âm: *what-tai-mi-zit*. Nhấn vào *time*."},
+  {"t": "How much is a ticket?", "note": "*Much* có âm cuối *ch*. Nối sang *is a*: *mu-chi-zə*."},
+  {"t": "Twelve dollars, please.", "note": "*Twelve* kết thúc bằng *lv*, môi dưới chạm răng. *Dollars* có âm *z* ở cuối."}
+ ],
+ "traps": [
+  {
+   "name": "*Half past eight* là 8:30",
+   "t": "It's half past eight.",
+   "wrong": "Nghe *half* và *eight* rồi đoán là 7:30, vì nghĩ \"nửa tiếng nữa tới 8 giờ\".",
+   "out": "*Past* là đã qua. Đã qua 8 giờ nửa tiếng, tức là 8:30."
+  },
+  {
+   "name": "Hai số 0 đọc khác nhau",
+   "t": "My number is 555 0102.",
+   "say": "My number is five five five, oh one oh two.",
+   "wrong": "Chờ nghe *zero*, nhưng nhiều người đọc số 0 là *oh*, giống tên chữ O.",
+   "out": "Trong số điện thoại và số phòng, nghe *oh* thì viết 0.."
+  },
+  {
+   "name": "*Free* có hai nghĩa",
+   "t": "The museum is free on Sunday.",
+   "wrong": "Hiểu là bảo tàng \"rảnh\" hoặc \"vắng\" ngày Chủ nhật.",
+   "out": "Nói về giá, vé, quán thì *free* là miễn phí. Nói về người thì *free* là rảnh."
+  }
+ ],
+ "stuck": [
+  {"when": "Họ đọc số quá nhanh", "t": "One number at a time, please.", "why": "Nhờ đọc từng số một. Vừa nghe vừa viết."},
+  {"when": "Bạn không chắc 13 hay 30", "t": "Is that one three or three zero?", "why": "Tách ra từng chữ số là cách chắc nhất, dùng được cho mọi cặp số khó."},
+  {"when": "Bạn không biết nói 8:45", "t": "It's eight forty-five.", "why": "Cứ đọc giờ rồi tới phút. Không cần dùng *quarter to nine*."}
+ ],
+ "mistakes": [
+  {"bad": "How much money is it cost?", "good": "How much is it?", "why": "Câu ngắn nhất là câu đúng nhất. Đã có *is* thì không cần *cost*."},
+  {"bad": "We open in 9 o'clock.", "good": "We open at 9 o'clock.", "why": "Giờ đi với *at*."},
+  {"bad": "What time you open?", "good": "What time do you open?", "why": "Câu hỏi với động từ hành động cần *do*."}
+ ],
+ "quick": [
+  {"when": "Bạn đứng trước cửa hàng đang đóng cửa và có nhân viên ở trong.", "t": "Excuse me, what time do you open?"},
+  {"when": "Bạn cầm một cái áo không có giá.", "t": "Excuse me, how much is this?"},
+  {"when": "Điện thoại hết pin, bạn cần biết giờ.", "t": "Sorry, what time is it?"},
+  {"when": "Bạn muốn mua ba vé sinh viên.", "t": "Three student tickets, please."},
+  {"when": "Bạn mới của bạn muốn nhắn tin cho nhau.", "t": "What's your phone number?"},
+  {"when": "Bạn nghe *sixteen* mà không chắc có phải *sixty*.", "t": "Is that one six or six zero?"}
+ ],
+ "scenes": [
+  {
+   "id": "museum",
+   "title": "Call a museum",
+   "you": "Bạn muốn đi Bảo tàng Khoa học với một người bạn. Gọi để hỏi giờ và giá vé.",
+   "facts": [["Place", "Science Museum"], ["Day", "Saturday"], ["People", "2"], ["Write down", "Opening time, price"]],
+   "them": "Clerk",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    {
+     "t": "Science Museum, hello. How can I help?",
+     "do": "Hỏi mấy giờ mở cửa vào thứ Bảy.",
+     "hint": "What time do you open on …?",
+     "model": "Hello. What time do you open on Saturday?"
+    },
+    {"t": "On Saturday, we're open from 10:00 to 5:30.", "do": "Hỏi giá vé.", "hint": "How much is …?", "model": "Thank you. How much is a ticket?"},
+    {"t": "It's 14 dollars.", "do": "Con số dễ nhầm. Hỏi lại cho chắc.", "hint": "Is that one … or … ?", "model": "Sorry, is that one four or four zero?"},
+    {"t": "It's 14, one four. How many tickets would you like?", "do": "Nói số vé bạn cần.", "hint": "… tickets, please.", "model": "Two tickets, please."},
+    {"t": "OK, that's 28 dollars. See you on Saturday!", "do": "Cảm ơn và chào.", "hint": "Thank you. See …", "model": "Thank you. See you on Saturday."}
+   ],
+   "twist": {
+    "from": 2,
+    "turns": [
+     {
+      "t": "It's 14 dollars. Oh, wait. We're closed this Saturday. Is Sunday OK?",
+      "do": "Thứ Bảy này đóng cửa. Đồng ý Chủ nhật, hoặc hỏi ngày khác.",
+      "hint": "Sunday is OK. / What about …?",
+      "model": "Sunday is OK. What time do you open?"
+     },
+     {
+      "t": "Sunday and Monday are the same: 10:00 to 5:30. So, how many tickets, and for which day?",
+      "do": "Nói số vé và chọn ngày.",
+      "hint": "Two tickets for …",
+      "model": "Two tickets for Sunday, please."
+     },
+     {"t": "OK, that's 28 dollars for two. See you then!", "do": "Cảm ơn và chào.", "hint": "Thank you. See …", "model": "Thank you. See you on Sunday."}
+    ]
+   }
+  },
+  {
+   "id": "number",
+   "title": "Exchange phone numbers",
+   "you": "Bạn và Ben mới quen ở lớp bơi và muốn hẹn tập chung. Hai người cho nhau số điện thoại.",
+   "facts": [["Your number", "555 0126"], ["Ben's number", "Write it down"], ["Your name", "Your name"]],
+   "them": "Ben",
+   "voice": "am_fenrir",
+   "myVoice": "af_bella",
+   "turns": [
+    {"t": "That was a good class! Hey, what's your phone number?", "do": "Đọc số của bạn, chậm và rõ.", "hint": "It's 555 …", "model": "It's 555 0126."},
+    {"t": "Sorry, is that one two six or one six two?", "do": "Đọc lại ba số cuối.", "hint": "It's …", "model": "It's one two six."},
+    {"t": "Got it. My number is 555 0193.", "do": "Đọc lại số của Ben cho chắc.", "hint": "555 …, right?", "model": "555 0193, right?"},
+    {"t": "555 0193. Great! What time do you come here on Monday?", "do": "Nói giờ bạn tới.", "hint": "At …", "model": "At half past six."},
+    {"t": "Perfect. See you on Monday!", "do": "Chào.", "hint": "See you …", "model": "See you on Monday!"}
+   ]
+  },
+  {
+   "id": "cinema",
+   "title": "At the ticket window",
+   "you": "Bạn đang ở rạp phim với hai người bạn, cả ba đều là sinh viên. Mua vé xem *The Blue House*.",
+   "facts": [["Film", "The Blue House"], ["Tickets", "3 students"], ["You need", "Start time, total price"]],
+   "them": "Clerk",
+   "voice": "bf_emma",
+   "myVoice": "am_puck",
+   "turns": [
+    {"t": "Next, please! Hi. Which film?", "do": "Nói tên phim và số vé.", "hint": "Three tickets for …, please.", "model": "Three tickets for The Blue House, please."},
+    {"t": "OK. Are you students?", "do": "Trả lời, và hỏi giá.", "hint": "Yes, we are. How much …?", "model": "Yes, we are. How much is that?"},
+    {"t": "For three students, it's 18 dollars.", "do": "Hỏi giờ phim bắt đầu.", "hint": "What time does it …?", "model": "OK. What time does it start?"},
+    {"t": "It starts at 8:45. Please come in at 8:30.", "do": "Nhắc lại giờ, rồi cảm ơn.", "hint": "8:30, right? …", "model": "8:30, right? Thank you."}
+   ]
+  }
+ ],
+ "write": {
+  "task": "Bạn của bạn muốn đi hồ bơi Sun City. Nhắn cho bạn ấy giờ mở cửa ngày thường, giờ đóng cửa thứ Sáu và giá vé (xem lại phần nghe).",
+  "min": 15,
+  "max": 45,
+  "model": "Hi Hoa! The pool is open from 6:00 to 8:30 every day. On Friday, it closes at 5:00. A ticket is 4 dollars. What day are you free?",
+  "notes": ["*From … to …* cho khoảng giờ, *at* cho một giờ, *on* cho thứ.", "Câu cuối hỏi ngày rảnh để hai bạn chốt lịch luôn."],
+  "checks": ["Tôi dùng *at* với giờ và *on* với thứ.", "Ba con số tôi viết khớp với phần nghe.", "Tôi có *is* trong câu nói giá."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "The boat trip",
+  "you": "Bạn muốn mua vé đi thuyền trên sông. Hỏi giờ, hỏi giá, ghi số điện thoại, rồi kiểm tra vé họ gửi.",
+  "facts": [["Trip", "River boat"], ["Day", "Sunday"], ["People", "2"], ["You need", "Start time, price, phone number"]],
+  "them": "Clerk",
+  "voice": "bm_george",
+  "myVoice": "af_bella",
+  "turns": [
+   {"t": "Good afternoon, River Boats.", "do": "Hỏi mấy giờ thuyền chạy ngày Chủ nhật.", "model": "Hello. What time is the boat on Sunday?"},
+   {"t": "On Sunday, there are two boats. One is at 9:15 and one is at 4:50.", "do": "Chọn một giờ và hỏi giá.", "model": "9:15, please. How much is a ticket?"},
+   {
+    "t": "The morning boat is at 9:15, and the afternoon boat is at 4:50. A ticket is 16 dollars for both. How many people?",
+    "do": "Nói số người. Hỏi lại giá nếu chưa chắc.",
+    "model": "Two people. Sorry, is that one six or six zero?"
+   },
+   {"t": "It's 16, one six. So 32 dollars for two. Your name, please?", "do": "Nói tên bạn.", "model": "My name is Lan Pham."},
+   {"t": "Thank you. If you're late, call me: 555 0158.", "do": "Đọc lại số điện thoại.", "model": "555 0158, right?"},
+   {"t": "555 0158. I'll send you the ticket now. Goodbye!", "do": "Cảm ơn và chào.", "model": "Thank you. Goodbye."}
+  ],
+  "mail": {
+   "head": [["From", "River Boats"], ["Ticket", "Sunday boat"]],
+   "paras": ["Thank you! Here is your ticket.", "Day: Sunday\nPeople: 3\nPrice: $16 each", "Any questions? Call 555 0158."]
+  },
+  "task": "So vé với thẻ thông tin. Có một chỗ sai. Viết trả lời để họ sửa.",
+  "min": 10,
+  "max": 45,
+  "answer": "Vé ghi 3 người. Bạn mua vé cho 2 người.",
+  "model": "Hello, thank you for the ticket. We are two people, not three. Can you send me a new ticket, please? Thank you, Lan",
+  "checks": [
+   "Tôi hỏi được giờ và giá bằng *What time* và *How much*.",
+   "Tôi kiểm tra lại con số dễ nhầm.",
+   "Tôi đọc lại số điện thoại từng số một.",
+   "Tôi tìm ra chỗ sai trên vé và viết số đúng."
+  ]
+ }
+}
