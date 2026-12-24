@@ -1,0 +1,307 @@
+{
+ "id": "a2-01",
+ "scene": "Bạn đã đặt phòng khách sạn nhưng phải đổi ngày. Bạn gọi cho lễ tân, hỏi có phải trả thêm tiền không, rồi đọc email xác nhận xem họ ghi đúng chưa.",
+ "main": {
+  "title": "Linh calls the hotel",
+  "you": "Linh",
+  "voices": { "Receptionist": "am_michael", "Linh": "af_bella" },
+  "script": [
+   { "who": "Receptionist", "t": "Good morning, Harbor View Hotel. How can I help?", "vi": "Chào buổi sáng, khách sạn Harbor View. Tôi giúp gì được ạ?" },
+   { "who": "Linh", "t": "Hi, I have a booking for Friday. I'd like to change the date, please.", "vi": "Chào anh, tôi có đặt phòng cho thứ Sáu. Tôi muốn đổi ngày ạ." },
+   { "who": "Receptionist", "t": "Of course. Can I have your booking number?", "vi": "Vâng. Cho tôi xin mã đặt phòng được không?" },
+   { "who": "Linh", "t": "It's H-4-7-2.", "say": "It's H, four, seven, two.", "vi": "Là H-4-7-2." },
+   { "who": "Receptionist", "t": "Thank you. Is that Linh Tran, one double room for two nights?", "vi": "Cảm ơn chị. Có phải Linh Tran, một phòng đôi, hai đêm không?" },
+   { "who": "Linh", "t": "That's right. Can I move it to Saturday?", "vi": "Đúng rồi. Tôi chuyển sang thứ Bảy được không?" },
+   { "who": "Receptionist", "t": "Saturday's fine, but it's 15 dollars more per night.", "say": "Saturday's fine, but it's fifteen dollars more per night.", "vi": "Thứ Bảy thì được, nhưng thêm 15 đô mỗi đêm." },
+   { "who": "Linh", "t": "Sorry, did you say fifteen or fifty?", "vi": "Xin lỗi, anh nói mười lăm hay năm mươi ạ?" },
+   { "who": "Receptionist", "t": "Fifteen. One five.", "vi": "Mười lăm. Một năm." },
+   { "who": "Linh", "t": "OK. So that's thirty dollars more in total?", "say": "Okay. So that's thirty dollars more in total?", "vi": "Vâng. Vậy tổng cộng là thêm ba mươi đô đúng không ạ?" },
+   { "who": "Receptionist", "t": "Yes. I'll send you a new confirmation by email.", "vi": "Đúng vậy. Tôi sẽ gửi chị email xác nhận mới." },
+   { "who": "Linh", "t": "Great, thank you.", "vi": "Tốt quá, cảm ơn anh." }
+  ],
+  "questions": [
+   {
+    "n": 1,
+    "q": "Why does Linh call the hotel?",
+    "opts": ["To change the date of her booking", "To cancel her booking", "To ask for a bigger room"],
+    "a": 0,
+    "ev": "I'd like to change the date, please.",
+    "why": "Linh nói lý do ngay câu đầu: *I'd like to change the date*. *Change* là đổi, *cancel* là huỷ. Cô ấy vẫn đến ở, chỉ khác ngày."
+   },
+   {
+    "n": 2,
+    "q": "What happens after the call?",
+    "opts": ["Linh calls again tomorrow", "The hotel sends a new email", "Linh pays fifty dollars more"],
+    "a": 1,
+    "ev": "I'll send you a new confirmation by email.",
+    "why": "*Confirmation* là thư xác nhận. Số tiền thêm là ba mươi đô cho hai đêm, không phải năm mươi."
+   }
+  ]
+ },
+ "phrases": [
+  { "job": "Nói bạn đã đặt phòng", "t": "I have a booking for Friday.", "vi": "Tôi có đặt phòng cho thứ Sáu.", "swap": ["for two nights", "for tomorrow night"] },
+  { "job": "Nêu điều bạn muốn", "t": "I'd like to change the date, please.", "vi": "Tôi muốn đổi ngày ạ.", "swap": ["cancel my booking", "add one more night"] },
+  { "job": "Hỏi xem có được không", "t": "Can I move it to Saturday?", "vi": "Tôi chuyển sang thứ Bảy được không?", "swap": ["to next week", "to an earlier time"] },
+  { "job": "Hỏi có mất thêm tiền không", "t": "Is there an extra charge?", "vi": "Có phải trả thêm tiền không?", "swap": ["a cancellation fee", "a charge for breakfast"] },
+  { "job": "Hỏi lại con số", "t": "Sorry, did you say fifteen or fifty?", "vi": "Xin lỗi, bạn nói mười lăm hay năm mươi?", "swap": ["Tuesday or Thursday", "a.m. or p.m."] },
+  { "job": "Chốt lại cho chắc", "t": "So that's thirty dollars more in total?", "vi": "Vậy tổng cộng thêm ba mươi đô đúng không?", "swap": ["two nights from Saturday", "Room 12 on the first floor"] },
+  { "job": "Xin thêm thời gian", "t": "One moment, please. Let me check.", "vi": "Chờ một chút ạ. Để tôi xem lại.", "swap": ["Let me think.", "Let me write that down."] },
+  { "job": "Nhờ gửi xác nhận", "t": "Could you send me a new confirmation, please?", "vi": "Bạn gửi cho tôi xác nhận mới được không?", "swap": ["an email", "the address"] }
+ ],
+ "grammar": {
+  "h": "Ba cách mở lời, dùng cho ba việc khác nhau",
+  "p": "Hãy hỏi: **ai là người làm việc đó?** Bạn làm thì dùng *Can I*. Người kia làm giúp bạn thì dùng *Could you*. Bạn chỉ muốn nói ra điều mình cần thì dùng *I'd like to*. Sau cả ba đều là động từ nguyên mẫu.",
+  "table": {
+   "head": ["Mở lời", "Ai làm", "Ví dụ"],
+   "rows": [
+    ["Can I …?", "Bạn", "*Can I move it to Saturday?*"],
+    ["Could you …?", "Người kia", "*Could you send me an email?*"],
+    ["I'd like to …", "Nói điều bạn cần", "*I'd like to change the date.*"]
+   ]
+  },
+  "note": "*I want to* không sai, nhưng nghe như ra lệnh khi nói với người phục vụ. *I'd like to* có cùng nghĩa mà lịch sự hơn."
+ },
+ "listen": {
+  "title": "A message from the Lake Hotel",
+  "voices": { "Karen": "bf_emma" },
+  "scene": "Một khách sạn khác để lại lời nhắn cho anh Minh. Đọc câu hỏi trước, rồi nghe.",
+  "script": [
+   { "who": "Karen", "t": "Hello, this is a message for Minh Nguyen. My name is Karen, and I'm calling from the Lake Hotel.", "vi": "Xin chào, đây là lời nhắn cho anh Minh Nguyen. Tôi là Karen, gọi từ khách sạn Lake." },
+   { "who": "Karen", "t": "It's about your booking for Tuesday. I'm sorry, but the room with a lake view isn't free that night.", "vi": "Về đặt phòng thứ Ba của anh. Rất tiếc, phòng nhìn ra hồ không còn trống đêm đó." },
+   { "who": "Karen", "t": "We can give you a garden room for 40 dollars a night, or you can keep the lake view and come on Wednesday.", "say": "We can give you a garden room for forty dollars a night, or you can keep the lake view and come on Wednesday.", "vi": "Chúng tôi có phòng nhìn ra vườn giá 40 đô một đêm, hoặc anh vẫn lấy phòng nhìn ra hồ và đến vào thứ Tư." },
+   { "who": "Karen", "t": "The lake view room is 60 dollars a night. Breakfast is free with both rooms.", "say": "The lake view room is sixty dollars a night. Breakfast is free with both rooms.", "vi": "Phòng nhìn ra hồ giá 60 đô một đêm. Cả hai phòng đều có bữa sáng miễn phí." },
+   { "who": "Karen", "t": "Please call me back before 6 p.m. today. The number is 555 0148.", "say": "Please call me back before six P M today. The number is five five five, zero one four eight.", "vi": "Anh gọi lại cho tôi trước 6 giờ tối nay nhé. Số máy là 555 0148." },
+   { "who": "Karen", "t": "If I'm not here, please ask for David. Thank you, and goodbye.", "vi": "Nếu tôi không có ở đây, anh hỏi gặp David. Cảm ơn và tạm biệt anh." }
+  ],
+  "questions": [
+   {
+    "n": 3,
+    "q": "What is the problem?",
+    "opts": ["The hotel is closed on Tuesday", "Minh's room isn't free on Tuesday", "Minh didn't pay for his room"],
+    "a": 1,
+    "ev": "I'm sorry, but the room with a lake view isn't free that night.",
+    "why": "*I'm sorry, but …* báo trước tin không vui. *Isn't free* ở đây nghĩa là không còn trống, không phải không miễn phí."
+   },
+   {
+    "n": 4,
+    "q": "The garden room costs {} dollars a night.",
+    "a": ["40", "forty"],
+    "ev": "We can give you a garden room for 40 dollars a night, or you can keep the lake view and come on Wednesday.",
+    "why": "Có hai giá trong lời nhắn. 40 đô đi với *garden room*, 60 đô đi với *lake view room*. Nghe số phải nghe cả tên phòng đứng gần nó."
+   },
+   {
+    "n": 5,
+    "q": "Both rooms come with free {}.",
+    "a": ["breakfast"],
+    "ev": "Breakfast is free with both rooms.",
+    "why": "Ở câu này *free* nghĩa là miễn phí. Câu trước *isn't free that night* nghĩa là không trống. Cùng một từ, nghĩa tuỳ theo thứ đứng cạnh."
+   },
+   {
+    "n": 6,
+    "q": "Minh should call back before {} p.m.",
+    "a": ["6", "six"],
+    "ev": "Please call me back before 6 p.m. today.",
+    "why": "*Before 6 p.m. today* là hạn chót. Gọi sau giờ đó có thể mất phòng."
+   },
+   {
+    "n": 7,
+    "q": "Karen isn't there when Minh calls. What should he do?",
+    "opts": ["Wait until Wednesday", "Send an email to the hotel", "Ask to speak to David"],
+    "a": 2,
+    "ev": "If I'm not here, please ask for David.",
+    "why": "*Ask for* + tên người nghĩa là xin gặp người đó, không phải hỏi David một câu."
+   }
+  ]
+ },
+ "read": {
+  "title": "The new confirmation",
+  "scene": "Đây là email khách sạn gửi cho Linh sau cuộc gọi. Nhớ lại Linh đã yêu cầu gì, rồi tìm chỗ ghi sai.",
+  "head": [["From", "Harbor View Hotel"], ["To", "Linh Tran"], ["Subject", "Your new booking, H472"]],
+  "paras": [
+   "Dear Ms. Tran,",
+   "Thank you for your call this morning. We have changed your booking.",
+   "Arrival: Saturday, June 12, after 2 p.m.\nDeparture: Sunday, June 13, before 11 a.m.\nRoom: one double room, one night\nPrice: $95 a night (was $80)",
+   "Breakfast is from 6:30 to 9:30 in the café on the first floor.",
+   "You can change or cancel this booking for free until 6 p.m. on Thursday, June 10. After that, we charge the price of one night.",
+   "If anything is not correct, please reply to this email.",
+   "Best regards,\nDaniel Reed\nFront Desk"
+  ],
+  "questions": [
+   {
+    "n": 8,
+    "q": "What is wrong in this email?",
+    "opts": ["The day Linh arrives", "The number of nights", "The kind of room"],
+    "a": 1,
+    "ev": "Room: one double room, one night",
+    "why": "Trên điện thoại, lễ tân đọc lại *one double room for two nights* và Linh nói đúng. Email ghi *one night*, nên ngày trả phòng cũng sai theo."
+   },
+   {
+    "n": 9,
+    "q": "Linh can go into her room after {} p.m.",
+    "a": ["2", "two"],
+    "ev": "Arrival: Saturday, June 12, after 2 p.m.",
+    "why": "*Arrival* là lúc đến nhận phòng, *departure* là lúc trả phòng. Đừng lấy nhầm số 11 ở dòng dưới."
+   },
+   {
+    "n": 10,
+    "q": "Linh cancels on Friday, June 11. What happens?",
+    "opts": ["She pays nothing", "She pays for one night", "She pays for two nights"],
+    "a": 1,
+    "ev": "After that, we charge the price of one night.",
+    "why": "Hạn huỷ miễn phí là 6 giờ chiều thứ Năm. Thứ Sáu đã qua hạn, nên khách sạn thu tiền một đêm."
+   },
+   {
+    "n": 11,
+    "q": "The new price is {} dollars a night.",
+    "a": ["95", "ninety-five", "ninety five"],
+    "ev": "Price: $95 a night (was $80)",
+    "why": "*Was $80* là giá cũ. Lấy 80 cộng 15 đúng bằng 95, khớp với lời lễ tân. Kiểm tra số tiền trong email bằng cách này rất nhanh."
+   }
+  ]
+ },
+ "sounds": [
+  { "t": "It's fifteen, not fifty.", "note": "**fifTEEN** nhấn ở cuối và kéo dài. **FIFty** nhấn ở đầu, đuôi ngắn. Chỗ nhấn mới là thứ người nghe dựa vào để phân biệt." },
+  { "t": "I'd like to change the date.", "note": "Âm *d* trong *I'd* rất nhẹ nhưng phải có, thiếu nó câu thành *I like to change*, nghĩa là thích đổi. Đọc rõ âm cuối của *change* và *date*." },
+  { "t": "Can I move it to Saturday?", "note": "Nối âm: *Can I* đọc liền thành một, *move it* thành *moo-vit*. Từ mang ý chính là *Saturday*, nhấn vào đó." },
+  { "t": "Could you send me a new confirmation, please?", "note": "*Could you* thường đọc liền thành *cu-dju*. Từ dài *confirMAtion* nhấn ở âm tiết thứ ba." }
+ ],
+ "traps": [
+  {
+   "name": "Nghe nhầm *fifteen* thành *fifty*",
+   "t": "It's 15 dollars more per night.",
+   "say": "It's fifteen dollars more per night.",
+   "wrong": "Nghe được *fif* là đoán luôn phần còn lại, không hỏi lại, rồi bất ngờ khi trả tiền.",
+   "out": "Nghe chỗ nhấn: *fifTEEN* ở cuối, *FIFty* ở đầu. Chưa chắc thì hỏi *One five or five zero?*"
+  },
+  {
+   "name": "*I'm afraid* không phải là sợ",
+   "t": "I'm afraid we're full on Saturday.",
+   "wrong": "Hiểu là người kia đang sợ điều gì đó, nên bỏ lỡ tin chính: hết phòng.",
+   "out": "Nghe *I'm afraid* là biết sắp có lời từ chối. Chuẩn bị sẵn câu tiếp: *What about Sunday?*"
+  },
+  {
+   "name": "*Per night* khác *in total*",
+   "t": "That's 15 dollars more per night.",
+   "say": "That's fifteen dollars more per night.",
+   "wrong": "Ở hai đêm nhưng chỉ nghĩ mình trả thêm 15 đô.",
+   "out": "Có số tiền là hỏi ngay: *Is that per night or in total?* Rồi tự nhân ra và chốt lại."
+  }
+ ],
+ "stuck": [
+  { "when": "Người kia nói nhanh, bạn không kịp nghe gì", "t": "Sorry, could you say that again more slowly, please?", "why": "Nói rõ *more slowly*. Chỉ nói *again* thì họ thường nhắc lại đúng tốc độ cũ." },
+  { "when": "Bạn quên một từ, ví dụ *confirmation*", "t": "I need the email with my booking details.", "why": "Tả thứ đó dùng để làm gì. Người nghe sẽ tự đưa ra từ bạn cần." },
+  { "when": "Bạn cần thời gian để nghĩ", "t": "One moment, please. Let me check.", "why": "Im lặng trên điện thoại dễ bị tưởng là mất sóng. Một câu ngắn giữ được lượt nói." }
+ ],
+ "mistakes": [
+  { "bad": "I want change the date.", "good": "I'd like to change the date, please.", "why": "Sau *want* phải có *to*. Với người phục vụ, *I'd like to* lịch sự hơn." },
+  { "bad": "I booked a room two nights.", "good": "I booked a room for two nights.", "why": "Tiếng Việt nói *đặt phòng hai đêm*, tiếng Anh cần *for* trước khoảng thời gian." },
+  { "bad": "Could you send email for me?", "good": "Could you send me an email?", "why": "*Send me* là gửi cho tôi. *Send … for me* dễ bị hiểu là gửi giúp tôi cho người khác." }
+ ],
+ "scenes": [
+  {
+   "id": "hotel",
+   "title": "Call the hotel",
+   "you": "Bạn là khách đã đặt phòng ở Harbor View Hotel. Bạn cần đến muộn hơn một ngày.",
+   "facts": [["Booking number", "K295"], ["Room", "Double, 2 nights"], ["Now", "Friday"], ["You want", "Saturday"]],
+   "them": "Receptionist",
+   "voice": "af_heart",
+   "myVoice": "am_puck",
+   "turns": [
+    { "t": "Good morning, Harbor View Hotel. How can I help?", "do": "Nói bạn có đặt phòng thứ Sáu và muốn đổi ngày.", "hint": "I have a booking for … I'd like to …", "model": "Hi, I have a booking for Friday. I'd like to change the date, please." },
+    { "t": "Sure. What's your booking number, please?", "do": "Đọc mã đặt phòng, từng ký tự một.", "hint": "It's K-…", "model": "It's K-2-9-5.", "modelSay": "It's K, two, nine, five." },
+    { "t": "Thank you. And what day would you like to come?", "do": "Xin chuyển sang thứ Bảy.", "hint": "Can I move it to …?", "model": "Can I move it to Saturday?" },
+    { "t": "Let me check. Yes, Saturday is fine. It's 15 dollars more per night.", "say": "Let me check. Yes, Saturday is fine. It's fifteen dollars more per night.", "do": "Con số này dễ nghe nhầm. Hỏi lại cho chắc.", "hint": "Sorry, did you say … or …?", "model": "Sorry, did you say fifteen or fifty?" },
+    { "t": "Fifteen. One five. So, is that OK for you?", "say": "Fifteen. One five. So, is that okay for you?", "do": "Đồng ý, và chốt tổng tiền cho hai đêm.", "hint": "OK. So that's … in total?", "model": "OK. So that's thirty dollars more in total?", "modelSay": "Okay. So that's thirty dollars more in total?" },
+    { "t": "It's 30 dollars more for the two nights, and your booking is changed. Is there anything else?", "say": "It's thirty dollars more for the two nights, and your booking is changed. Is there anything else?", "do": "Nhờ gửi xác nhận mới.", "hint": "Could you send me …?", "model": "Yes. Could you send me a new confirmation, please?" },
+    { "t": "You'll get an email from us in a few minutes. Have a good day!", "do": "Cảm ơn và chào.", "hint": "Great, thank you. You …", "model": "Great, thank you. You too." }
+   ],
+   "twist": {
+    "from": 3,
+    "turns": [
+     { "t": "Let me check. I'm afraid we're full on Saturday. Would Sunday work?", "do": "Hết phòng thứ Bảy. Nhận Chủ nhật, hoặc hỏi ngày khác.", "hint": "Sunday is OK. / What about …?", "model": "Sunday is OK. Is there an extra charge?", "modelSay": "Sunday is okay. Is there an extra charge?" },
+     { "t": "I have rooms on Sunday and Monday. Both are 15 dollars more per night. Which day is better for you?", "say": "I have rooms on Sunday and Monday. Both are fifteen dollars more per night. Which day is better for you?", "do": "Chọn một ngày, và chốt tổng tiền cho hai đêm.", "hint": "…, please. So that's … in total?", "model": "Sunday, please. So that's thirty dollars more in total?" },
+     { "t": "It's 30 dollars more for the two nights, and your booking is changed. Is there anything else?", "say": "It's thirty dollars more for the two nights, and your booking is changed. Is there anything else?", "do": "Nhờ gửi xác nhận mới.", "hint": "Could you send me …?", "model": "Yes. Could you send me a new confirmation, please?" },
+     { "t": "You'll get an email from us in a few minutes. Have a good day!", "do": "Cảm ơn và chào.", "hint": "Great, thank you. You …", "model": "Great, thank you. You too." }
+    ]
+   }
+  },
+  {
+   "id": "table",
+   "title": "Move a table at a restaurant",
+   "you": "Bạn đã đặt bàn ở nhà hàng Blue Door tối nay. Bạn sẽ đến trễ một tiếng.",
+   "facts": [["Name", "Your name"], ["Table", "4 people"], ["Now", "Tonight, 7:00"], ["You want", "Tonight, 8:00"]],
+   "them": "Waiter",
+   "voice": "bm_george",
+   "myVoice": "af_bella",
+   "turns": [
+    { "t": "Hello, Blue Door Restaurant. How can I help?", "do": "Nói bạn có đặt bàn lúc 7 giờ tối nay và xin chuyển sang 8 giờ.", "hint": "I have a table for … Can I move it to …?", "model": "Hi, I have a table for four tonight at seven. Can I move it to eight?" },
+    { "t": "Let me see. What name is it under?", "do": "Nói tên người đặt bàn.", "hint": "It's under …", "model": "It's under Linh Tran." },
+    { "t": "Thanks. We're full at eight, but I have a table at 8:30. Is that all right?", "say": "Thanks. We're full at eight, but I have a table at eight thirty. Is that all right?", "do": "Đồng ý, hoặc hỏi giờ sớm hơn.", "hint": "That's fine. / Do you have anything earlier?", "model": "That's a little late. Do you have anything earlier?" },
+    { "t": "I can do 7:30 or 8:30. Which one would you like?", "say": "I can do seven thirty or eight thirty. Which one would you like?", "do": "Chọn một giờ.", "hint": "…, please.", "model": "Seven thirty, please." },
+    { "t": "All right, that's changed for you. It's still a table for four. See you tonight!", "do": "Cảm ơn và chào.", "hint": "Thank you. See you …", "model": "Thank you. See you tonight." }
+   ]
+  },
+  {
+   "id": "dentist",
+   "title": "Change a dentist appointment",
+   "you": "Bạn có lịch hẹn nha sĩ thứ Tư nhưng bận họp. Bạn muốn dời sang thứ Năm.",
+   "facts": [["Now", "Wednesday, 10:00"], ["You want", "Thursday morning"], ["Ask about", "Extra charge"]],
+   "them": "Receptionist",
+   "voice": "af_sarah",
+   "myVoice": "am_puck",
+   "turns": [
+    { "t": "Good morning, City Dental. How can I help you?", "do": "Nói bạn có lịch hẹn thứ Tư lúc 10 giờ và muốn đổi ngày.", "hint": "I have an appointment on … I'd like to …", "model": "Hi, I have an appointment on Wednesday at ten. I'd like to change the day, please." },
+    { "t": "No problem. When would you like to come?", "do": "Xin sang sáng thứ Năm.", "hint": "Can I come on …?", "model": "Can I come on Thursday morning?" },
+    { "t": "On Thursday I have 9:15 or 9:50.", "say": "On Thursday I have nine fifteen or nine fifty.", "do": "Hai giờ này nghe rất giống nhau. Hỏi lại cho chắc.", "hint": "Sorry, was that … and …?", "model": "Sorry, was that nine fifteen and nine fifty?" },
+    { "t": "There are two times. 9:15, that's one five, and 9:50, that's five zero. Which is better for you?", "say": "There are two times. Nine fifteen, that's one five, and nine fifty, that's five zero. Which is better for you?", "do": "Chọn một giờ, và hỏi có mất thêm tiền không.", "hint": "…, please. Is there …?", "model": "Nine fifteen, please. Is there an extra charge?" },
+    { "t": "That's booked for you, and there's no extra charge. Anything else?", "do": "Nhờ nhắn cho bạn giờ hẹn mới.", "hint": "Could you send me …?", "model": "Could you send me a message with the new time?" },
+    { "t": "You'll get a text message today. Goodbye!", "do": "Cảm ơn và chào.", "hint": "Thank you. …", "model": "Thank you. Goodbye." }
+   ]
+  }
+ ],
+ "write": {
+  "task": "Viết email trả lời Harbor View Hotel để sửa lỗi bạn vừa tìm thấy ở phần đọc. Bạn là Linh. Viết 3 đến 5 câu.",
+  "min": 25,
+  "max": 70,
+  "model": "Dear Mr. Reed,\nThank you for your email. There is a mistake in my booking. I asked for two nights, but your email says one night. Could you correct it and send me a new confirmation, please?\nBest regards,\nLinh Tran",
+  "notes": [
+   "*There is a mistake in …* nói thẳng vào việc mà không trách ai.",
+   "*I asked for … but your email says …* đặt cái đúng cạnh cái sai, người đọc sửa được ngay.",
+   "*Could you …, please?* kết bằng đúng việc bạn cần họ làm."
+  ],
+  "checks": ["Tôi nói rõ chỗ nào sai và đúng ra phải là gì.", "Tôi nhờ họ gửi lại xác nhận mới.", "Email có lời chào đầu và lời chào cuối."]
+ },
+ "mission": {
+  "id": "mission",
+  "title": "Green Park Hotel",
+  "you": "Bạn đã đặt phòng ở Green Park Hotel và phải đổi ngày. Gọi cho họ, hỏi phí, rồi đọc email xác nhận và sửa chỗ sai.",
+  "facts": [["Booking number", "8316"], ["Room", "Two single beds, 3 nights"], ["Now", "Monday, June 14"], ["You want", "Wednesday, June 16"]],
+  "them": "Receptionist",
+  "voice": "bf_emma",
+  "myVoice": "am_puck",
+  "turns": [
+   { "t": "Green Park Hotel, good afternoon. How can I help?", "do": "Nêu lý do gọi.", "model": "Hi, I have a booking for Monday. I'd like to change the date, please." },
+   { "t": "Of course. Can you give me the booking number?", "do": "Đọc mã đặt phòng.", "model": "It's 8-3-1-6.", "modelSay": "It's eight, three, one, six." },
+   { "t": "Got it. What's the new date?", "do": "Xin chuyển sang thứ Tư.", "model": "Can I move it to Wednesday, June 16? It's for three nights.", "modelSay": "Can I move it to Wednesday, June sixteenth? It's for three nights." },
+   { "t": "I have two rooms on Wednesday. One has two beds, and it's 13 dollars more per night. The other has one big bed, for the same price as before.", "say": "I have two rooms on Wednesday. One has two beds, and it's thirteen dollars more per night. The other has one big bed, for the same price as before.", "do": "Hỏi lại con số, hoặc chọn phòng.", "model": "Sorry, did you say thirteen or thirty?" },
+   { "t": "Just to be clear: two beds, 13 dollars more per night, that's one three. One big bed, no extra charge. Which one would you like?", "say": "Just to be clear: two beds, thirteen dollars more per night, that's one three. One big bed, no extra charge. Which one would you like?", "do": "Chọn phòng, và chốt tổng tiền cho ba đêm nếu có.", "model": "The room with two beds, please. So that's 39 dollars more in total?", "modelSay": "The room with two beds, please. So that's thirty-nine dollars more in total?" },
+   { "t": "All right, that room is booked for you, for three nights. I'll send you an email now. Goodbye!", "do": "Cảm ơn và chào.", "model": "Great, thank you very much. Goodbye." }
+  ],
+  "mail": {
+   "head": [["From", "Green Park Hotel"], ["Subject", "Booking 8316"]],
+   "paras": ["Hello,", "Thank you for calling. Here is your new booking.", "Booking number: 8316\nArrival: Thursday, June 17\nNights: 3", "Please tell us if anything is wrong.", "Green Park Hotel"]
+  },
+  "task": "Đọc email và so với thẻ thông tin của bạn. Có một chỗ sai. Viết trả lời để họ sửa.",
+  "min": 20,
+  "max": 70,
+  "answer": "Email ghi thứ Năm, 17 tháng 6. Bạn đã xin thứ Tư, 16 tháng 6.",
+  "model": "Hello,\nThank you for your email. The arrival date is wrong. I asked for Wednesday, June 16, but your email says Thursday, June 17. Could you send me a new confirmation, please?\nThank you,\nLinh Tran",
+  "checks": [
+   "Tôi nêu được lý do gọi ngay trong lượt nói đầu tiên.",
+   "Tôi hỏi lại hoặc nhắc lại con số tiền trước khi đồng ý.",
+   "Tôi trả lời được mọi lượt mà không mở lời thoại.",
+   "Tôi tìm ra chỗ sai trong email.",
+   "Email của tôi nói rõ ngày đúng và nhờ gửi lại xác nhận."
+  ]
+ }
+}
